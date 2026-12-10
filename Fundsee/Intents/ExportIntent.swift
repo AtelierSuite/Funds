@@ -5,7 +5,6 @@ import UniformTypeIdentifiers
 struct ExportDataIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.Export.Title"
     static let description = IntentDescription("Intent.Export.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.ExportKind", description: "Intent.ParameterDescription.ExportKind", default: .records)
     var kind: ExportKind

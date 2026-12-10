@@ -4,7 +4,6 @@ import SwiftData
 struct AddCategoryIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.AddCategory.Title"
     static let description = IntentDescription("Intent.AddCategory.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
@@ -44,7 +43,6 @@ struct AddCategoryIntent: AppIntent {
 struct SetCategoryBudgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.SetCategoryBudget.Title"
     static let description = IntentDescription("Intent.SetCategoryBudget.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity

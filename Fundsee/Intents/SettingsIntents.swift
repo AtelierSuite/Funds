@@ -74,7 +74,6 @@ struct ClearPlanRemindersIntent: AppIntent {
 struct SetOverallBudgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.SetOverallBudget.Title"
     static let description = IntentDescription("Intent.SetOverallBudget.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.OverallBudget", description: "Intent.ParameterDescription.OverallBudget")
     var budget: OverallBudgetKind
@@ -125,7 +124,6 @@ struct SetCarryoverIntent: AppIntent {
 struct GetOverallBudgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.GetOverallBudget.Title"
     static let description = IntentDescription("Intent.GetOverallBudget.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.OverallBudget")
     var budget: OverallBudgetKind

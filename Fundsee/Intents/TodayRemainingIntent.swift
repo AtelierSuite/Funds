@@ -4,7 +4,6 @@ import SwiftData
 struct TodayRemainingIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.Remaining.Title"
     static let description = IntentDescription("Intent.Remaining.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<Double> & ProvidesDialog & ShowsSnippetIntent {
@@ -25,7 +24,6 @@ struct TodayRemainingIntent: AppIntent {
 struct GetBudgetStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.BudgetStatus.Title"
     static let description = IntentDescription("Intent.BudgetStatus.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.Period", description: "Intent.ParameterDescription.Period", default: .today)
     var period: BudgetPeriod
@@ -49,7 +47,6 @@ struct GetBudgetStatusIntent: AppIntent {
 struct GetCategoryRemainingIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.CategoryRemaining.Title"
     static let description = IntentDescription("Intent.CategoryRemaining.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.Category")
     var category: CategoryEntity
@@ -83,7 +80,6 @@ struct GetCategoryRemainingIntent: AppIntent {
 struct IsOverBudgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.IsOverBudget.Title"
     static let description = IntentDescription("Intent.IsOverBudget.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.Period", default: .today)
     var period: BudgetPeriod
@@ -107,7 +103,6 @@ struct IsOverBudgetIntent: AppIntent {
 struct GetTotalSpentIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.TotalSpent.Title"
     static let description = IntentDescription("Intent.TotalSpent.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.StartDate", description: "Intent.ParameterDescription.RangeStart", kind: .date)
     var start: Date?

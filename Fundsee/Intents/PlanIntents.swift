@@ -4,7 +4,6 @@ import SwiftData
 struct GetDayPlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.GetDayPlan.Title"
     static let description = IntentDescription("Intent.GetDayPlan.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.Date", description: "Intent.ParameterDescription.PlanDate", kind: .date)
     var date: Date?
@@ -36,7 +35,6 @@ struct GetDayPlanIntent: AppIntent {
 struct SetDayPlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.SetDayPlan.Title"
     static let description = IntentDescription("Intent.SetDayPlan.Description")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.Plan")
     var plan: PlanEntity
