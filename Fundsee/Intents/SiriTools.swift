@@ -24,4 +24,3 @@ import AppIntents
 @available(iOS 27.3, *) extension SetCarryoverIntent: ToolIntent {}
 @available(iOS 27.3, *) extension AddPlanReminderIntent: ToolIntent {}
 @available(iOS 27.3, *) extension OpenTabIntent: ToolIntent {}
-@available(iOS 27.3, *) extension ExportDataIntent: ToolIntent {}
