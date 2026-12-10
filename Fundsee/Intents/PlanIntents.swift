@@ -175,6 +175,7 @@ struct ResetDayPlanIntent: AppIntent {
         let day = date ?? .now
         if let end {
             let interval = IntentData.days(from: day, through: end)
+            _ = try IntentData.dayList(in: interval)
             IntentData.removeOverrides(in: interval)
             try await IntentData.commit()
             let range = IntentData.rangeLabel(interval)
