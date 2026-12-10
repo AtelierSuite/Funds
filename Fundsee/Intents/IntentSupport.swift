@@ -82,6 +82,14 @@ enum IntentData {
         return DateInterval(start: first, end: next)
     }
 
+    nonisolated static func calendarDay(_ date: Date) -> Date {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = .gmt
+        let parts = utc.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
+        guard parts.hour == 0, parts.minute == 0, parts.second == 0 else { return date }
+        return Calendar.current.date(from: DateComponents(year: parts.year, month: parts.month, day: parts.day)) ?? date
+    }
+
     nonisolated static func dayList(in interval: DateInterval) throws -> [Date] {
         let calendar = Calendar.current
         let count = calendar.dateComponents([.day], from: interval.start, to: interval.end).day ?? 0

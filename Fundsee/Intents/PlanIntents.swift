@@ -120,7 +120,7 @@ struct AssignPlansIntent: AppIntent {
         var planOrder: [BudgetTemplate] = []
         var planByDay: [Date: BudgetTemplate] = [:]
         for assignment in assignments {
-            let interval = IntentData.days(from: assignment.startDate, through: assignment.endDate)
+            let interval = IntentData.days(from: IntentData.calendarDay(assignment.startDate), through: IntentData.calendarDay(assignment.endDate))
             let days = try IntentData.dayList(in: interval)
             let template = try IntentData.template(named: assignment.planName)
             intervals.append(interval)

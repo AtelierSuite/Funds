@@ -15,7 +15,7 @@ struct DayPlanAssignment: TransientAppEntity {
     var endDate: Date
 
     var displayRepresentation: DisplayRepresentation {
-        let rangeText = IntentData.rangeLabel(IntentData.days(from: startDate, through: endDate))
+        let rangeText = IntentData.rangeLabel(IntentData.days(from: IntentData.calendarDay(startDate), through: IntentData.calendarDay(endDate)))
         return DisplayRepresentation(
             title: LocalizedStringResource("Intent.Verbatim", defaultValue: "\(planName)"),
             subtitle: LocalizedStringResource("Intent.Verbatim", defaultValue: "\(rangeText)")
