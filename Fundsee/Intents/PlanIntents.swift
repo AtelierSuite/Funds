@@ -86,8 +86,7 @@ struct SetPlanForDatesIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let interval = IntentData.days(from: start, through: end)
         let template = try IntentData.template(for: plan)
-        let days = IntentData.engine(around: interval.start).days(in: interval).filter { $0 >= interval.start && $0 < interval.end }
-        guard days.count <= 366 else { throw IntentDataError.rangeTooLong }
+        let days = try IntentData.dayList(in: interval)
         IntentData.removeOverrides(in: interval)
         for day in days {
             IntentData.context.insert(DayOverride(dayKey: day, template: template))
@@ -119,31 +118,37 @@ struct AssignPlansIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
         guard !assignments.isEmpty else { throw $assignments.needsValueError() }
-        let resolved = try assignments.map { assignment in
+        var intervals: [DateInterval] = []
+        var planOrder: [BudgetTemplate] = []
+        var planByDay: [Date: BudgetTemplate] = [:]
+        for assignment in assignments {
             let interval = IntentData.days(from: assignment.startDate, through: assignment.endDate)
-            return (interval: interval, template: try IntentData.template(named: assignment.planName))
-        }
-        var daysByPlan: [(name: String, count: Int)] = []
-        var total = 0
-        for (interval, template) in resolved {
-            let days = IntentData.engine(around: interval.start).days(in: interval).filter { $0 >= interval.start && $0 < interval.end }
-            guard days.count <= 366 else { throw IntentDataError.rangeTooLong }
-            IntentData.removeOverrides(in: interval)
+            let days = try IntentData.dayList(in: interval)
+            let template = try IntentData.template(named: assignment.planName)
+            intervals.append(interval)
+            if !planOrder.contains(where: { $0.uuid == template.uuid }) {
+                planOrder.append(template)
+            }
             for day in days {
-                IntentData.context.insert(DayOverride(dayKey: day, template: template))
+                planByDay[day] = template
             }
-            total += days.count
-            if let index = daysByPlan.firstIndex(where: { $0.name == template.name }) {
-                daysByPlan[index].count += days.count
-            } else {
-                daysByPlan.append((template.name, days.count))
-            }
+        }
+        for interval in intervals {
+            IntentData.removeOverrides(in: interval)
+        }
+        for (day, template) in planByDay {
+            IntentData.context.insert(DayOverride(dayKey: day, template: template))
         }
         try await IntentData.commit()
-        let summary = daysByPlan
-            .map { String(localized: "Intent.AssignPlans.Part", defaultValue: "\($0.name) for \(String($0.count)) days") }
+        let summary = planOrder
+            .compactMap { template -> String? in
+                let days = planByDay.values.filter { $0.uuid == template.uuid }.count
+                guard days > 0 else { return nil }
+                let name = template.name
+                return String(localized: "Intent.AssignPlans.Part", defaultValue: "\(name) for \(String(days)) days")
+            }
             .formatted(.list(type: .and))
-        let count = String(total)
+        let count = String(planByDay.count)
         return .result(dialog: IntentDialog(text: String(
             localized: "Intent.AssignPlans.Dialog",
             defaultValue: "Updated \(count) days: \(summary)."

@@ -82,6 +82,20 @@ enum IntentData {
         return DateInterval(start: first, end: next)
     }
 
+    nonisolated static func dayList(in interval: DateInterval) throws -> [Date] {
+        let calendar = Calendar.current
+        let count = calendar.dateComponents([.day], from: interval.start, to: interval.end).day ?? 0
+        guard count <= 366 else { throw IntentDataError.rangeTooLong }
+        var result: [Date] = []
+        var current = interval.start
+        while current < interval.end {
+            result.append(current)
+            guard let next = calendar.date(byAdding: .day, value: 1, to: current) else { break }
+            current = next
+        }
+        return result
+    }
+
     nonisolated static func rangeLabel(_ interval: DateInterval) -> String {
         let calendar = Calendar.current
         let last = calendar.date(byAdding: .day, value: -1, to: interval.end) ?? interval.start
