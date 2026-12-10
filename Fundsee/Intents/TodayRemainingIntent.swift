@@ -25,7 +25,7 @@ struct GetBudgetStatusIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.BudgetStatus.Title"
     static let description = IntentDescription("Intent.BudgetStatus.Description")
 
-    @Parameter(title: "Intent.Parameter.Period", default: .today)
+    @Parameter(title: "Intent.Parameter.Period", description: "Intent.ParameterDescription.Period", default: .today)
     var period: BudgetPeriod
 
     static var parameterSummary: some ParameterSummary {
@@ -104,13 +104,13 @@ struct GetTotalSpentIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.TotalSpent.Title"
     static let description = IntentDescription("Intent.TotalSpent.Description")
 
-    @Parameter(title: "Intent.Parameter.StartDate", kind: .date)
+    @Parameter(title: "Intent.Parameter.StartDate", description: "Intent.ParameterDescription.RangeStart", kind: .date)
     var start: Date?
 
-    @Parameter(title: "Intent.Parameter.EndDate", kind: .date)
+    @Parameter(title: "Intent.Parameter.EndDate", description: "Intent.ParameterDescription.RangeEnd", kind: .date)
     var end: Date?
 
-    @Parameter(title: "Intent.Parameter.Category")
+    @Parameter(title: "Intent.Parameter.Category", description: "Intent.ParameterDescription.FilterCategory")
     var category: CategoryEntity?
 
     static var parameterSummary: some ParameterSummary {
@@ -148,5 +148,93 @@ struct GetTotalSpentIntent: AppIntent {
             dialog = String(localized: "Intent.TotalSpent.Dialog", defaultValue: "\(range): you spent \(amount).")
         }
         return .result(value: total.doubleValue, dialog: IntentDialog(text: dialog))
+    }
+}
+
+struct CheckAffordabilityIntent: AppIntent {
+    static let title: LocalizedStringResource = "Intent.CheckAfford.Title"
+    static let description = IntentDescription("Intent.CheckAfford.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+
+    @Parameter(title: "Intent.Parameter.Price", description: "Intent.ParameterDescription.PurchaseAmount", inclusiveRange: (0.01, 1_000_000_000))
+    var amount: Double?
+
+    @Parameter(title: "Intent.Parameter.Category", description: "Intent.ParameterDescription.CheckCategory")
+    var category: CategoryEntity?
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Intent.CheckAfford.Summary \(\.$amount)") {
+            \.$category
+        }
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<Bool> & ProvidesDialog {
+        let now = Date.now
+        let engine = IntentData.engine(around: now)
+        let dayLeft = engine.remaining(for: now)
+        let price = amount.flatMap(IntentData.amount) ?? 0
+        var sentences: [String] = []
+        var categoryLeft: Decimal?
+        var categoryName = ""
+        var categoryBudget: Decimal = 0
+        if let category {
+            let categories = engine.template(for: now)?.sortedCategories ?? []
+            if let match = categories.first(where: { $0.uuid == category.id }) ?? categories.first(where: { $0.name == category.name }) {
+                categoryLeft = match.amount - engine.spent(on: now, category: match)
+                categoryName = match.name
+                categoryBudget = match.amount
+            } else {
+                let name = category.name
+                sentences.append(String(
+                    localized: "Intent.CategoryRemaining.Dialog.NotToday",
+                    defaultValue: "\(name) isn't part of today's plan."
+                ))
+            }
+        }
+        let fitsDay = price <= dayLeft
+        let fitsCategory = categoryLeft.map { price <= $0 } ?? true
+        let dayText = dayLeft.currencyString
+        if price == 0 {
+            if let categoryLeft {
+                let name = categoryName
+                sentences.append(categoryLeft >= 0
+                    ? String(localized: "Intent.CategoryRemaining.Dialog.Left", defaultValue: "\(categoryLeft.currencyString) left for \(name) today, out of \(categoryBudget.currencyString).")
+                    : String(localized: "Intent.CategoryRemaining.Dialog.Over", defaultValue: "You're \((-categoryLeft).currencyString) over on \(name) today."))
+            }
+            sentences.append(dayLeft >= 0
+                ? String(localized: "Intent.Remaining.Dialog.Left", defaultValue: "You have \(dayText) left today.")
+                : String(localized: "Intent.Remaining.Dialog.Over", defaultValue: "You're \((-dayLeft).currencyString) over today's budget."))
+            return .result(value: dayLeft > 0 && (categoryLeft ?? 1) > 0, dialog: IntentDialog(text: sentences.joined(separator: " ")))
+        }
+        let priceText = price.currencyString
+        let afterDay = (dayLeft - price).currencyString
+        if fitsDay && fitsCategory {
+            if let categoryLeft {
+                let afterCategory = (categoryLeft - price).currencyString
+                sentences.append(String(
+                    localized: "Intent.CheckAfford.Dialog.YesCategory",
+                    defaultValue: "Yes. After \(priceText), you'd have \(afterCategory) left for \(categoryName) and \(afterDay) left today."
+                ))
+            } else {
+                sentences.append(String(
+                    localized: "Intent.CheckAfford.Dialog.Yes",
+                    defaultValue: "Yes. After \(priceText), you'd have \(afterDay) left today."
+                ))
+            }
+        } else if fitsDay, let categoryLeft {
+            let short = (price - categoryLeft).currencyString
+            sentences.append(String(
+                localized: "Intent.CheckAfford.Dialog.OverCategory",
+                defaultValue: "That's \(short) more than \(categoryName) has left, but today's budget would still have \(afterDay)."
+            ))
+        } else {
+            let short = (price - dayLeft).currencyString
+            sentences.append(String(
+                localized: "Intent.CheckAfford.Dialog.No",
+                defaultValue: "Not within today's budget. \(priceText) would put you \(short) over."
+            ))
+        }
+        return .result(value: fitsDay && fitsCategory, dialog: IntentDialog(text: sentences.joined(separator: " ")))
     }
 }

@@ -6,13 +6,13 @@ struct ExportDataIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.Export.Title"
     static let description = IntentDescription("Intent.Export.Description")
 
-    @Parameter(title: "Intent.Parameter.ExportKind", default: .records)
+    @Parameter(title: "Intent.Parameter.ExportKind", description: "Intent.ParameterDescription.ExportKind", default: .records)
     var kind: ExportKind
 
-    @Parameter(title: "Intent.Parameter.StartDate", kind: .date)
+    @Parameter(title: "Intent.Parameter.StartDate", description: "Intent.ParameterDescription.ExportStart", kind: .date)
     var start: Date?
 
-    @Parameter(title: "Intent.Parameter.EndDate", kind: .date)
+    @Parameter(title: "Intent.Parameter.EndDate", description: "Intent.ParameterDescription.ExportEnd", kind: .date)
     var end: Date?
 
     static var parameterSummary: some ParameterSummary {

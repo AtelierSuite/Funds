@@ -5,7 +5,7 @@ struct GetDayPlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.GetDayPlan.Title"
     static let description = IntentDescription("Intent.GetDayPlan.Description")
 
-    @Parameter(title: "Intent.Parameter.Date", kind: .date)
+    @Parameter(title: "Intent.Parameter.Date", description: "Intent.ParameterDescription.PlanDate", kind: .date)
     var date: Date?
 
     static var parameterSummary: some ParameterSummary {
@@ -84,8 +84,7 @@ struct SetPlanForDatesIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let interval = IntentData.days(from: start, through: end)
         let template = try IntentData.template(for: plan)
-        let days = IntentData.engine(around: interval.start).days(in: interval).filter { $0 >= interval.start && $0 < interval.end }
-        guard days.count <= 366 else { throw IntentDataError.rangeTooLong }
+        let days = try IntentData.dayList(in: interval)
         IntentData.removeOverrides(in: interval)
         for day in days {
             IntentData.context.insert(DayOverride(dayKey: day, template: template))
@@ -100,14 +99,68 @@ struct SetPlanForDatesIntent: AppIntent {
     }
 }
 
+@available(iOS 27.3, *)
+@AppIntent(.tool)
+struct AssignPlansIntent: AppIntent {
+    static let title: LocalizedStringResource = "Intent.AssignPlans.Title"
+    static let description = IntentDescription("Intent.AssignPlans.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+
+    @Parameter(title: "Intent.Parameter.Assignments", description: "Intent.ParameterDescription.Assignments")
+    var assignments: [DayPlanAssignment]
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Intent.AssignPlans.Summary \(\.$assignments)")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        guard !assignments.isEmpty else { throw $assignments.needsValueError() }
+        var intervals: [DateInterval] = []
+        var planOrder: [BudgetTemplate] = []
+        var planByDay: [Date: BudgetTemplate] = [:]
+        for assignment in assignments {
+            let interval = IntentData.days(from: IntentData.calendarDay(assignment.startDate), through: IntentData.calendarDay(assignment.endDate))
+            let days = try IntentData.dayList(in: interval)
+            let template = try IntentData.template(named: assignment.planName)
+            intervals.append(interval)
+            if !planOrder.contains(where: { $0.uuid == template.uuid }) {
+                planOrder.append(template)
+            }
+            for day in days {
+                planByDay[day] = template
+            }
+        }
+        for interval in intervals {
+            IntentData.removeOverrides(in: interval)
+        }
+        for (day, template) in planByDay {
+            IntentData.context.insert(DayOverride(dayKey: day, template: template))
+        }
+        try await IntentData.commit()
+        let summary = planOrder
+            .compactMap { template -> String? in
+                let days = planByDay.values.filter { $0.uuid == template.uuid }.count
+                guard days > 0 else { return nil }
+                let name = template.name
+                return String(localized: "Intent.AssignPlans.Part", defaultValue: "\(name) for \(days) days")
+            }
+            .formatted(.list(type: .and))
+        return .result(dialog: IntentDialog(text: String(
+            localized: "Intent.AssignPlans.Dialog",
+            defaultValue: "Updated plans: \(summary)."
+        )))
+    }
+}
+
 struct ResetDayPlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.ResetDayPlan.Title"
     static let description = IntentDescription("Intent.ResetDayPlan.Description")
 
-    @Parameter(title: "Intent.Parameter.Date", kind: .date)
+    @Parameter(title: "Intent.Parameter.Date", description: "Intent.ParameterDescription.PlanDate", kind: .date)
     var date: Date?
 
-    @Parameter(title: "Intent.Parameter.EndDate", kind: .date)
+    @Parameter(title: "Intent.Parameter.EndDate", description: "Intent.ParameterDescription.ResetEnd", kind: .date)
     var end: Date?
 
     static var parameterSummary: some ParameterSummary {
@@ -121,6 +174,7 @@ struct ResetDayPlanIntent: AppIntent {
         let day = date ?? .now
         if let end {
             let interval = IntentData.days(from: day, through: end)
+            _ = try IntentData.dayList(in: interval)
             IntentData.removeOverrides(in: interval)
             try await IntentData.commit()
             let range = IntentData.rangeLabel(interval)
@@ -179,10 +233,10 @@ struct SetWeekdayPlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.SetWeekdayPlan.Title"
     static let description = IntentDescription("Intent.SetWeekdayPlan.Description")
 
-    @Parameter(title: "Intent.Parameter.Weekday")
+    @Parameter(title: "Intent.Parameter.Weekday", description: "Intent.ParameterDescription.Weekday")
     var weekday: WeekdayOption
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.WeekdayPlan")
     var plan: PlanEntity?
 
     static var parameterSummary: some ParameterSummary {
@@ -213,7 +267,7 @@ struct CreatePlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.CreatePlan.Title"
     static let description = IntentDescription("Intent.CreatePlan.Description")
 
-    @Parameter(title: "Intent.Property.Name")
+    @Parameter(title: "Intent.Property.Name", description: "Intent.ParameterDescription.PlanNameNew")
     var name: String
 
     static var parameterSummary: some ParameterSummary {
@@ -244,10 +298,10 @@ struct RenamePlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.RenamePlan.Title"
     static let description = IntentDescription("Intent.RenamePlan.Description")
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
 
-    @Parameter(title: "Intent.Property.Name")
+    @Parameter(title: "Intent.Property.Name", description: "Intent.ParameterDescription.PlanNameNew")
     var name: String
 
     static var parameterSummary: some ParameterSummary {
@@ -273,7 +327,7 @@ struct DeletePlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.DeletePlan.Title"
     static let description = IntentDescription("Intent.DeletePlan.Description")
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
 
     static var parameterSummary: some ParameterSummary {
@@ -301,10 +355,10 @@ struct DuplicatePlanIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.DuplicatePlan.Title"
     static let description = IntentDescription("Intent.DuplicatePlan.Description")
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
 
-    @Parameter(title: "Intent.Property.Name")
+    @Parameter(title: "Intent.Property.Name", description: "Intent.ParameterDescription.DuplicateName")
     var name: String?
 
     static var parameterSummary: some ParameterSummary {
