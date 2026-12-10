@@ -2216,31 +2216,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Updated %1$@ days: %2$@."
+            "value" : "Updated plans: %@."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@日分を更新しました：%2$@。"
+            "value" : "プランを更新しました：%@。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@일을 업데이트했습니다: %2$@."
+            "value" : "플랜을 업데이트했습니다: %@."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已更新%1$@天：%2$@。"
+            "value" : "已更新方案：%@。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已更新%1$@天：%2$@。"
+            "value" : "已更新方案：%@。"
           }
         }
       }
@@ -2250,31 +2250,53 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ for %2$@ days"
+            "value" : "%1$@ for %#@days@"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg days"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@を%2$@日"
+            "value" : "%1$@を%2$lld日"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ %2$@일"
+            "value" : "%1$@ %2$lld일"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ %2$@天"
+            "value" : "%1$@ %2$lld天"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ %2$@天"
+            "value" : "%1$@ %2$lld天"
           }
         }
       }

@@ -143,13 +143,12 @@ struct AssignPlansIntent: AppIntent {
                 let days = planByDay.values.filter { $0.uuid == template.uuid }.count
                 guard days > 0 else { return nil }
                 let name = template.name
-                return String(localized: "Intent.AssignPlans.Part", defaultValue: "\(name) for \(String(days)) days")
+                return String(localized: "Intent.AssignPlans.Part", defaultValue: "\(name) for \(days) days")
             }
             .formatted(.list(type: .and))
-        let count = String(planByDay.count)
         return .result(dialog: IntentDialog(text: String(
             localized: "Intent.AssignPlans.Dialog",
-            defaultValue: "Updated \(count) days: \(summary)."
+            defaultValue: "Updated plans: \(summary)."
         )))
     }
 }
