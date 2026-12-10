@@ -2811,40 +2811,6 @@
         }
       }
     },
-    "Intent.CheckAfford.Dialog.CategoryLeft" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ left for %2$@ today, and %3$@ left in today's budget."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%2$@の本日の残りは%1$@、本日の予算全体の残りは%3$@です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 %2$@에 %1$@, 오늘 전체 예산에 %3$@ 남았습니다."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%2$@今天还剩%1$@，今天的总预算还剩%3$@。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%2$@今天還剩%1$@，今天的總預算還剩%3$@。"
-          }
-        }
-      }
-    },
     "Intent.CheckAfford.Dialog.No" : {
       "localizations" : {
         "en" : {

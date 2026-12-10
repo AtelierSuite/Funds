@@ -177,11 +177,13 @@ struct CheckAffordabilityIntent: AppIntent {
         var sentences: [String] = []
         var categoryLeft: Decimal?
         var categoryName = ""
+        var categoryBudget: Decimal = 0
         if let category {
             let categories = engine.template(for: now)?.sortedCategories ?? []
             if let match = categories.first(where: { $0.uuid == category.id }) ?? categories.first(where: { $0.name == category.name }) {
                 categoryLeft = match.amount - engine.spent(on: now, category: match)
                 categoryName = match.name
+                categoryBudget = match.amount
             } else {
                 let name = category.name
                 sentences.append(String(
@@ -195,16 +197,14 @@ struct CheckAffordabilityIntent: AppIntent {
         let dayText = dayLeft.currencyString
         if price == 0 {
             if let categoryLeft {
-                let left = categoryLeft.currencyString
-                sentences.append(String(
-                    localized: "Intent.CheckAfford.Dialog.CategoryLeft",
-                    defaultValue: "\(left) left for \(categoryName) today, and \(dayText) left in today's budget."
-                ))
-            } else {
-                sentences.append(dayLeft >= 0
-                    ? String(localized: "Intent.Remaining.Dialog.Left", defaultValue: "You have \(dayText) left today.")
-                    : String(localized: "Intent.Remaining.Dialog.Over", defaultValue: "You're \((-dayLeft).currencyString) over today's budget."))
+                let name = categoryName
+                sentences.append(categoryLeft >= 0
+                    ? String(localized: "Intent.CategoryRemaining.Dialog.Left", defaultValue: "\(categoryLeft.currencyString) left for \(name) today, out of \(categoryBudget.currencyString).")
+                    : String(localized: "Intent.CategoryRemaining.Dialog.Over", defaultValue: "You're \((-categoryLeft).currencyString) over on \(name) today."))
             }
+            sentences.append(dayLeft >= 0
+                ? String(localized: "Intent.Remaining.Dialog.Left", defaultValue: "You have \(dayText) left today.")
+                : String(localized: "Intent.Remaining.Dialog.Over", defaultValue: "You're \((-dayLeft).currencyString) over today's budget."))
             return .result(value: dayLeft > 0 && (categoryLeft ?? 1) > 0, dialog: IntentDialog(text: sentences.joined(separator: " ")))
         }
         let priceText = price.currencyString
