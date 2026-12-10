@@ -22,6 +22,20 @@ enum IntentData {
         return template
     }
 
+    static func template(named name: String) throws -> BudgetTemplate {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let all = templates()
+        if let exact = all.first(where: { $0.name.localizedCaseInsensitiveCompare(trimmed) == .orderedSame }) {
+            return exact
+        }
+        let partial = all.filter { $0.name.localizedStandardContains(trimmed) || trimmed.localizedStandardContains($0.name) }
+        guard partial.count == 1, let match = partial.first else {
+            var seen: Set<String> = []
+            throw IntentDataError.planNamed(trimmed, available: all.map(\.name).filter { seen.insert($0).inserted })
+        }
+        return match
+    }
+
     static func category(_ entity: CategoryEntity, in template: BudgetTemplate) throws -> TemplateCategory {
         let categories = template.sortedCategories
         guard let match = categories.first(where: { $0.uuid == entity.id }) ?? categories.first(where: { $0.name == entity.name }) else {
@@ -60,7 +74,7 @@ enum IntentData {
         return names
     }
 
-    static func days(from start: Date, through end: Date) -> DateInterval {
+    nonisolated static func days(from start: Date, through end: Date) -> DateInterval {
         let calendar = Calendar.current
         let first = calendar.startOfDay(for: min(start, end))
         let last = calendar.startOfDay(for: max(start, end))
@@ -68,7 +82,7 @@ enum IntentData {
         return DateInterval(start: first, end: next)
     }
 
-    static func rangeLabel(_ interval: DateInterval) -> String {
+    nonisolated static func rangeLabel(_ interval: DateInterval) -> String {
         let calendar = Calendar.current
         let last = calendar.date(byAdding: .day, value: -1, to: interval.end) ?? interval.start
         if calendar.isDate(interval.start, inSameDayAs: last) {
@@ -120,7 +134,7 @@ enum IntentData {
         return Decimal(string: String(value))
     }
 
-    static func dayLabel(_ date: Date) -> String {
+    nonisolated static func dayLabel(_ date: Date) -> String {
         if Calendar.current.isDateInToday(date) {
             return String(localized: "Intent.Day.Today", defaultValue: "Today")
         }
@@ -143,6 +157,7 @@ enum IntentDataError: Error, CustomLocalizedStringResourceConvertible {
     case reminderNotFound
     case rangeTooLong
     case currencyMismatch(code: String)
+    case planNamed(String, available: [String])
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -162,6 +177,8 @@ enum IntentDataError: Error, CustomLocalizedStringResourceConvertible {
             LocalizedStringResource("Intent.Error.RangeTooLong", defaultValue: "Choose a range of a year or less.")
         case .currencyMismatch(let code):
             LocalizedStringResource("Intent.Error.CurrencyMismatch", defaultValue: "This payment is in \(code), which is not the currency Funds uses. Log it by hand in your currency.")
+        case .planNamed(let name, let available):
+            LocalizedStringResource("Intent.Error.PlanNamed", defaultValue: "There's no plan named \(name). Your plans are \(available.formatted(.list(type: .and))).")
         }
     }
 }

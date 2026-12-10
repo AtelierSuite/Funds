@@ -6,6 +6,7 @@ struct SpendRecordEntity: IndexedEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Intent.Parameter.Record")
     static let defaultQuery = SpendRecordEntityQuery()
     static let activityType = "com.tsubuzaki.Fundsee.record"
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     let id: String
 

@@ -4,14 +4,15 @@ import SwiftData
 struct AddCategoryIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.AddCategory.Title"
     static let description = IntentDescription("Intent.AddCategory.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
 
-    @Parameter(title: "Intent.Property.Name")
+    @Parameter(title: "Intent.Property.Name", description: "Intent.ParameterDescription.CategoryName")
     var name: String
 
-    @Parameter(title: "Intent.Parameter.Budget", default: 0, inclusiveRange: (0, 1_000_000_000))
+    @Parameter(title: "Intent.Parameter.Budget", description: "Intent.ParameterDescription.DailyBudget", default: 0, inclusiveRange: (0, 1_000_000_000))
     var amount: Double
 
     static var parameterSummary: some ParameterSummary {
@@ -43,14 +44,15 @@ struct AddCategoryIntent: AppIntent {
 struct SetCategoryBudgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.SetCategoryBudget.Title"
     static let description = IntentDescription("Intent.SetCategoryBudget.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
 
-    @Parameter(title: "Intent.Parameter.Category")
+    @Parameter(title: "Intent.Parameter.Category", description: "Intent.ParameterDescription.CategoryInPlan")
     var category: CategoryEntity
 
-    @Parameter(title: "Intent.Parameter.Budget", inclusiveRange: (0, 1_000_000_000))
+    @Parameter(title: "Intent.Parameter.Budget", description: "Intent.ParameterDescription.DailyBudget", inclusiveRange: (0, 1_000_000_000))
     var amount: Double
 
     static var parameterSummary: some ParameterSummary {
@@ -77,13 +79,13 @@ struct RenameCategoryIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.RenameCategory.Title"
     static let description = IntentDescription("Intent.RenameCategory.Description")
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
 
-    @Parameter(title: "Intent.Parameter.Category")
+    @Parameter(title: "Intent.Parameter.Category", description: "Intent.ParameterDescription.CategoryInPlan")
     var category: CategoryEntity
 
-    @Parameter(title: "Intent.Property.Name")
+    @Parameter(title: "Intent.Property.Name", description: "Intent.ParameterDescription.CategoryName")
     var name: String
 
     static var parameterSummary: some ParameterSummary {
@@ -110,10 +112,10 @@ struct DeleteCategoryIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.DeleteCategory.Title"
     static let description = IntentDescription("Intent.DeleteCategory.Description")
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
 
-    @Parameter(title: "Intent.Parameter.Category")
+    @Parameter(title: "Intent.Parameter.Category", description: "Intent.ParameterDescription.CategoryInPlan")
     var category: CategoryEntity
 
     static var parameterSummary: some ParameterSummary {

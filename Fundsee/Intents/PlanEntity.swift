@@ -5,6 +5,7 @@ struct PlanEntity: IndexedEntity {
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Intent.Parameter.Plan")
     static let defaultQuery = PlanEntityQuery()
     static let activityType = "com.tsubuzaki.Fundsee.plan"
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     let id: String
 

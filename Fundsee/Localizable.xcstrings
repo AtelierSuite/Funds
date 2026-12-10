@@ -2177,6 +2177,176 @@
         }
       }
     },
+    "Intent.AssignPlans.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chooses which plan specific days use, such as next week's shifts or a vacation, without changing your week plan. Sets several days or date ranges to different plans at once."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来週のシフトや休暇など、特定の日に使うプランを一週間の予定を変えずに選びます。複数の日や期間に、それぞれ別のプランをまとめて設定できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 주 근무나 휴가처럼 특정 날짜에 사용할 플랜을 주간 계획을 바꾸지 않고 선택합니다. 여러 날짜나 기간에 서로 다른 플랜을 한 번에 지정할 수 있습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在不更改每周安排的情况下，为特定日期选择方案，例如下周的班次或假期。可一次为多个日期或日期范围设置不同的方案。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在不更改每週安排的情況下，為特定日期選擇方案，例如下週的班次或假期。可一次為多個日期或日期範圍設定不同的方案。"
+          }
+        }
+      }
+    },
+    "Intent.AssignPlans.Dialog" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated %1$@ days: %2$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@日分を更新しました：%2$@。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@일을 업데이트했습니다: %2$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已更新%1$@天：%2$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已更新%1$@天：%2$@。"
+          }
+        }
+      }
+    },
+    "Intent.AssignPlans.Part" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ for %2$@ days"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@を%2$@日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@일"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@天"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@天"
+          }
+        }
+      }
+    },
+    "Intent.AssignPlans.Summary ${assignments}" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set ${assignments}"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${assignments}を設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${assignments} 설정"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置${assignments}"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定${assignments}"
+          }
+        }
+      }
+    },
+    "Intent.AssignPlans.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Plans for Days"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日ごとのプランを設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜별 플랜 설정"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置每天的方案"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定每天的方案"
+          }
+        }
+      }
+    },
     "Intent.BudgetStatus.Description" : {
       "localizations" : {
         "en" : {
@@ -2581,6 +2751,278 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查看類別預算"
+          }
+        }
+      }
+    },
+    "Intent.CheckAfford.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checks whether a purchase fits in what's left of today's budget, overall or in one category, and says how much would remain. Without a price, it tells you how much is left today, in total or for the category."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入が本日の残りの予算（全体またはカテゴリ）に収まるかを確認し、購入後の残りをお知らせします。金額を指定しない場合は、本日の残り（全体またはカテゴリ）をお知らせします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매가 오늘 남은 예산(전체 또는 카테고리) 안에 들어가는지 확인하고 구매 후 남는 금액을 알려 줍니다. 금액을 지정하지 않으면 오늘 남은 금액을 전체 또는 카테고리별로 알려 줍니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查一笔购买是否在今天剩余的预算（总预算或某个类别）之内，并告诉你购买后还剩多少。未指定金额时，告诉你今天总共或该类别还剩多少。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查一筆購買是否在今天剩餘的預算（總預算或某個類別）之內，並告訴你購買後還剩多少。未指定金額時，告訴你今天總共或該類別還剩多少。"
+          }
+        }
+      }
+    },
+    "Intent.CheckAfford.Dialog.CategoryLeft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ left for %2$@ today, and %3$@ left in today's budget."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@の本日の残りは%1$@、本日の予算全体の残りは%3$@です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 %2$@에 %1$@, 오늘 전체 예산에 %3$@ 남았습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@今天还剩%1$@，今天的总预算还剩%3$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@今天還剩%1$@，今天的總預算還剩%3$@。"
+          }
+        }
+      }
+    },
+    "Intent.CheckAfford.Dialog.No" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not within today's budget. %1$@ would put you %2$@ over."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本日の予算には収まりません。%1$@を使うと%2$@の超過になります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 예산을 넘습니다. %1$@을(를) 쓰면 %2$@ 초과합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超出今天的预算。花%1$@会超支%2$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超出今天的預算。花%1$@會超支%2$@。"
+          }
+        }
+      }
+    },
+    "Intent.CheckAfford.Dialog.OverCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's %1$@ more than %2$@ has left, but today's budget would still have %3$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@の残りを%1$@上回りますが、本日の予算全体ではまだ%3$@残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@에 남은 금액보다 %1$@ 많지만, 오늘 전체 예산에는 %3$@ 남습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这比%2$@的剩余多%1$@，但今天的总预算仍会剩%3$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這比%2$@的剩餘多%1$@，但今天的總預算仍會剩%3$@。"
+          }
+        }
+      }
+    },
+    "Intent.CheckAfford.Dialog.Yes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes. After %1$@, you'd have %2$@ left today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はい。%1$@を使うと、本日の残りは%2$@になります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네. %1$@을(를) 쓰면 오늘 %2$@ 남습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以。花%1$@后，今天还剩%2$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以。花%1$@後，今天還剩%2$@。"
+          }
+        }
+      }
+    },
+    "Intent.CheckAfford.Dialog.YesCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes. After %1$@, you'd have %2$@ left for %3$@ and %4$@ left today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はい。%1$@を使うと、%3$@の残りは%2$@、本日の残りは%4$@になります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네. %1$@을(를) 쓰면 %3$@에 %2$@, 오늘 %4$@ 남습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以。花%1$@后，%3$@还剩%2$@，今天还剩%4$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以。花%1$@後，%3$@還剩%2$@，今天還剩%4$@。"
+          }
+        }
+      }
+    },
+    "Intent.CheckAfford.Summary ${amount}" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check if ${amount} fits today's budget"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${amount}が本日の予算に収まるか確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${amount}이(가) 오늘 예산에 맞는지 확인"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查${amount}是否在今天的预算内"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查${amount}是否在今天的預算內"
+          }
+        }
+      }
+    },
+    "Intent.CheckAfford.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Affordability"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "予算内で買えるか確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매 가능 여부 확인"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查能否负担"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查能否負擔"
           }
         }
       }
@@ -4145,6 +4587,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "還沒有記錄任何支出。"
+          }
+        }
+      }
+    },
+    "Intent.Error.PlanNamed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There's no plan named %1$@. Your plans are %2$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%1$@」というプランはありません。プランは%2$@です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 플랜이 없습니다. 현재 플랜은 %2$@입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有名为“%1$@”的方案。你的方案有%2$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有名為「%1$@」的方案。你的方案有%2$@。"
           }
         }
       }
@@ -6325,6 +6801,74 @@
         }
       }
     },
+    "Intent.Parameter.Assignment" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day Plan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日のプラン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜 플랜"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日期方案"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日期方案"
+          }
+        }
+      }
+    },
+    "Intent.Parameter.Assignments" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan Changes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランの変更"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플랜 변경"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案更改"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案變更"
+          }
+        }
+      }
+    },
     "Intent.Parameter.Budget" : {
       "localizations" : {
         "en" : {
@@ -6767,6 +7311,40 @@
         }
       }
     },
+    "Intent.Parameter.Price" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "金額"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가격"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "价格"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "價格"
+          }
+        }
+      }
+    },
     "Intent.Parameter.Record" : {
       "localizations" : {
         "en" : {
@@ -6967,6 +7545,1298 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "星期"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.AssignmentEnd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last day that uses the plan. For a single day, use the start date again."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランを使う最後の日。1日だけの場合は開始日と同じ日を指定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플랜을 쓰는 마지막 날. 하루만이면 시작일과 같은 날을 지정합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用该方案的最后一天。只有一天时与开始日期相同。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用該方案的最後一天。只有一天時與開始日期相同。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Assignments" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One item per plan change. Each item names a plan and the first and last day that should use it, so several days or ranges can use different plans."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランの変更ごとに1件。各項目でプランと、それを使う最初と最後の日を指定するので、複数の日や期間に別々のプランを設定できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플랜 변경마다 한 항목. 각 항목에 플랜과 그 플랜을 쓸 첫날과 마지막 날을 지정하므로, 여러 날짜나 기간에 서로 다른 플랜을 줄 수 있습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次方案更改一项。每项指定一个方案以及使用它的第一天和最后一天，因此可以为多个日期或范围设置不同的方案。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次方案變更一項。每項指定一個方案以及使用它的第一天和最後一天，因此可以為多個日期或範圍設定不同的方案。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.AssignmentStart" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first day that uses the plan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランを使う最初の日。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플랜을 쓰는 첫날."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用该方案的第一天。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用該方案的第一天。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Carryover" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What happens to unused budget or overspending: leave it, carry it to the next day, or carry it to the next week."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使わなかった予算や超過分の扱い：そのままにする、翌日に繰り越す、翌週に繰り越す、のいずれか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 예산이나 초과분의 처리: 그대로 두기, 다음 날로 넘기기, 다음 주로 넘기기 중 하나."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未用完的预算或超支的处理方式：保持不变、结转到次日或结转到下周。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未用完的預算或超支的處理方式：保持不變、結轉到隔天或結轉到下週。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.CategoryInPlan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A category in the chosen plan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選んだプランに含まれるカテゴリ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 플랜에 있는 카테고리."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所选方案中的类别。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所選方案中的類別。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.CategoryName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name to give the category, such as Coffee or Transport."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリに付ける名前（例：コーヒー、交通費）。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카테고리에 붙일 이름(예: 커피, 교통비)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "类别的名称，例如咖啡或交通。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "類別的名稱，例如咖啡或交通。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.CheckCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The budget category the purchase would come from, such as Dinner for a bowl of ramen in the evening. Leave empty to check today's total budget."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入にあてる予算カテゴリ（例：夜のラーメンなら夕食）。空欄の場合は本日の予算全体を確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매에 쓸 예산 카테고리(예: 저녁에 먹는 라면이면 저녁 식사). 비워 두면 오늘 전체 예산을 확인합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这笔购买所属的预算类别，例如晚上吃拉面对应晚餐。留空则检查今天的总预算。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這筆購買所屬的預算類別，例如晚上吃拉麵對應晚餐。留空則檢查今天的總預算。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.DailyBudget" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The budget per day for this category, as a plain number in the currency Funds uses."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このカテゴリの1日の予算。Fundsで使用している通貨の数値で指定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 카테고리의 하루 예산. Funds에서 사용하는 통화의 숫자로 지정합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此类别的每日预算，用Funds所用货币的数字表示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此類別的每日預算，用Funds所用貨幣的數字表示。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.DuplicateName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name for the copy. Leave empty to name it automatically."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピーの名前。空欄の場合は自動で名前を付けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복사본 이름. 비워 두면 자동으로 이름을 붙입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "副本的名称。留空则自动命名。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "副本的名稱。留空則自動命名。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.ExportEnd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last day of records to export. Leave empty to end today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出す記録の終了日。空欄の場合は本日までです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내보낼 기록의 마지막 날. 비워 두면 오늘까지입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要导出记录的最后一天。留空则到今天为止。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要匯出記錄的最後一天。留空則到今天為止。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.ExportKind" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether to export spending records or plans."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支出記録とプランのどちらを書き出すか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지출 기록과 플랜 중 무엇을 내보낼지."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出支出记录还是方案。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出支出記錄還是方案。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.ExportStart" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first day of records to export. Leave empty to start from the earliest record."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出す記録の開始日。空欄の場合は最初の記録からです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내보낼 기록의 시작일. 비워 두면 가장 오래된 기록부터입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要导出记录的第一天。留空则从最早的记录开始。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要匯出記錄的第一天。留空則從最早的記錄開始。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.FilterCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only include spending in this category. Leave empty for all categories."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このカテゴリの支出だけを対象にします。空欄の場合はすべてのカテゴリです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 카테고리의 지출만 포함합니다. 비워 두면 모든 카테고리입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只包含此类别的支出。留空则包含所有类别。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只包含此類別的支出。留空則包含所有類別。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.NewAmount" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The corrected amount, as a plain number in the currency Funds uses. Leave empty to keep it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訂正後の金額。Fundsで使用している通貨の数値で指定します。空欄の場合は変更しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수정할 금액. Funds에서 사용하는 통화의 숫자로 지정합니다. 비워 두면 그대로 둡니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更正后的金额，用Funds所用货币的数字表示。留空则保持不变。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更正後的金額，用Funds所用貨幣的數字表示。留空則保持不變。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.NewCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The category to move the record to. Leave empty to keep it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録の移動先のカテゴリ。空欄の場合は変更しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록을 옮길 카테고리. 비워 두면 그대로 둡니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要将记录移到的类别。留空则保持不变。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要將記錄移到的類別。留空則保持不變。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.NewNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new note. Leave empty to keep it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいメモ。空欄の場合は変更しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 메모. 비워 두면 그대로 둡니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新的备注。留空则保持不变。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新的備註。留空則保持不變。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional short text, such as the shop or what was bought."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "店名や買ったものなどの短いメモ（任意）。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가게 이름이나 산 물건 같은 짧은 메모(선택)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可选的简短备注，例如商店或所买的东西。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可選的簡短備註，例如商店或所買的東西。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.OverallAmount" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new budget for the whole week or month, as a plain number in the currency Funds uses."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週または月全体の新しい予算。Fundsで使用している通貨の数値で指定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주 또는 월 전체의 새 예산. Funds에서 사용하는 통화의 숫자로 지정합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整周或整月的新预算，用Funds所用货币的数字表示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整週或整月的新預算，用Funds所用貨幣的數字表示。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.OverallBudget" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether to use the weekly or the monthly overall budget, a shared pool on top of the daily category budgets."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週間または月間の全体予算のどちらを使うか。全体予算は、カテゴリごとの1日の予算とは別の共通の予算枠です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주간 또는 월간 전체 예산 중 어느 것을 쓸지. 전체 예산은 카테고리별 하루 예산과 별도로 함께 쓰는 예산입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用每周还是每月的总预算。总预算是在各类别每日预算之外共用的额度。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用每週還是每月的總預算。總預算是在各類別每日預算之外共用的額度。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Period" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which period to report on: today, this week, this month or this year."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対象の期間：本日、今週、今月、今年のいずれか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알려 줄 기간: 오늘, 이번 주, 이번 달, 올해 중 하나."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要报告的期间：今天、本周、本月或今年。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要報告的期間：今天、本週、本月或今年。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Plan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A plan is a set of daily category budgets for one kind of day, such as working at the office or a day off."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランは、出社日や休日など、日の種類ごとに決めたカテゴリ別の1日の予算のセットです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플랜은 출근일이나 쉬는 날처럼 날의 종류별로 정한 카테고리별 하루 예산 묶음입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案是针对某类日子（如到公司上班或休息日）的一组各类别每日预算。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案是針對某類日子（如到公司上班或休假日）的一組各類別每日預算。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.PlanDate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day to check or change. Leave empty for today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認または変更する日。空欄の場合は本日です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인하거나 변경할 날짜. 비워 두면 오늘입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要查看或更改的日期。留空则为今天。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要查看或更改的日期。留空則為今天。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.PlanName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name of one of the user's plans, as it appears in Funds."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユーザーのプランの名前。Fundsに表示されているとおりに指定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용자 플랜의 이름. Funds에 표시된 그대로 지정합니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用户某个方案的名称，与Funds中显示的一致。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用者某個方案的名稱，與Funds中顯示的一致。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.PlanNameNew" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name to give the plan, such as Office Day or Travel."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プランに付ける名前（例：出社日、旅行）。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "플랜에 붙일 이름(예: 출근일, 여행)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案的名称，例如上班日或旅行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案的名稱，例如上班日或旅行。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.PurchaseAmount" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The price of what the user wants to buy, as a plain number in the currency Funds uses. Leave empty to only report what is left."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "買いたいものの金額。Fundsで使用している通貨の数値で指定します。空欄の場合は残りの金額だけをお知らせします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사려는 물건의 가격. Funds에서 사용하는 통화의 숫자로 지정합니다. 비워 두면 남은 금액만 알려 줍니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想买的东西的价格，用Funds所用货币的数字表示。留空则只报告剩余金额。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "想買的東西的價格，用Funds所用貨幣的數字表示。留空則只報告剩餘金額。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.RangeEnd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last day to include. Leave empty to end today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集計の終了日。空欄の場合は本日までです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "포함할 마지막 날. 비워 두면 오늘까지입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含的最后一天。留空则到今天为止。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含的最後一天。留空則到今天為止。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.RangeStart" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first day to include. Leave empty to start at the beginning of this month."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "集計の開始日。空欄の場合は今月の初日からです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "포함할 첫날. 비워 두면 이번 달 1일부터입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含的第一天。留空则从本月第一天开始。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含的第一天。留空則從本月第一天開始。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Record" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The spending record to change, found by its date, amount, category or note."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更する支出記録。日付、金額、カテゴリ、メモで探します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경할 지출 기록. 날짜, 금액, 카테고리, 메모로 찾습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要更改的支出记录，可按日期、金额、类别或备注查找。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要更改的支出記錄，可依日期、金額、類別或備註尋找。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.RecordsDate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day to list spending for. Leave empty for today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支出を一覧にする日。空欄の場合は本日です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지출을 볼 날짜. 비워 두면 오늘입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要列出支出的日期。留空则为今天。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要列出支出的日期。留空則為今天。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.ReminderMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional text for the reminder. Leave empty for the standard message."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リマインダーの文面（任意）。空欄の場合は標準のメッセージです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 문구(선택). 비워 두면 기본 메시지입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可选的提醒文字。留空则使用默认消息。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可選的提醒文字。留空則使用預設訊息。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.ReminderTime" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The time of day the reminder appears."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リマインダーが届く時刻。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 오는 시각."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提醒出现的时间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提醒出現的時間。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.ResetEnd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last day to reset, for a range of days. Leave empty to reset only one day."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期間で戻す場合の最終日。空欄の場合は1日だけ戻します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기간으로 되돌릴 때의 마지막 날. 비워 두면 하루만 되돌립니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按日期范围恢复时的最后一天。留空则只恢复一天。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依日期範圍還原時的最後一天。留空則只還原一天。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.SpendAmount" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much was spent, as a plain number in the currency Funds uses. For ¥1,200, use 1200."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使った金額。Fundsで使用している通貨の数値で指定します（例：¥1,200なら1200）。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지출한 금액. Funds에서 사용하는 통화의 숫자로 지정합니다(예: ₩12,000이면 12000)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "花费的金额，用Funds所用货币的数字表示（例如¥1,200写作1200）。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "花費的金額，用Funds所用貨幣的數字表示（例如¥1,200寫作1200）。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.SpendCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The budget category the money went to, such as Lunch or Beverages. Pick the closest of the user's categories."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お金を使った予算カテゴリ（例：昼食、飲料）。ユーザーのカテゴリから最も近いものを選びます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "돈을 쓴 예산 카테고리(예: 점심 식사, 음료). 사용자의 카테고리 중 가장 가까운 것을 고릅니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这笔钱所属的预算类别，例如午餐或饮料。从用户的类别中选择最接近的一个。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這筆錢所屬的預算類別，例如午餐或飲料。從使用者的類別中選擇最接近的一個。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.SpendDate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day the money was spent. Leave empty for today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "お金を使った日。空欄の場合は本日です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "돈을 쓴 날짜. 비워 두면 오늘입니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "花钱的日期。留空则为今天。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "花錢的日期。留空則為今天。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Tab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The screen to open: Today, Week, Month, Year or More."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開くタブ：本日、週間、月間、年間、その他のいずれか。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "열 탭: 오늘, 주간, 월간, 연간, 더 보기 중 하나."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要打开的标签页：今天、周、月、年或更多。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要打開的標籤頁：今天、週、月、年或更多。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Weekday" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The day of the week to change. The choice applies every week."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更する曜日。毎週に適用されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경할 요일. 매주 적용됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要更改的星期几，每周都会生效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要更改的星期幾，每週都會生效。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.WeekdayPlan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The plan to use on that weekday every week. Leave empty to give it no plan."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "毎週その曜日に使うプラン。空欄の場合はプランなしになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매주 그 요일에 쓸 플랜. 비워 두면 플랜이 없어집니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每周该天使用的方案。留空则不设方案。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每週該天使用的方案。留空則不設方案。"
           }
         }
       }

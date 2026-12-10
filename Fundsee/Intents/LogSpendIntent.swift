@@ -4,17 +4,18 @@ import SwiftData
 struct LogSpendIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.LogSpend.Title"
     static let description = IntentDescription("Intent.LogSpend.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Intent.Parameter.Category")
+    @Parameter(title: "Intent.Parameter.Category", description: "Intent.ParameterDescription.SpendCategory")
     var category: CategoryEntity
 
-    @Parameter(title: "Common.Amount", inclusiveRange: (0.01, 1_000_000_000))
+    @Parameter(title: "Common.Amount", description: "Intent.ParameterDescription.SpendAmount", inclusiveRange: (0.01, 1_000_000_000))
     var amount: Double
 
-    @Parameter(title: "Intent.Parameter.Date", kind: .date)
+    @Parameter(title: "Intent.Parameter.Date", description: "Intent.ParameterDescription.SpendDate", kind: .date)
     var date: Date?
 
-    @Parameter(title: "Intent.Parameter.Note")
+    @Parameter(title: "Intent.Parameter.Note", description: "Intent.ParameterDescription.Note")
     var note: String?
 
     static var parameterSummary: some ParameterSummary {
@@ -150,14 +151,15 @@ extension IntentData {
 struct LogOverallSpendIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.LogOverall.Title"
     static let description = IntentDescription("Intent.LogOverall.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Intent.Parameter.OverallBudget")
+    @Parameter(title: "Intent.Parameter.OverallBudget", description: "Intent.ParameterDescription.OverallBudget")
     var budget: OverallBudgetKind
 
-    @Parameter(title: "Common.Amount", inclusiveRange: (0.01, 1_000_000_000))
+    @Parameter(title: "Common.Amount", description: "Intent.ParameterDescription.SpendAmount", inclusiveRange: (0.01, 1_000_000_000))
     var amount: Double
 
-    @Parameter(title: "Intent.Parameter.Note")
+    @Parameter(title: "Intent.Parameter.Note", description: "Intent.ParameterDescription.Note")
     var note: String?
 
     static var parameterSummary: some ParameterSummary {
@@ -192,11 +194,12 @@ struct LogOverallSpendIntent: AppIntent {
 struct GetSpendRecordsIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.GetRecords.Title"
     static let description = IntentDescription("Intent.GetRecords.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Intent.Parameter.Date", kind: .date)
+    @Parameter(title: "Intent.Parameter.Date", description: "Intent.ParameterDescription.RecordsDate", kind: .date)
     var date: Date?
 
-    @Parameter(title: "Intent.Parameter.Category")
+    @Parameter(title: "Intent.Parameter.Category", description: "Intent.ParameterDescription.FilterCategory")
     var category: CategoryEntity?
 
     static var parameterSummary: some ParameterSummary {
@@ -227,17 +230,18 @@ struct GetSpendRecordsIntent: AppIntent {
 struct EditSpendRecordIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.EditRecord.Title"
     static let description = IntentDescription("Intent.EditRecord.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Intent.Parameter.Record")
+    @Parameter(title: "Intent.Parameter.Record", description: "Intent.ParameterDescription.Record")
     var record: SpendRecordEntity
 
-    @Parameter(title: "Common.Amount", inclusiveRange: (0.01, 1_000_000_000))
+    @Parameter(title: "Common.Amount", description: "Intent.ParameterDescription.NewAmount", inclusiveRange: (0.01, 1_000_000_000))
     var amount: Double?
 
-    @Parameter(title: "Intent.Parameter.Category")
+    @Parameter(title: "Intent.Parameter.Category", description: "Intent.ParameterDescription.NewCategory")
     var category: CategoryEntity?
 
-    @Parameter(title: "Intent.Parameter.Note")
+    @Parameter(title: "Intent.Parameter.Note", description: "Intent.ParameterDescription.NewNote")
     var note: String?
 
     static var parameterSummary: some ParameterSummary {
@@ -278,8 +282,9 @@ struct EditSpendRecordIntent: AppIntent {
 struct DeleteSpendRecordIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.DeleteRecord.Title"
     static let description = IntentDescription("Intent.DeleteRecord.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Intent.Parameter.Record")
+    @Parameter(title: "Intent.Parameter.Record", description: "Intent.ParameterDescription.Record")
     var record: SpendRecordEntity
 
     static var parameterSummary: some ParameterSummary {
@@ -296,6 +301,7 @@ struct DeleteSpendRecordIntent: AppIntent {
 struct UndoLastSpendIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.UndoLast.Title"
     static let description = IntentDescription("Intent.UndoLast.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {

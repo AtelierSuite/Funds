@@ -5,13 +5,13 @@ struct AddPlanReminderIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.AddReminder.Title"
     static let description = IntentDescription("Intent.AddReminder.Description")
 
-    @Parameter(title: "Intent.Parameter.Plan")
+    @Parameter(title: "Intent.Parameter.Plan", description: "Intent.ParameterDescription.Plan")
     var plan: PlanEntity
 
-    @Parameter(title: "Intent.Parameter.Time", kind: .time)
+    @Parameter(title: "Intent.Parameter.Time", description: "Intent.ParameterDescription.ReminderTime", kind: .time)
     var time: Date
 
-    @Parameter(title: "Intent.Parameter.Message")
+    @Parameter(title: "Intent.Parameter.Message", description: "Intent.ParameterDescription.ReminderMessage")
     var message: String?
 
     static var parameterSummary: some ParameterSummary {
@@ -74,11 +74,12 @@ struct ClearPlanRemindersIntent: AppIntent {
 struct SetOverallBudgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.SetOverallBudget.Title"
     static let description = IntentDescription("Intent.SetOverallBudget.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Intent.Parameter.OverallBudget")
+    @Parameter(title: "Intent.Parameter.OverallBudget", description: "Intent.ParameterDescription.OverallBudget")
     var budget: OverallBudgetKind
 
-    @Parameter(title: "Common.Amount", inclusiveRange: (0, 1_000_000_000))
+    @Parameter(title: "Common.Amount", description: "Intent.ParameterDescription.OverallAmount", inclusiveRange: (0, 1_000_000_000))
     var amount: Double
 
     static var parameterSummary: some ParameterSummary {
@@ -106,7 +107,7 @@ struct SetCarryoverIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.SetCarryover.Title"
     static let description = IntentDescription("Intent.SetCarryover.Description")
 
-    @Parameter(title: "Intent.Parameter.Carryover")
+    @Parameter(title: "Intent.Parameter.Carryover", description: "Intent.ParameterDescription.Carryover")
     var behavior: CarryoverOption
 
     static var parameterSummary: some ParameterSummary {
@@ -124,6 +125,7 @@ struct SetCarryoverIntent: AppIntent {
 struct GetOverallBudgetIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.GetOverallBudget.Title"
     static let description = IntentDescription("Intent.GetOverallBudget.Description")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Intent.Parameter.OverallBudget")
     var budget: OverallBudgetKind
@@ -161,7 +163,7 @@ struct OpenTabIntent: AppIntent {
     static let description = IntentDescription("Intent.OpenTab.Description")
     static let supportedModes: IntentModes = .foreground(.immediate)
 
-    @Parameter(title: "Intent.Parameter.Tab")
+    @Parameter(title: "Intent.Parameter.Tab", description: "Intent.ParameterDescription.Tab")
     var tab: AppTabOption
 
     static var parameterSummary: some ParameterSummary {
