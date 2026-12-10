@@ -1,6 +1,6 @@
 ---
 name: check-budget
-description: Answers money questions in Funds, such as "Can I afford ramen today?", "How much is left this week?", "Am I over budget this month?" or "How much did I spend on coffee in November?"
+description: Answers money questions in Funds, such as "Can I afford ramen today?", "How much is left this week?", "Am I over budget this month?" or "How much did I spend on coffee in November?", and in Japanese 「今日ラーメン食べても大丈夫？」, 「今週あといくら使える？」 or 「今月予算オーバーしてる？」
 ---
 Funds gives each day a budget from the plan that day uses. Each plan splits the day into category budgets. There can also be a weekly and a monthly overall budget, a shared pool on top of the daily budgets.
 
