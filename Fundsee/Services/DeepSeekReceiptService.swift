@@ -35,7 +35,7 @@ enum ReceiptAIError: Error, LocalizedError, CustomLocalizedStringResourceConvert
 
 enum DeepSeekReceiptService {
     private static let endpoint = URL(string: "https://api.deepseek.com/chat/completions")!
-    private static let model = "deepseek-chat"
+    private static let model = "deepseek-flash"
 
     static func analyzeImageData(_ data: Data, categories: [String], referenceDate: Date = .now) async throws -> ExtractedExpense {
         guard let key = KeychainStore.loadAPIKey(), !key.isEmpty else {
@@ -67,10 +67,18 @@ enum DeepSeekReceiptService {
         let systemPrompt = """
         You extract a single expense transaction from OCR text of a payment screenshot or receipt.
         Respond with a JSON object containing exactly these keys:
-        - "amount": positive number representing the total paid amount (0 if no expense is present)
+        - "amount": positive number representing the actual paid amount (0 if no expense is present)
         - "category": the single best matching category name from the provided list
         - "date": transaction timestamp in "yyyy-MM-dd HH:mm" or "yyyy-MM-dd" format (omit or use empty string if not visible)
         - "note": short merchant or item description (empty string if unclear)
+
+        EXAMPLE JSON OUTPUT:
+        {
+          "amount": 35.5,
+          "category": "餐饮美食",
+          "date": "2026-12-11 12:30",
+          "note": "麦当劳午餐"
+        }
         """
         let userPrompt = """
         Reference date: \(referenceText)
@@ -82,6 +90,8 @@ enum DeepSeekReceiptService {
         let body: [String: Any] = [
             "model": model,
             "temperature": 0.1,
+            "max_tokens": 512,
+            "thinking": ["type": "disabled"],
             "response_format": ["type": "json_object"],
             "messages": [
                 ["role": "system", "content": systemPrompt],
