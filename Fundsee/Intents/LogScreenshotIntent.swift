@@ -7,7 +7,12 @@ struct LogScreenshotIntent: AppIntent {
     static let title: LocalizedStringResource = "Intent.LogScreenshot.Title"
     static let description = IntentDescription("Intent.LogScreenshot.Description")
 
-    @Parameter(title: "Intent.Parameter.Image", description: "Intent.ParameterDescription.Image", supportedContentTypes: [.image])
+    @Parameter(
+        title: "Intent.Parameter.Image",
+        description: "Intent.ParameterDescription.Image",
+        supportedContentTypes: [.image],
+        inputConnectionBehavior: .connectToPreviousIntentResult
+    )
     var image: IntentFile
 
     @Parameter(title: "Intent.Parameter.ConfirmBeforeSaving", description: "Intent.ParameterDescription.ConfirmBeforeSaving", default: false)
