@@ -25,16 +25,6 @@ struct MoreView: View {
                         SettingsLabel(title: "More.MonthlyCategories", systemImage: "list.bullet.rectangle.portrait.fill", color: .indigo)
                     }
                     NavigationLink {
-                        TemplatesEditorView()
-                    } label: {
-                        SettingsLabel(title: "More.BudgetTemplates", systemImage: AppSymbol.budgetTemplate, color: .green)
-                    }
-                    NavigationLink {
-                        WeekPlanEditorView()
-                    } label: {
-                        SettingsLabel(title: "More.WeekPlan", systemImage: "calendar", color: .blue)
-                    }
-                    NavigationLink {
                         OverallBudgetsView()
                     } label: {
                         SettingsLabel(title: "More.OverallBudgets", systemImage: "basket.fill", color: .teal)

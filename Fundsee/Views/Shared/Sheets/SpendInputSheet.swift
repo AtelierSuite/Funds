@@ -44,7 +44,7 @@ struct SpendInputSheet: View {
     }
 
     private var category: TemplateCategory? {
-        let categories = store.engine(around: date).template(for: date)?.sortedCategories ?? []
+        let categories = store.engine(around: date).monthlyCategories
         if let categoryID, !categoryID.isEmpty, let match = categories.first(where: { $0.uuid == categoryID }) {
             return match
         }
@@ -54,14 +54,30 @@ struct SpendInputSheet: View {
     private var budget: Decimal? {
         let engine = store.engine(around: date)
         switch scope {
-        case .day: return category?.amount
-        case .week: return engine.weeklyExtra
-        case .month: return engine.monthlyExtra
+        case .day:
+            guard let category else { return nil }
+            let monthly = engine.monthlyCategoryBudget(for: category)
+            return monthly > 0 ? monthly : nil
+        case .week:
+            return engine.weeklyExtra
+        case .month:
+            return engine.monthlyExtra
         }
     }
 
     private var spent: Decimal {
         recordedEntries.reduce(0) { $0 + $1.amount }
+    }
+
+    private var previewUsed: Decimal {
+        guard scope == .day else { return spent }
+        let engine = store.engine(around: date)
+        let month = engine.monthInterval(containing: date)
+        let targetID = category?.uuid ?? categoryID ?? ""
+        let targetName = category?.name ?? categoryName
+        return engine.entries(in: month)
+            .filter { $0.scope == .day && ((!targetID.isEmpty && $0.categoryID == targetID) || $0.categoryName == targetName) }
+            .reduce(0) { $0 + $1.amount }
     }
 
     private var recordedTitle: String {
@@ -160,7 +176,7 @@ struct SpendInputSheet: View {
 
             if let budget {
                 SpendPreviewBar(
-                    used: spent,
+                    used: previewUsed,
                     pending: max(0, amount ?? 0),
                     budget: budget,
                     tint: category?.iconColor ?? .accentColor

@@ -37,13 +37,12 @@ enum OverallBudgetKind: String, AppEnum {
 }
 
 enum CarryoverOption: String, AppEnum {
-    case leaveAsIs, nextDay, nextWeek
+    case leaveAsIs, nextMonth
 
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Intent.Parameter.Carryover")
     static let caseDisplayRepresentations: [CarryoverOption: DisplayRepresentation] = [
         .leaveAsIs: "Carryover.LeaveAsIs.Title",
-        .nextDay: "Carryover.NextDay.Title",
-        .nextWeek: "Carryover.NextWeek.Title",
+        .nextMonth: "Carryover.NextMonth.Title",
     ]
 
     var behavior: CarryoverBehavior {
@@ -71,12 +70,11 @@ enum WeekdayOption: Int, AppEnum {
 }
 
 enum AppTabOption: String, AppEnum {
-    case today, week, month, year, more
+    case today, month, year, more
 
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Intent.Parameter.Tab")
     static let caseDisplayRepresentations: [AppTabOption: DisplayRepresentation] = [
         .today: "Tab.Today",
-        .week: "Tab.Week",
         .month: "Tab.Month",
         .year: "Tab.Year",
         .more: "Tab.More",

@@ -10,6 +10,7 @@ struct CategoryGridCell: View {
     @ScaledMetric(relativeTo: .subheadline) private var slashHeight = 10.5
 
     let category: CategorySnapshot
+    var showBudget: Bool = true
 
     private var labelColor: Color {
         colorScheme == .light ? category.iconColor.mix(with: .black, by: 0.55) : .white
@@ -36,7 +37,7 @@ struct CategoryGridCell: View {
     }
 
     var body: some View {
-        let over = category.used > category.amount
+        let over = showBudget && category.used > category.amount
         let fraction = category.amount > 0
             ? min(1, category.used.doubleValue / category.amount.doubleValue)
             : (category.used > 0 ? 1 : 0)
@@ -56,7 +57,9 @@ struct CategoryGridCell: View {
                 : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 2))
             valueLayout {
                 spentText
-                budgetText
+                if showBudget {
+                    budgetText
+                }
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -67,21 +70,32 @@ struct CategoryGridCell: View {
         .background {
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
-                    Rectangle()
-                        .fill(category.iconColor.gradient)
-                        .opacity(colorScheme == .light ? 0.22 : 0.3)
-                    Rectangle()
-                        .fill(category.iconColor.gradient)
-                        .opacity(colorScheme == .light ? 0.5 : 1)
-                        .frame(width: proxy.size.width * fraction)
+                    if showBudget {
+                        Rectangle()
+                            .fill(category.iconColor.gradient)
+                            .opacity(colorScheme == .light ? 0.22 : 0.3)
+                        Rectangle()
+                            .fill(category.iconColor.gradient)
+                            .opacity(colorScheme == .light ? 0.5 : 1)
+                            .frame(width: proxy.size.width * fraction)
 
-                    if over {
-                        RadialGradient(
-                            colors: [Color.red.opacity(0.85), .clear],
-                            center: .topTrailing,
-                            startRadius: 0,
-                            endRadius: max(proxy.size.width, proxy.size.height) * 0.75
-                        )
+                        if over {
+                            RadialGradient(
+                                colors: [Color.red.opacity(0.85), .clear],
+                                center: .topTrailing,
+                                startRadius: 0,
+                                endRadius: max(proxy.size.width, proxy.size.height) * 0.75
+                            )
+                        }
+                    } else {
+                        let active = category.used > 0
+                        Rectangle()
+                            .fill(category.iconColor.gradient)
+                            .opacity(
+                                colorScheme == .light
+                                    ? (active ? 0.42 : 0.22)
+                                    : (active ? 0.65 : 0.3)
+                            )
                     }
                 }
             }

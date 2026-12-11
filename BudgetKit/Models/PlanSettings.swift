@@ -6,7 +6,7 @@ final class PlanSettings {
     var weekdayTemplateUUIDs: [String] = ["", "", "", "", "", "", ""]
     var weeklyOverallBudget: Decimal = 0
     var monthlyOverallBudget: Decimal = 0
-    var monthlyBudgetMode: Bool = false
+    var monthlyBudgetMode: Bool = true
     var carryoverRaw: String = CarryoverBehavior.leaveAsIs.rawValue
     var createdAt: Date = Date.distantPast
 
@@ -15,7 +15,12 @@ final class PlanSettings {
     }
 
     var carryover: CarryoverBehavior {
-        get { CarryoverBehavior(rawValue: carryoverRaw) ?? .leaveAsIs }
+        get {
+            switch carryoverRaw {
+            case "nextMonth", "nextWeek": .nextMonth
+            default: .leaveAsIs
+            }
+        }
         set { carryoverRaw = newValue.rawValue }
     }
 

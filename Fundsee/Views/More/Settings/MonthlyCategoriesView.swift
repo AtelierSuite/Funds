@@ -5,62 +5,62 @@ struct MonthlyCategoriesView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(BudgetStore.self) private var store
     @Query(sort: [SortDescriptor(\BudgetTemplate.createdAt), SortDescriptor(\BudgetTemplate.uuid)]) private var templates: [BudgetTemplate]
-    @Query private var allSettings: [PlanSettings]
+
+    var isEmbedded = false
 
     @State private var newCategoryName = ""
     @State private var newCategoryBudget: Decimal = 0
     @State private var isAddingCategory = false
 
-    private static let iconRows: [[String]] = stride(from: 0, to: AppSymbol.categoryIcons.count, by: 5).map {
-        Array(AppSymbol.categoryIcons[$0..<min($0 + 5, AppSymbol.categoryIcons.count)])
-    }
-
     private var primaryTemplate: BudgetTemplate? {
         templates.first
     }
 
+    private var displayedCategories: [TemplateCategory] {
+        store.engine().monthlyCategories
+    }
+
     var body: some View {
-        List {
-            if let settings = allSettings.primary {
-                @Bindable var settings = settings
-                Section {
-                    Toggle("MonthlyCategories.ModeToggle", isOn: $settings.monthlyBudgetMode)
-                } footer: {
-                    Text("MonthlyCategories.ModeFooter")
+        if isEmbedded {
+            listContent
+        } else {
+            listContent
+                .navigationTitle("More.MonthlyCategories")
+                .toolbarTitleDisplayMode(.inline)
+        }
+    }
+
+    private var listContent: some View {
+        let categories = displayedCategories
+        let engine = store.engine()
+        return List {
+            Section("Template.Section.Categories") {
+                ForEach(categories) { category in
+                    MonthlyCategoryRow(category: category) {
+                        saveAndInvalidate()
+                    }
+                }
+                .onDelete { indexSet in
+                    deleteCategories(at: indexSet, from: categories)
+                }
+                Button("Template.AddCategory", systemImage: "plus") {
+                    newCategoryName = ""
+                    newCategoryBudget = 0
+                    isAddingCategory = true
                 }
             }
 
-            if let template = primaryTemplate {
-                Section("Template.Section.Categories") {
-                    ForEach(template.sortedCategories) { category in
-                        MonthlyCategoryRow(category: category)
-                    }
-                    .onDelete { indexSet in
-                        let sorted = template.sortedCategories
-                        for index in indexSet {
-                            modelContext.delete(sorted[index])
-                        }
-                        try? modelContext.save()
-                    }
-                    Button("Template.AddCategory", systemImage: "plus") {
-                        newCategoryName = ""
-                        newCategoryBudget = 0
-                        isAddingCategory = true
-                    }
-                }
-
-                let total = template.sortedCategories.reduce(Decimal(0)) {
-                    $0 + ($1.monthlyBudget > 0 ? $1.monthlyBudget : $1.amount)
-                }
-                Section {
-                    LabeledContent("MonthlyCategories.MonthlyTotal", value: total.currencyString)
-                        .font(.headline)
-                }
+            let total = categories.reduce(Decimal(0)) {
+                $0 + engine.monthlyCategoryBudget(for: $1)
+            }
+            Section {
+                LabeledContent("MonthlyCategories.MonthlyTotal", value: total.currencyString)
+                    .font(.headline)
             }
         }
-        .navigationTitle("More.MonthlyCategories")
-        .toolbarTitleDisplayMode(.inline)
-        .onDisappear { try? modelContext.save() }
+        .onDisappear {
+            saveAndInvalidate()
+        }
         .alert("Template.AddCategory", isPresented: $isAddingCategory) {
             TextField("Template.Field.Category", text: $newCategoryName)
             TextField("Common.Amount", value: $newCategoryBudget, format: .number)
@@ -72,24 +72,57 @@ struct MonthlyCategoriesView: View {
         }
     }
 
+    private func saveAndInvalidate() {
+        try? modelContext.save()
+        store.invalidate()
+    }
+
+    private func deleteCategories(at indexSet: IndexSet, from categories: [TemplateCategory]) {
+        for index in indexSet {
+            let target = categories[index]
+            let key = target.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            if key.isEmpty {
+                modelContext.delete(target)
+            } else {
+                for template in templates {
+                    for candidate in template.sortedCategories where candidate.name.trimmingCharacters(in: .whitespacesAndNewlines) == key {
+                        modelContext.delete(candidate)
+                    }
+                }
+            }
+        }
+        saveAndInvalidate()
+    }
+
+    private func ensurePrimaryTemplate() -> BudgetTemplate {
+        if let existing = primaryTemplate {
+            return existing
+        }
+        let created = BudgetTemplate(name: "Monthly Budget", iconName: "wallet.bifold.fill")
+        modelContext.insert(created)
+        return created
+    }
+
     private func addCategory() {
         let trimmed = newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, let template = primaryTemplate else { return }
+        guard !trimmed.isEmpty else { return }
+        let template = ensurePrimaryTemplate()
+        let nextOrder = (displayedCategories.last?.sortOrder ?? -1) + 1
         let category = TemplateCategory(
             name: trimmed,
             amount: 0,
-            sortOrder: (template.sortedCategories.last?.sortOrder ?? -1) + 1
+            sortOrder: nextOrder
         )
         category.monthlyBudget = newCategoryBudget
         category.template = template
         modelContext.insert(category)
-        try? modelContext.save()
-        store.invalidate()
+        saveAndInvalidate()
     }
 }
 
 private struct MonthlyCategoryRow: View {
     @Bindable var category: TemplateCategory
+    var onCommit: () -> Void
 
     private static let iconRows: [[String]] = stride(from: 0, to: AppSymbol.categoryIcons.count, by: 5).map {
         Array(AppSymbol.categoryIcons[$0..<min($0 + 5, AppSymbol.categoryIcons.count)])
@@ -121,6 +154,9 @@ private struct MonthlyCategoryRow: View {
                 .multilineTextAlignment(.trailing)
                 .frame(width: 90)
                 .foregroundStyle(.secondary)
+        }
+        .onChange(of: category.iconName) { _, _ in
+            onCommit()
         }
     }
 }

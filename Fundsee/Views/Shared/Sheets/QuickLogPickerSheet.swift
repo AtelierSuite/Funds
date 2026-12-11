@@ -10,14 +10,13 @@ struct QuickLogPickerSheet: View {
 
     var body: some View {
         let engine = store.engine(around: today)
-        let categories = engine.template(for: today)?.sortedCategories ?? []
+        let categories = engine.monthlyCategories
         NavigationStack {
             ScrollView {
                 if categories.isEmpty {
                     ContentUnavailableView(
                         "Today.NoTemplate.Title",
-                        systemImage: "square.dashed",
-                        description: Text("Today.NoTemplate.Description")
+                        systemImage: "square.dashed"
                     )
                 } else {
                     LazyVGrid(columns: CategoryGridCell.columns, spacing: CategoryGridCell.spacing) {
@@ -25,7 +24,10 @@ struct QuickLogPickerSheet: View {
                             Button {
                                 onPick(SpendTarget(name: category.name, categoryID: category.uuid))
                             } label: {
-                                CategoryGridCell(category: CategorySnapshot(category, used: engine.spent(on: today, category: category)))
+                                CategoryGridCell(
+                                    category: CategorySnapshot(category, used: engine.spent(on: today, category: category)),
+                                    showBudget: false
+                                )
                             }
                             .buttonStyle(.plain)
                         }

@@ -2,10 +2,11 @@ import SwiftData
 import SwiftUI
 
 struct TodayView: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.modelContext) private var modelContext
     @Environment(BudgetStore.self) private var store
 
     @State private var spendTarget: SpendTarget?
-    @State private var showingTemplatePicker = false
     @State private var showingQuickLog = false
     @State private var pickedTarget: SpendTarget?
     @State private var navigation = AppNavigation.shared
@@ -15,21 +16,21 @@ struct TodayView: View {
 
     private var today: Date { Calendar.current.startOfDay(for: .now) }
 
+    private var todayEntries: [SpendEntry] {
+        engine.entries(on: today).sorted { $0.timestamp > $1.timestamp }
+    }
+
     var body: some View {
         NavigationStack {
             List {
-                ringSection
+                todaySummarySection
                 categoriesSection
                 extraBudgetsSection
-                changePlanSection
+                todayEntriesSection
             }
             .listStyle(.plain)
             .navigationTitle(Date.now.formatted(.dateTime.weekday(.wide).month().day()))
             .toolbarTitleDisplayMode(.inlineLarge)
-            .sheet(isPresented: $showingTemplatePicker) {
-                TemplateOverrideSheet(initialDate: today)
-                    .navigationTransition(.zoom(sourceID: "changePlan", in: cardZoom))
-            }
             .sheet(item: $spendTarget) { target in
                 SpendInputSheet(
                     date: today,
@@ -55,8 +56,7 @@ struct TodayView: View {
     }
 
     private func handle(_ request: QuickLogRequest) {
-        showingTemplatePicker = false
-        let categories = engine.template(for: today)?.sortedCategories ?? []
+        let categories = engine.monthlyCategories
         if let id = request.categoryID,
            let category = categories.first(where: { $0.uuid == id }) ?? categories.first(where: { $0.name == id }) {
             showingQuickLog = false
@@ -73,31 +73,35 @@ struct TodayView: View {
         spendTarget = pickedTarget
     }
 
-    private var ringSection: some View {
-        let engine = self.engine
-        let budget = engine.effectiveBudget(for: today)
-        let used = engine.spent(on: today)
-        let template = engine.template(for: today)
-        let carryover = engine.carryover == .nextDay ? budget - engine.baseBudget(for: today) : 0
+    private var todaySummarySection: some View {
+        let total = engine.spent(on: today)
+        let count = todayEntries.count
         return Section {
-            BudgetSummaryHeader(
-                used: used,
-                budget: budget,
-                caption: String(localized: "Ring.Caption.Of", defaultValue: "of \(budget.currencyString)"),
-                carryover: carryover,
-                spendPalette: engine.spendPalette(on: today)
-            ) {
-                HStack(spacing: 8) {
-                    Image(systemName: template?.iconName ?? "questionmark.circle")
-                    if let template {
-                        Text(template.name)
-                    } else {
-                        Text("Today.NoTemplate.Inline")
-                    }
-                }
-                .font(.subheadline)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Today.Summary.TotalSpent")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                Text(total.currencyString)
+                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .contentTransition(.numericText())
+                Text(
+                    count == 0
+                        ? String(localized: "Today.Summary.NoSpend", defaultValue: "No spending today")
+                        : String(localized: "Today.Summary.EntryCount", defaultValue: "\(count) entries")
+                )
+                .font(.caption)
                 .foregroundStyle(.secondary)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
+            .background {
+                RoundedRectangle(cornerRadius: 24)
+                    .fill(.background.secondary)
+                    .shadow(color: colorScheme == .light ? .black.opacity(0.07) : .clear, radius: 8, y: 3)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 12)
         }
         .listRowBackground(Color.clear)
         .listRowInsets(EdgeInsets())
@@ -106,16 +110,16 @@ struct TodayView: View {
 
     private var categoriesSection: some View {
         let engine = self.engine
-        let template = engine.template(for: today)
+        let categories = engine.monthlyCategories
         return Section {
-            if let template {
+            if !categories.isEmpty {
                 LazyVGrid(columns: CategoryGridCell.columns, spacing: CategoryGridCell.spacing) {
-                    ForEach(template.sortedCategories) { category in
+                    ForEach(categories) { category in
                         let used = engine.spent(on: today, category: category)
                         Button {
                             spendTarget = SpendTarget(name: category.name, categoryID: category.uuid)
                         } label: {
-                            CategoryGridCell(category: CategorySnapshot(category, used: used))
+                            CategoryGridCell(category: CategorySnapshot(category, used: used), showBudget: false)
                         }
                         .buttonStyle(.plain)
                         .matchedTransitionSource(id: category.name, in: cardZoom)
@@ -128,8 +132,7 @@ struct TodayView: View {
             } else {
                 ContentUnavailableView(
                     "Today.NoTemplate.Title",
-                    systemImage: "square.dashed",
-                    description: Text("Today.NoTemplate.Description")
+                    systemImage: "square.dashed"
                 )
             }
         }
@@ -137,7 +140,7 @@ struct TodayView: View {
 
     private var extraBudgetsSection: some View {
         Section {
-            ExtraBudgetCards(engine: engine, date: today, namespace: cardZoom, spendTarget: $spendTarget)
+            ExtraBudgetCards(engine: engine, date: today, namespace: cardZoom, spendTarget: $spendTarget, kinds: [.monthly])
                 .padding(.horizontal, 16)
                 .padding(.top, 10)
         }
@@ -146,24 +149,45 @@ struct TodayView: View {
         .listRowSeparator(.hidden)
     }
 
-    private var changePlanSection: some View {
-        Section {
-            Button {
-                showingTemplatePicker = true
-            } label: {
-                Text("Common.ChangeTemplate")
-                    .font(.body.weight(.semibold))
-                    .frame(maxWidth: .infinity)
+    @ViewBuilder
+    private var todayEntriesSection: some View {
+        if !todayEntries.isEmpty {
+            Section("Today.Section.Entries") {
+                ForEach(todayEntries) { entry in
+                    NavigationLink {
+                        SpendEntryEditorView(entry: entry)
+                    } label: {
+                        HStack(spacing: 12) {
+                            let iconName = engine.categoryIconName(for: entry)
+                            RoundRectIcon(systemImage: iconName, color: CategoryIconPalette.color(for: iconName))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(engine.categoryName(for: entry))
+                                    .font(.subheadline.weight(.medium))
+                                HStack(spacing: 6) {
+                                    Text(entry.timestamp.formatted(date: .omitted, time: .shortened))
+                                    if !entry.note.isEmpty {
+                                        Text(entry.note)
+                                            .lineLimit(1)
+                                    }
+                                }
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 12)
+                            Text(entry.amount.currencyString)
+                                .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                .contentTransition(.numericText())
+                        }
+                    }
+                    .swipeActions(edge: .trailing) {
+                        Button("Common.Delete", systemImage: "trash", role: .destructive) {
+                            modelContext.delete(entry)
+                            try? modelContext.save()
+                            store.invalidate()
+                        }
+                    }
+                }
             }
-            .buttonStyle(.glass)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
-            .matchedTransitionSource(id: "changePlan", in: cardZoom)
-            .padding(.horizontal, 16)
-            .padding(.top, 20)
         }
-        .listRowBackground(Color.clear)
-        .listRowInsets(EdgeInsets())
-        .listRowSeparator(.hidden)
     }
 }

@@ -10,14 +10,6 @@ struct OverallBudgetsView: View {
             if let settings = allSettings.primary {
                 @Bindable var settings = settings
                 Section {
-                    TextField("Common.Amount", value: $settings.weeklyOverallBudget, format: .number)
-                        .keyboardType(.decimalPad)
-                } header: {
-                    Text("OverallBudgets.Weekly.Header")
-                } footer: {
-                    Text("OverallBudgets.Weekly.Footer")
-                }
-                Section {
                     TextField("Common.Amount", value: $settings.monthlyOverallBudget, format: .number)
                         .keyboardType(.decimalPad)
                 } header: {

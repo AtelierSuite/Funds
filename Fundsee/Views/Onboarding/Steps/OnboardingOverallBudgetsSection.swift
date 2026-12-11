@@ -10,11 +10,6 @@ struct OnboardingOverallBudgetsSection: View {
         if let settings = allSettings.primary {
             @Bindable var settings = settings
             Section {
-                LabeledContent("Onboarding.Extras.Weekly") {
-                    TextField(Self.zeroPlaceholder, value: $settings.weeklyOverallBudget, format: .number)
-                        .keyboardType(.decimalPad)
-                        .multilineTextAlignment(.trailing)
-                }
                 LabeledContent("Onboarding.Extras.Monthly") {
                     TextField(Self.zeroPlaceholder, value: $settings.monthlyOverallBudget, format: .number)
                         .keyboardType(.decimalPad)

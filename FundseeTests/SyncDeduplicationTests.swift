@@ -89,14 +89,14 @@ struct SyncDeduplicationTests {
         let second = seedDevice(at: Date(timeIntervalSince1970: 2_000))
         try office(first.templates).sortedCategories[0].amount = 10
         try office(second.templates).sortedCategories[0].amount = 12
-        first.settings.carryover = .nextDay
-        second.settings.carryover = .nextWeek
+        first.settings.carryover = .nextMonth
+        second.settings.carryover = .leaveAsIs
         try context.save()
 
         SyncDeduplication.mergeDuplicates(context: context)
 
         #expect(try office(templates()).sortedCategories[0].amount == 10)
-        #expect(try settings().primary?.carryover == .nextDay)
+        #expect(try settings().primary?.carryover == .nextMonth)
     }
 
     @Test func categoriesAddedOnTheOtherDeviceAreKept() throws {

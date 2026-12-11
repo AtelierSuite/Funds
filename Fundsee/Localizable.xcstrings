@@ -6,31 +6,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Applies globally to how unused or exceeded budget is treated."
+            "value": "Applies globally to how unused or exceeded monthly budget is treated."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "未使用または超過した予算の扱いに、アプリ全体で適用されます。"
+            "value": "未使用または超過した月間予算の扱いに、アプリ全体で適用されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "남거나 초과한 예산의 처리 방식에 전체적으로 적용됩니다."
+            "value": "남거나 초과한 월간 예산의 처리 방식에 전체적으로 적용됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "全局适用于未用完或超支预算的处理方式。"
+            "value": "全局适用于每月未用完或超支预算的处理方式。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "全域適用於未用完或超支預算的處理方式。"
+            "value": "全域適用於每月未用完或超支預算的處理方式。"
           }
         }
       }
@@ -40,31 +40,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each day's budget stands on its own."
+            "value": "Each month's budget stands on its own."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "各日の予算はその日だけで完結します。"
+            "value": "各月の予算はその月だけで完結します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "하루 예산은 그날에만 적용됩니다."
+            "value": "한 달 예산은 그달에만 적용됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每天的预算各自独立。"
+            "value": "每月的预算各自独立。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "每天的預算各自獨立。"
+            "value": "每月的預算各自獨立。"
           }
         }
       }
@@ -103,138 +103,70 @@
         }
       }
     },
-    "Carryover.NextDay.Subtitle": {
+    "Carryover.NextMonth.Subtitle": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unused budget increases tomorrow; overspend reduces it. Resets each week."
+            "value": "Last month's leftover or overspend adjusts this month's budget."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "使わなかった予算は翌日に加算され、超過分は差し引かれます。毎週リセットされます。"
+            "value": "先月の残額または超過分が今月の予算に反映されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "남은 예산은 다음 날에 더해지고 초과분은 차감됩니다. 매주 초기화됩니다."
+            "value": "지난달의 잔액이나 초과분이 이번 달 예산에 반영됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未用完的预算会增加次日额度，超支则减少。每周重置。"
+            "value": "上个月的结余或超支会调整本月的预算。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "未用完的預算會增加隔天額度，超支則減少。每週重置。"
+            "value": "上個月的結餘或超支會調整本月的預算。"
           }
         }
       }
     },
-    "Carryover.NextDay.Title": {
+    "Carryover.NextMonth.Title": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Carry to Next Day"
+            "value": "Carry to Next Month"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "翌日に繰り越す"
+            "value": "翌月に繰り越す"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다음 날로 이월"
+            "value": "다음 달로 이월"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "结转到次日"
+            "value": "结转到下个月"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "結轉至隔天"
-          }
-        }
-      }
-    },
-    "Carryover.NextWeek.Subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last week's leftover or overspend adjusts this week's budget."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "先週の残額または超過分が今週の予算に反映されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지난주의 잔액이나 초과분이 이번 주 예산에 반영됩니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上周的结余或超支会调整本周预算。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上週的結餘或超支會調整本週預算。"
-          }
-        }
-      }
-    },
-    "Carryover.NextWeek.Title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carry to Next Week"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "翌週に繰り越す"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "다음 주로 이월"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结转到下周"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "結轉至下週"
+            "value": "結轉至下個月"
           }
         }
       }
@@ -12642,31 +12574,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For things that don't belong to a single day, like a weekly meal subscription or a monthly bulk buy."
+            "value": "For general monthly expenses that don't fit a single category, like a monthly bulk buy."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "毎週の食事の定期購入や月ごとのまとめ買いなど、特定の日に属さない支出のためのものです。"
+            "value": "月ごとのまとめ買いなど、特定のカテゴリに当てはまらない支出のためのものです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "주간 식사 구독이나 월간 대량 구매처럼 특정 날짜에 속하지 않는 지출을 위한 항목입니다."
+            "value": "월간 대량 구매처럼 특정 카테고리에 속하지 않는 지출을 위한 항목입니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "适用于不属于某一天的支出，例如每周餐食订阅或每月囤货。"
+            "value": "适用于不属于单个分类的每月通用支出，例如每月囤货。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "適用於不屬於某一天的支出，例如每週餐食訂閱或每月囤貨。"
+            "value": "適用於不屬於單一分類的每月通用支出，例如每月囤貨。"
           }
         }
       }
@@ -12710,31 +12642,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optional weekly and monthly overall budgets, and what happens to unused budget."
+            "value": "Optional monthly overall budget, and what happens to unused budget."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "週間・月間の全体予算（任意）と、使わなかった予算の扱いを設定します。"
+            "value": "月間の全体予算（任意）と、使わなかった予算の扱いを設定します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "주간 및 월간 전체 예산(선택 사항)과 남은 예산의 처리 방식을 설정합니다."
+            "value": "월간 전체 예산(선택 사항)과 남은 예산의 처리 방식을 설정합니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "可选的每周和每月总预算，以及未用完预算的处理方式。"
+            "value": "可选的每月总预算，以及未用完预算的处理方式。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "選填的每週和每月總預算，以及未用完預算的處理方式。"
+            "value": "選填的每月總預算，以及未用完預算的處理方式。"
           }
         }
       }
@@ -12812,31 +12744,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visual daily, weekly, monthly, and yearly views show what's spent and what's left."
+            "value": "Visual monthly and yearly views show category progress, spending trends, and what's left."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "日・週・月・年のビジュアル表示で、使った額と残りの額がひと目でわかります。"
+            "value": "月間・年間のビジュアル表示で、カテゴリ別の進捗や支出の傾向と残額がひと目でわかります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "일간, 주간, 월간, 연간 화면에서 지출과 잔액을 한눈에 확인할 수 있습니다."
+            "value": "월간 및 연간 시각화 화면에서 카테고리별 진행 상황, 지출 추이, 잔액을 한눈에 확인할 수 있습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每日、每周、每月和每年的可视化视图，清楚显示已花和剩余。"
+            "value": "月度与年度可视化视图，清晰展示分类进度、消费趋势与剩余预算。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "每日、每週、每月和每年的視覺化畫面，清楚顯示已花和剩餘。"
+            "value": "月度與年度視覺化畫面，清楚顯示分類進度、消費趨勢與剩餘預算。"
           }
         }
       }
@@ -12846,31 +12778,167 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "See Where You Stand"
+            "value": "Monthly & Yearly Insights"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "状況をひと目で把握"
+            "value": "月間・年間の分析"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "현재 상황 한눈에 보기"
+            "value": "월간 및 연간 인사이트"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "一目了然的收支状况"
+            "value": "月度与年度洞察"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "一目瞭然的收支狀況"
+            "value": "月度與年度洞察"
+          }
+        }
+      }
+    },
+    "Onboarding.Feature.MonthlyCategories.Subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a monthly limit for each spending category instead of managing daily templates."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日ごとのテンプレートではなく、カテゴリごとに月間の予算上限を設定します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일별 템플릿 대신 지출 카테고리별로 월간 예산 한도를 설정합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为每个消费分类设定固定的月度预算上限，轻松管理每月支出。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為每個消費分類設定固定的月度預算上限，輕鬆管理每月支出。"
+          }
+        }
+      }
+    },
+    "Onboarding.Feature.MonthlyCategories.Title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly Categories"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月間カテゴリ予算"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월간 카테고리 예산"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度分类预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度分類預算"
+          }
+        }
+      }
+    },
+    "Onboarding.Feature.QuickLog.Subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a category card to log spending in seconds and see today's entries at a glance."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリカードをタップして数秒で記録し、今日の支出をひと目で確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카테고리 카드를 탭해 몇 초 만에 기록하고 오늘의 지출을 한눈에 확인하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点分类卡片即可快速记账，今日消费明细一目了然。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點一下分類卡片即可快速記帳，今日消費明細一目瞭然。"
+          }
+        }
+      }
+    },
+    "Onboarding.Feature.QuickLog.Title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Daily Logging"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎日のすばやい記録"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빠른 일일 기록"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日快速记账"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日快速記帳"
           }
         }
       }
@@ -13007,6 +13075,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "規劃你的一週"
+          }
+        }
+      }
+    },
+    "Onboarding.MonthlyCategories.Subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a monthly budget for each spending category. You can adjust them anytime."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出カテゴリごとに月間予算を設定します。いつでも変更できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지출 카테고리별로 월간 예산을 설정하세요. 언제든지 변경할 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为每个消费分类设定月度预算，随时都可以调整。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為每個消費分類設定月度預算，隨時都可以調整。"
+          }
+        }
+      }
+    },
+    "Onboarding.MonthlyCategories.Title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly Categories"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月間カテゴリ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월간 카테고리"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度分类与预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度分類與預算"
           }
         }
       }
@@ -15082,6 +15218,164 @@
           "stringUnit": {
             "state": "translated",
             "value": "無方案"
+          }
+        }
+      }
+    },
+    "Today.Section.Entries": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's Entries"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の支出履歴"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 지출 내역"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日消费明细"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日消費明細"
+          }
+        }
+      }
+    },
+    "Today.Summary.EntryCount": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@entries@"
+          },
+          "substitutions": {
+            "entries": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg entry"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg entries"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld件の支出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld건의 지출"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 笔消费"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 筆消費"
+          }
+        }
+      }
+    },
+    "Today.Summary.NoSpend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No spending today"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の支出はありません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 지출 내역이 없습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日暂无支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日暫無支出"
+          }
+        }
+      }
+    },
+    "Today.Summary.TotalSpent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent Today"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日の支出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 지출"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日支出"
           }
         }
       }

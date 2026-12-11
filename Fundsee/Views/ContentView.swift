@@ -15,9 +15,6 @@ struct ContentView: View {
             Tab("Tab.Today", systemImage: "sun.max.fill", value: "today") {
                 TodayView()
             }
-            Tab("Tab.Week", systemImage: "calendar.day.timeline.left", value: "week") {
-                WeekView()
-            }
             Tab("Tab.Month", systemImage: "calendar", value: "month") {
                 MonthView()
             }
@@ -26,6 +23,11 @@ struct ContentView: View {
             }
             Tab("Tab.More", systemImage: "ellipsis", value: "more") {
                 MoreView()
+            }
+        }
+        .onChange(of: navigation.selectedTab, initial: true) { _, tab in
+            if tab == "week" {
+                navigation.selectedTab = "today"
             }
         }
         .sheet(item: $openedRecord) { entry in

@@ -6,31 +6,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each day's budget stands on its own."
+            "value": "Each month's budget stands on its own."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "各日の予算はその日だけで完結します。"
+            "value": "各月の予算はその月だけで完結します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "하루 예산은 그날에만 적용됩니다."
+            "value": "한 달 예산은 그달에만 적용됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每天的预算各自独立。"
+            "value": "每月的预算各自独立。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "每天的預算各自獨立。"
+            "value": "每月的預算各自獨立。"
           }
         }
       }
@@ -69,138 +69,70 @@
         }
       }
     },
-    "Carryover.NextDay.Subtitle": {
+    "Carryover.NextMonth.Subtitle": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unused budget increases tomorrow; overspend reduces it. Resets each week."
+            "value": "Last month's leftover or overspend adjusts this month's budget."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "使わなかった予算は翌日に加算され、超過分は差し引かれます。毎週リセットされます。"
+            "value": "先月の残額または超過分が今月の予算に反映されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "남은 예산은 다음 날에 더해지고 초과분은 차감됩니다. 매주 초기화됩니다."
+            "value": "지난달의 잔액이나 초과분이 이번 달 예산에 반영됩니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未用完的预算会增加次日额度，超支则减少。每周重置。"
+            "value": "上个月的结余或超支会调整本月的预算。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "未用完的預算會增加隔天額度，超支則減少。每週重置。"
+            "value": "上個月的結餘或超支會調整本月的預算。"
           }
         }
       }
     },
-    "Carryover.NextDay.Title": {
+    "Carryover.NextMonth.Title": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Carry to Next Day"
+            "value": "Carry to Next Month"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "翌日に繰り越す"
+            "value": "翌月に繰り越す"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다음 날로 이월"
+            "value": "다음 달로 이월"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "结转到次日"
+            "value": "结转到下个月"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "結轉至隔天"
-          }
-        }
-      }
-    },
-    "Carryover.NextWeek.Subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last week's leftover or overspend adjusts this week's budget."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "先週の残額または超過分が今週の予算に反映されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지난주의 잔액이나 초과분이 이번 주 예산에 반영됩니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上周的结余或超支会调整本周预算。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上週的結餘或超支會調整本週預算。"
-          }
-        }
-      }
-    },
-    "Carryover.NextWeek.Title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carry to Next Week"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "翌週に繰り越す"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "다음 주로 이월"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结转到下周"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "結轉至下週"
+            "value": "結轉至下個月"
           }
         }
       }

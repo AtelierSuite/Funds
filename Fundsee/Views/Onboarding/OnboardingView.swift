@@ -6,16 +6,15 @@ struct OnboardingView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
     @State private var step = UserDefaults.standard.integer(forKey: "onboardingStep")
-    private let stepCount = 5
+    private let stepCount = 4
 
     var body: some View {
         NavigationStack {
             ZStack {
                 switch step {
                 case 0: welcomeStep
-                case 1: OnboardingTemplatesStep()
-                case 2: weekPlanStep
-                case 3: budgetsAndBehaviorStep
+                case 1: monthlyCategoriesStep
+                case 2: budgetsAndBehaviorStep
                 default: notificationsStep
                 }
             }
@@ -90,14 +89,14 @@ struct OnboardingView: View {
 
                 VStack(alignment: .leading, spacing: 28) {
                     featureRow(
-                        icon: AppSymbol.budgetTemplate,
-                        title: "Onboarding.Feature.Templates.Title",
-                        subtitle: "Onboarding.Feature.Templates.Subtitle"
+                        icon: "list.bullet.rectangle.portrait.fill",
+                        title: "Onboarding.Feature.MonthlyCategories.Title",
+                        subtitle: "Onboarding.Feature.MonthlyCategories.Subtitle"
                     )
                     featureRow(
-                        icon: "calendar.badge.clock",
-                        title: "Onboarding.Feature.WeekPlan.Title",
-                        subtitle: "Onboarding.Feature.WeekPlan.Subtitle"
+                        icon: "plus.circle.fill",
+                        title: "Onboarding.Feature.QuickLog.Title",
+                        subtitle: "Onboarding.Feature.QuickLog.Subtitle"
                     )
                     featureRow(
                         icon: "chart.bar.xaxis",
@@ -128,14 +127,14 @@ struct OnboardingView: View {
 
     // MARK: - Later steps
 
-    private var weekPlanStep: some View {
+    private var monthlyCategoriesStep: some View {
         VStack(spacing: 0) {
             stepHeader(
-                icon: "calendar.badge.clock",
-                title: "Onboarding.WeekPlan.Title",
-                subtitle: "Onboarding.WeekPlan.Subtitle"
+                icon: "list.bullet.rectangle.portrait.fill",
+                title: "Onboarding.MonthlyCategories.Title",
+                subtitle: "Onboarding.MonthlyCategories.Subtitle"
             )
-            WeekPlanEditorView(isEmbedded: true)
+            MonthlyCategoriesView(isEmbedded: true)
                 .scrollContentBackground(.hidden)
         }
     }
