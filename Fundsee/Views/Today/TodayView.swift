@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftData
 import SwiftUI
 
@@ -9,6 +10,8 @@ struct TodayView: View {
     @State private var spendTarget: SpendTarget?
     @State private var showingQuickLog = false
     @State private var pickedTarget: SpendTarget?
+    @State private var selectedPhoto: PhotosPickerItem?
+    @State private var pendingScreenshot: IdentifiableImageData?
     @State private var navigation = AppNavigation.shared
     @Namespace private var cardZoom
 
@@ -32,7 +35,10 @@ struct TodayView: View {
             .navigationTitle(Date.now.formatted(.dateTime.weekday(.wide).month().day()))
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    PhotosPicker(selection: $selectedPhoto, matching: .images) {
+                        Label("Today.ScanReceipt", systemImage: "doc.text.viewfinder")
+                    }
                     Button {
                         showingQuickLog = true
                     } label: {
@@ -55,6 +61,19 @@ struct TodayView: View {
                 QuickLogPickerSheet { target in
                     pickedTarget = target
                     showingQuickLog = false
+                }
+            }
+            .sheet(item: $pendingScreenshot) { item in
+                AIScreenshotConfirmSheet(imageData: item.data)
+            }
+            .onChange(of: selectedPhoto) { _, item in
+                guard let item else { return }
+                Task {
+                    let data = try? await item.loadTransferable(type: Data.self)
+                    selectedPhoto = nil
+                    if let data {
+                        pendingScreenshot = IdentifiableImageData(data: data)
+                    }
                 }
             }
             .onChange(of: navigation.quickLog, initial: true) { _, request in
