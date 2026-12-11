@@ -2,7 +2,7 @@ import SwiftUI
 
 extension BudgetEngine {
     func spendPalette(in interval: DateInterval) -> [SpendSlice] {
-        palette(from: spentByCategory(in: interval, scope: .day))
+        palette(from: spentByCategory(in: interval))
     }
 
     func spendPalette(on date: Date) -> [SpendSlice] {

@@ -6,6 +6,7 @@ final class PlanSettings {
     var weekdayTemplateUUIDs: [String] = ["", "", "", "", "", "", ""]
     var weeklyOverallBudget: Decimal = 0
     var monthlyOverallBudget: Decimal = 0
+    var monthlyBudgetMode: Bool = false
     var carryoverRaw: String = CarryoverBehavior.leaveAsIs.rawValue
     var createdAt: Date = Date.distantPast
 

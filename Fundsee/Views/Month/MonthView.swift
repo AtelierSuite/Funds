@@ -65,6 +65,8 @@ struct MonthView: View {
                 extraBudgetsSection
                 selectedWeekSection
                 chartSection
+                categoryPieSection
+                categoryBudgetSection
             }
             .listStyle(.plain)
             .navigationTitle(referenceDate.formatted(.dateTime.month(.wide).year()))
@@ -289,6 +291,60 @@ struct MonthView: View {
             .frame(height: 160)
             .padding(.vertical, 6)
             .listRowSeparator(.hidden)
+        }
+    }
+
+    private var categoryPieSection: some View {
+        let engine = self.engine
+        let month = engine.monthInterval(containing: referenceDate)
+        let breakdown = engine.spentByCategory(in: month)
+        let totalSpent = engine.spent(in: month)
+        return Section("Month.Section.CategoryPie") {
+            CategoryPieChartView(
+                items: breakdown,
+                totalSpent: totalSpent,
+                emptyText: "Month.Pie.Empty"
+            )
+        }
+    }
+
+    private var categoryBudgetSection: some View {
+        let engine = self.engine
+        let month = engine.monthInterval(containing: referenceDate)
+        let breakdown = engine.spentByCategory(in: month)
+        let spentByName = Dictionary(uniqueKeysWithValues: breakdown.map { ($0.name, $0.amount) })
+        let categories = engine.monthlyCategories
+
+        return Section("Month.Section.CategoryBudget") {
+            ForEach(categories, id: \.uuid) { category in
+                let budget = engine.monthlyCategoryBudget(for: category)
+                let used = spentByName[category.name] ?? 0
+                let diff = budget - used
+                VStack(spacing: 6) {
+                    HStack {
+                        Image(systemName: category.iconName)
+                            .foregroundStyle(category.iconColor)
+                            .frame(width: 20)
+                        Text(category.name)
+                            .font(.subheadline.weight(.medium))
+                        Spacer()
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(verbatim: "\(used.currencyString) / \(budget.currencyString)")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(budget > 0 && used > budget ? .red : .primary)
+                            if budget > 0 {
+                                Text(verbatim: diff >= 0 ? "+\(diff.currencyString)" : diff.currencyString)
+                                    .font(.caption2)
+                                    .foregroundStyle(diff >= 0 ? Color.green : Color.red)
+                            }
+                        }
+                    }
+                    if budget > 0 {
+                        UsageBar(used: used, budget: budget)
+                    }
+                }
+                .padding(.vertical, 3)
+            }
         }
     }
 

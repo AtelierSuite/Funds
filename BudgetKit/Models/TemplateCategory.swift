@@ -6,6 +6,7 @@ final class TemplateCategory {
     var uuid: String = ""
     var name: String = ""
     var amount: Decimal = 0
+    var monthlyBudget: Decimal = 0
     var sortOrder: Int = 0
     var iconName: String = "tag.fill"
     var template: BudgetTemplate?
