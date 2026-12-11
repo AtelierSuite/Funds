@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 struct FundseeApp: App {
-    @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = true
+    @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = false
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var container: ModelContainer
     @State private var store: BudgetStore
@@ -37,29 +37,17 @@ struct FundseeApp: App {
         let schema = AppGroup.schema
         let configuration = ModelConfiguration(
             schema: schema,
-            groupContainer: .identifier(AppGroup.identifier),
-            cloudKitDatabase: cloudSync ? .automatic : .none
+            cloudKitDatabase: .none
         )
         do {
             return try ModelContainer(for: schema, configurations: [configuration])
         } catch {
-            let localConfiguration = ModelConfiguration(
-                schema: schema,
-                groupContainer: .identifier(AppGroup.identifier),
-                cloudKitDatabase: .none
-            )
-            do {
-                return try ModelContainer(for: schema, configurations: [localConfiguration])
-            } catch {
-                fatalError("Could not create ModelContainer: \(error)")
-            }
+            fatalError("Could not create ModelContainer: \(error)")
         }
     }
 }
 
 @MainActor
 enum SharedModelContainer {
-    static var current: ModelContainer = FundseeApp.makeContainer(
-        cloudSync: UserDefaults.standard.object(forKey: "iCloudSyncEnabled") as? Bool ?? true
-    )
+    static var current: ModelContainer = FundseeApp.makeContainer(cloudSync: false)
 }
