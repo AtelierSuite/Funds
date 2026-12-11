@@ -17,6 +17,14 @@ enum CSVExporter {
         return url
     }
 
+    static func exportMonthlyBudgets(_ templates: [BudgetTemplate]) throws -> URL {
+        let csv = monthlyBudgetsCSVString(templates: templates)
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("Funds-Budgets-\(Date.now.formatted(.iso8601.year().month().day())).csv")
+        try csv.data(using: .utf8)?.write(to: url, options: .atomic)
+        return url
+    }
+
     static func exportTemplates(_ templates: [BudgetTemplate]) throws -> URL {
         var csv = "Template,Category,Amount,Currency\n"
         let currency = Locale.current.currency?.identifier ?? "USD"

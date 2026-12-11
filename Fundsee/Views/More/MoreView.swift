@@ -1,16 +1,10 @@
 import SwiftData
 import SwiftUI
-import UniformTypeIdentifiers
 
 struct MoreView: View {
     @Environment(\.modelContext) private var modelContext
-    @Environment(BudgetStore.self) private var store
 
-    @State private var exportURL: URL?
-    @State private var templatesExportURL: URL?
     @State private var openedPlan: BudgetTemplate?
-    @State private var isImportingCSV = false
-    @State private var importMessage: String?
     @State private var navigation = AppNavigation.shared
 
     var body: some View {
@@ -23,54 +17,31 @@ struct MoreView: View {
                         SettingsLabel(title: "More.MonthlyCategories", systemImage: "list.bullet.rectangle.portrait.fill", color: .indigo)
                     }
                     NavigationLink {
-                        OverallBudgetsView()
+                        CarryoverSettingsView()
                     } label: {
-                        SettingsLabel(title: "More.OverallBudgets", systemImage: "basket.fill", color: .teal)
+                        SettingsLabel(title: "More.Leftovers", systemImage: "arrow.uturn.forward", color: .orange)
                     }
                 }
 
                 Section("More.Section.Behavior") {
                     NavigationLink {
-                        CarryoverSettingsView()
+                        AISettingsView()
                     } label: {
-                        SettingsLabel(title: "More.Leftovers", systemImage: "arrow.uturn.forward", color: .orange)
+                        SettingsLabel(title: "More.AIScan", systemImage: "sparkles", color: .purple)
                     }
                     NavigationLink {
                         NotificationSettingsView()
                     } label: {
                         SettingsLabel(title: "More.Notifications", systemImage: "bell.badge.fill", color: .red)
                     }
+                }
+
+                Section("More.Section.Data") {
                     NavigationLink {
-                        AISettingsView()
+                        DataTransferView()
                     } label: {
-                        SettingsLabel(title: "More.AIScan", systemImage: "sparkles", color: .purple)
+                        SettingsLabel(title: "More.DataTransfer", systemImage: "arrow.up.arrow.down.circle.fill", color: .cyan)
                     }
-                }
-
-                Section {
-                    NavigationLink {
-                        AutoExportSettingsView()
-                    } label: {
-                        SettingsLabel(title: "More.AutoExport", systemImage: "folder.badge.gearshape", color: .cyan)
-                    }
-                }
-
-                Section("More.Section.Export") {
-                    Button("More.ImportCSV") {
-                        isImportingCSV = true
-                    }
-                    Button("More.ExportSpending") {
-                        exportURL = try? CSVExporter.exportEntries(
-                            modelContext.fetch(FetchDescriptor<SpendEntry>()),
-                            categories: modelContext.fetch(FetchDescriptor<TemplateCategory>())
-                        )
-                    }
-                    Button("More.ExportTemplates") {
-                        templatesExportURL = try? CSVExporter.exportTemplates(modelContext.fetch(FetchDescriptor<BudgetTemplate>()))
-                    }
-                }
-
-                Section {
                     NavigationLink {
                         ManageDataView()
                     } label: {
@@ -79,7 +50,7 @@ struct MoreView: View {
                 }
 
                 Section {
-                    Link(destination: URL(string: "https://github.com/AtelierSuite/Funds")!) {
+                    Link(destination: URL(string: "https://github.com/cuilh/Funds")!) {
                         HStack {
                             SettingsLabel(
                                 title: "More.SourceCode",
@@ -87,7 +58,7 @@ struct MoreView: View {
                                 color: .gray
                             )
                             Spacer()
-                            Text(verbatim: "AtelierSuite/Funds")
+                            Text(verbatim: "cuilh/Funds")
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -96,27 +67,6 @@ struct MoreView: View {
             }
             .navigationTitle("More.Title")
             .toolbarTitleDisplayMode(.inlineLarge)
-            .sheet(item: $exportURL) { url in
-                ShareSheet(url: url)
-            }
-            .sheet(item: $templatesExportURL) { url in
-                ShareSheet(url: url)
-            }
-            .fileImporter(
-                isPresented: $isImportingCSV,
-                allowedContentTypes: [.commaSeparatedText, .plainText],
-                allowsMultipleSelection: true
-            ) { result in
-                handleImport(result)
-            }
-            .alert("More.ImportCSV.ResultTitle", isPresented: Binding(
-                get: { importMessage != nil },
-                set: { if !$0 { importMessage = nil } }
-            )) {
-                Button(role: .confirm) { importMessage = nil }
-            } message: {
-                Text(importMessage ?? "")
-            }
             .navigationDestination(item: $openedPlan) { template in
                 TemplateDetailView(template: template)
             }
@@ -126,34 +76,6 @@ struct MoreView: View {
                 let descriptor = FetchDescriptor<BudgetTemplate>(predicate: #Predicate { $0.uuid == id })
                 openedPlan = (try? modelContext.fetch(descriptor))?.first
             }
-        }
-    }
-
-    private func handleImport(_ result: Result<[URL], Error>) {
-        switch result {
-        case .success(let urls):
-            var totalTx = 0
-            var totalDup = 0
-            var totalBudgets = 0
-            var totalCats = 0
-            do {
-                for url in urls {
-                    let summary = try CSVImporter.importCSV(from: url, context: modelContext)
-                    totalTx += summary.importedTransactions
-                    totalDup += summary.skippedDuplicates
-                    totalBudgets += summary.importedBudgets
-                    totalCats += summary.createdCategories
-                }
-                store.invalidate()
-                importMessage = String(
-                    localized: "More.ImportCSV.Summary",
-                    defaultValue: "Imported \(totalTx) transactions (\(totalDup) duplicates skipped), \(totalBudgets) budgets, and \(totalCats) new categories."
-                )
-            } catch {
-                importMessage = error.localizedDescription
-            }
-        case .failure(let error):
-            importMessage = error.localizedDescription
         }
     }
 }

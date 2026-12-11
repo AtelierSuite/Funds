@@ -17047,6 +17047,96 @@
         "zh-Hans": { "stringUnit": { "state": "translated", "value": "写入 CSV 文件失败：%@" } },
         "zh-Hant": { "stringUnit": { "state": "translated", "value": "寫入 CSV 檔案失敗：%@" } }
       }
+    },
+    "More.Section.Data": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Data & Backup" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "データとバックアップ" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "데이터 및 백업" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "数据与备份" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "資料與備份" } }
+      }
+    },
+    "More.DataTransfer": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Import & Export" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "読み込みと書き出し" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "가져오기 및 내보내기" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入与导出" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯入與匯出" } }
+      }
+    },
+    "DataTransfer.Section.Import": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Import" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "読み込み" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "가져오기" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入数据" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯入資料" } }
+      }
+    },
+    "DataTransfer.ImportCSV": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Import CSV Files..." } },
+        "ja": { "stringUnit": { "state": "translated", "value": "CSVファイルを読み込む..." } },
+        "ko": { "stringUnit": { "state": "translated", "value": "CSV 파일 가져오기..." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入 CSV 文件..." } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯入 CSV 檔案..." } }
+      }
+    },
+    "DataTransfer.Import.Footer": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Supports both spending records and monthly budget CSV files. Multiple files can be selected at once, and duplicate transactions are skipped automatically." } },
+        "ja": { "stringUnit": { "state": "translated", "value": "支出記録と月別予算のCSVファイルに対応しています。複数ファイルを同時に選択でき、重複する支出は自動的にスキップされます。" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "지출 기록과 월별 예산 CSV 파일을 모두 지원합니다. 여러 파일을 한 번에 선택할 수 있으며 중복 내역은 자동으로 건너뜁니다." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "支持同时导入支出账单与月度预算 CSV 文件（包括 Apple Numbers 转换结果），重复记录会自动跳过。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "支援同時匯入支出帳單與月度預算 CSV 檔案（包含 Apple Numbers 轉換結果），重複記錄會自動跳過。" } }
+      }
+    },
+    "DataTransfer.Section.ManualExport": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Manual Export" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "手動書き出し" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "수동 내보내기" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "手动导出" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "手動匯出" } }
+      }
+    },
+    "DataTransfer.ExportSpending": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Export Spending CSV" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "支出をCSVで書き出す" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "지출 CSV 내보내기" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导出支出账单 CSV" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯出支出帳單 CSV" } }
+      }
+    },
+    "DataTransfer.ExportBudgets": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Export Monthly Budgets CSV" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "月別予算をCSVで書き出す" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "월별 예산 CSV 내보내기" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导出月度预算 CSV" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯出月度預算 CSV" } }
+      }
+    },
+    "DataTransfer.ManualExport.Footer": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Exports UTF-8 CSV files through the system share sheet for backup or analysis in Numbers and Excel." } },
+        "ja": { "stringUnit": { "state": "translated", "value": "システム共有シートからUTF-8形式のCSVファイルを書き出し、NumbersやExcelでの分析やバックアップに利用できます。" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "시스템 공유 시트를 통해 UTF-8 CSV 파일을 내보내 Numbers나 Excel에서 분석하거나 백업할 수 있습니다." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "通过系统共享表单导出标准 UTF-8 CSV 文件，可直接用于备份或在 Numbers、Excel 中分析。" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "透過系統分享表單匯出標準 UTF-8 CSV 檔案，可直接用於備份或在 Numbers、Excel 中分析。" } }
+      }
+    },
+    "DataTransfer.Section.AutoExport": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Scheduled Auto-Export" } },
+        "ja": { "stringUnit": { "state": "translated", "value": "定期自動書き出し" } },
+        "ko": { "stringUnit": { "state": "translated", "value": "예약 자동 내보내기" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "定时自动备份" } },
+        "zh-Hant": { "stringUnit": { "state": "translated", "value": "定時自動備份" } }
+      }
     }
   },
   "version": "1.1"
