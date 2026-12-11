@@ -4,12 +4,11 @@ struct QuickLogPickerSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(BudgetStore.self) private var store
 
+    var date: Date = Calendar.current.startOfDay(for: .now)
     let onPick: (SpendTarget) -> Void
 
-    private var today: Date { Calendar.current.startOfDay(for: .now) }
-
     var body: some View {
-        let engine = store.engine(around: today)
+        let engine = store.engine(around: date)
         let categories = engine.monthlyCategories
         NavigationStack {
             ScrollView {
@@ -25,7 +24,7 @@ struct QuickLogPickerSheet: View {
                                 onPick(SpendTarget(name: category.name, categoryID: category.uuid))
                             } label: {
                                 CategoryGridCell(
-                                    category: CategorySnapshot(category, used: engine.spent(on: today, category: category)),
+                                    category: CategorySnapshot(category, used: engine.spent(on: date, category: category)),
                                     showBudget: false
                                 )
                             }

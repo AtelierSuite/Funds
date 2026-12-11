@@ -44,11 +44,7 @@ struct YearView: View {
         let engine = self.engine
         let today = Calendar.current.startOfDay(for: .now)
         let started = months.filter { engine.monthInterval(containing: $0).start <= today }
-        let budget = started.reduce(Decimal(0)) { total, month in
-            let interval = engine.monthInterval(containing: month)
-            let full = interval.end <= today
-            return total + (full ? engine.monthBudget(containing: month) : engine.monthBudgetToDate(containing: month, asOf: today))
-        }
+        let budget = engine.yearBudgetToDate(containing: referenceDate, asOf: today)
         let used = started.reduce(Decimal(0)) { $0 + engine.spent(in: engine.monthInterval(containing: $1)) }
         let balance = budget - used
         return Section {
@@ -94,7 +90,7 @@ struct YearView: View {
                         yEnd: .value("Chart.Series.Spent", used.doubleValue),
                         width: .ratio(0.45)
                     )
-                    .foregroundStyle(used > budget ? Color.red : Color.accentColor)
+                    .foregroundStyle(budget > 0 && used > budget ? Color.red : Color.accentColor)
                     .cornerRadius(4)
                 }
             }
@@ -119,11 +115,17 @@ struct YearView: View {
                         .font(.subheadline.weight(.medium))
                     Spacer()
                     VStack(alignment: .trailing, spacing: 4) {
-                        Text(verbatim: "\(used.currencyString) / \(budget.currencyString)")
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(used > budget ? .red : .secondary)
-                        UsageBar(used: used, budget: budget)
-                            .frame(width: 90)
+                        if budget > 0 {
+                            Text(verbatim: "\(used.currencyString) / \(budget.currencyString)")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(used > budget ? .red : .secondary)
+                            UsageBar(used: used, budget: budget)
+                                .frame(width: 90)
+                        } else {
+                            Text(verbatim: used.currencyString)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
                 .padding(.vertical, 2)
@@ -148,39 +150,19 @@ struct YearView: View {
     private var categoryBudgetSection: some View {
         let engine = self.engine
         let year = engine.yearInterval(containing: referenceDate)
-        let breakdown = engine.spentByCategory(in: year)
-        let spentByName = Dictionary(uniqueKeysWithValues: breakdown.map { ($0.name, $0.amount) })
-        let categories = engine.monthlyCategories
+        let rows = engine.categoryBudgetComparisons(in: year, months: 12)
 
         return Section("Year.Section.CategoryBudget") {
-            ForEach(categories, id: \.uuid) { category in
-                let annualBudget = engine.monthlyCategoryBudget(for: category) * 12
-                let used = spentByName[category.name] ?? 0
-                let diff = annualBudget - used
-                VStack(spacing: 6) {
-                    HStack {
-                        Image(systemName: category.iconName)
-                            .foregroundStyle(category.iconColor)
-                            .frame(width: 20)
-                        Text(category.name)
-                            .font(.subheadline.weight(.medium))
-                        Spacer()
-                        VStack(alignment: .trailing, spacing: 2) {
-                            Text(verbatim: "\(used.currencyString) / \(annualBudget.currencyString)")
-                                .font(.caption.weight(.medium))
-                                .foregroundStyle(annualBudget > 0 && used > annualBudget ? .red : .primary)
-                            if annualBudget > 0 {
-                                Text(verbatim: diff >= 0 ? "+\(diff.currencyString)" : diff.currencyString)
-                                    .font(.caption2)
-                                    .foregroundStyle(diff >= 0 ? Color.green : Color.red)
-                            }
-                        }
-                    }
-                    if annualBudget > 0 {
-                        UsageBar(used: used, budget: annualBudget)
-                    }
+            if rows.isEmpty {
+                Text("Year.Pie.Empty")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.vertical, 12)
+            } else {
+                ForEach(rows) { row in
+                    CategoryBudgetRow(item: row)
                 }
-                .padding(.vertical, 3)
             }
         }
     }
