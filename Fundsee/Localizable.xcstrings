@@ -16417,7 +16417,7 @@
         }
       }
     },
-    "Month.Day.Log": {
+    "Today.Log": {
       "localizations": {
         "en": {
           "stringUnit": {

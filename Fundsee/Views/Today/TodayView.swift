@@ -31,6 +31,16 @@ struct TodayView: View {
             .listStyle(.plain)
             .navigationTitle(Date.now.formatted(.dateTime.weekday(.wide).month().day()))
             .toolbarTitleDisplayMode(.inlineLarge)
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showingQuickLog = true
+                    } label: {
+                        Label("Today.Log", systemImage: "plus")
+                            .labelStyle(.titleAndIcon)
+                    }
+                }
+            }
             .sheet(item: $spendTarget) { target in
                 SpendInputSheet(
                     date: today,

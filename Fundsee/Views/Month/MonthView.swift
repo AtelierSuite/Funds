@@ -10,8 +10,6 @@ struct MonthView: View {
     @State private var monthOffset = 0
     @State private var selectedDay: Date?
     @State private var spendTarget: SpendTarget?
-    @State private var showingQuickLog = false
-    @State private var pickedTarget: SpendTarget?
     @Namespace private var daySelection
     @Namespace private var cardZoom
 
@@ -69,19 +67,7 @@ struct MonthView: View {
                     period: target.period
                 )
             }
-            .sheet(isPresented: $showingQuickLog, onDismiss: presentPickedTarget) {
-                QuickLogPickerSheet(date: shownDay) { target in
-                    pickedTarget = target
-                    showingQuickLog = false
-                }
-            }
         }
-    }
-
-    private func presentPickedTarget() {
-        guard let pickedTarget else { return }
-        self.pickedTarget = nil
-        spendTarget = pickedTarget
     }
 
     private var summarySection: some View {
@@ -203,11 +189,6 @@ struct MonthView: View {
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
-                Button("Month.Day.Log", systemImage: "plus") {
-                    showingQuickLog = true
-                }
-                .font(.subheadline.weight(.medium))
-                .buttonStyle(.borderless)
             }
 
             if dayEntries.isEmpty {
