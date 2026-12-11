@@ -59,6 +59,26 @@ struct BudgetStoreTests {
         #expect(store.recentAmounts(categoryID: nil, name: "Lunch") == [6, 12])
         #expect(store.recentAmounts(categoryID: nil, name: "Coffee") == [])
     }
+
+    @Test func januaryEngineLoadsFullDecemberForNextMonthCarryover() throws {
+        let fixture = try BudgetFixture()
+        fixture.settings.carryover = .nextMonth
+        fixture.settings.monthlyOverallBudget = 65
+        fixture.spend(99, on: fixture.date(2025, 11, 30))
+        fixture.spend(25, on: fixture.date(2025, 12, 1))
+        fixture.spend(15, on: fixture.date(2025, 12, 10))
+        fixture.spend(10, on: fixture.date(2025, 12, 20))
+        try fixture.context.save()
+
+        let store = BudgetStore(context: fixture.context)
+        let january = fixture.date(2026, 1, 15)
+        let engine = store.engine(around: january)
+
+        #expect(!engine.entries.contains { $0.amount == 99 })
+        #expect(engine.spent(in: engine.monthInterval(containing: fixture.date(2025, 12, 1))) == 50)
+        #expect(engine.monthCarryover(for: january) == 50)
+        #expect(engine.monthBudget(containing: january) == 150)
+    }
 }
 
 @MainActor

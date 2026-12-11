@@ -80,7 +80,7 @@ final class BudgetStore {
     }
 
     private static func loadEngine(context: ModelContext, year: DateInterval, calendar: Calendar) -> BudgetEngine {
-        let start = calendar.date(byAdding: .day, value: -windowPadding, to: year.start) ?? year.start
+        let start = calendar.date(byAdding: .month, value: -1, to: year.start) ?? year.start
         let end = calendar.date(byAdding: .day, value: windowPadding, to: year.end) ?? year.end
         let entries = FetchDescriptor<SpendEntry>(predicate: #Predicate { $0.dayKey >= start && $0.dayKey < end })
         let overrides = FetchDescriptor<DayOverride>(predicate: #Predicate { $0.dayKey >= start && $0.dayKey < end })
