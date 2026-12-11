@@ -4,7 +4,6 @@ import UserNotifications
 import WidgetKit
 
 struct ManageDataView: View {
-    @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = true
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
     @Environment(\.modelContext) private var modelContext
@@ -27,7 +26,7 @@ struct ManageDataView: View {
                 deleteAllData()
             }
         } message: {
-            Text(iCloudSyncEnabled ? "ManageData.DeleteAll.Alert.Message.ICloud" : "ManageData.DeleteAll.Alert.Message")
+            Text("ManageData.DeleteAll.Alert.Message")
         }
     }
 

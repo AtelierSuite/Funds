@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UIKit
 import WidgetKit
 
 struct ContentView: View {
@@ -9,6 +10,7 @@ struct ContentView: View {
 
     @State private var navigation = AppNavigation.shared
     @State private var openedRecord: SpendEntry?
+    @State private var pendingScreenshot: IdentifiableImageData?
 
     var body: some View {
         TabView(selection: $navigation.selectedTab) {
@@ -40,6 +42,17 @@ struct ContentView: View {
                     }
             }
         }
+        .sheet(item: $pendingScreenshot) { item in
+            AIScreenshotConfirmSheet(imageData: item.data)
+        }
+        .onOpenURL { url in
+            guard url.isFileURL,
+                  let data = try? ScreenshotOCRService.loadImageData(from: url),
+                  UIImage(data: data) != nil else {
+                return
+            }
+            pendingScreenshot = IdentifiableImageData(data: data)
+        }
         .onChange(of: navigation.recordID, initial: true) { _, id in
             guard let id else { return }
             navigation.recordID = nil
@@ -62,6 +75,7 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 store.refresh()
+                AutoExportService.runIfDue(context: modelContext)
             } else {
                 WidgetCenter.shared.reloadAllTimelines()
             }

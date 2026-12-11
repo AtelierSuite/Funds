@@ -3,8 +3,6 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct MoreView: View {
-    @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = true
-
     @Environment(\.modelContext) private var modelContext
     @Environment(BudgetStore.self) private var store
 
@@ -42,14 +40,19 @@ struct MoreView: View {
                     } label: {
                         SettingsLabel(title: "More.Notifications", systemImage: "bell.badge.fill", color: .red)
                     }
+                    NavigationLink {
+                        AISettingsView()
+                    } label: {
+                        SettingsLabel(title: "More.AIScan", systemImage: "sparkles", color: .purple)
+                    }
                 }
 
                 Section {
-                    Toggle(isOn: $iCloudSyncEnabled) {
-                        SettingsLabel(title: "More.ICloudSync", systemImage: "icloud.fill", color: .cyan)
+                    NavigationLink {
+                        AutoExportSettingsView()
+                    } label: {
+                        SettingsLabel(title: "More.AutoExport", systemImage: "folder.badge.gearshape", color: .cyan)
                     }
-                } footer: {
-                    Text("More.ICloudSync.Footer")
                 }
 
                 Section("More.Section.Export") {

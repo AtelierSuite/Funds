@@ -3,7 +3,6 @@ import SwiftUI
 
 @main
 struct FundseeApp: App {
-    @AppStorage("iCloudSyncEnabled") private var iCloudSyncEnabled = false
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var container: ModelContainer
     @State private var store: BudgetStore
@@ -25,15 +24,10 @@ struct FundseeApp: App {
             }
             .modelContainer(container)
             .environment(store)
-            .onChange(of: iCloudSyncEnabled) { _, enabled in
-                SharedModelContainer.current = Self.makeContainer(cloudSync: enabled)
-                container = SharedModelContainer.current
-                store = BudgetStore(context: container.mainContext)
-            }
         }
     }
 
-    fileprivate static func makeContainer(cloudSync: Bool) -> ModelContainer {
+    fileprivate static func makeContainer() -> ModelContainer {
         let schema = AppGroup.schema
         let configuration = ModelConfiguration(
             schema: schema,
@@ -49,5 +43,5 @@ struct FundseeApp: App {
 
 @MainActor
 enum SharedModelContainer {
-    static var current: ModelContainer = FundseeApp.makeContainer(cloudSync: false)
+    static var current: ModelContainer = FundseeApp.makeContainer()
 }
