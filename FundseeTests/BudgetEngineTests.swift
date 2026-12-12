@@ -408,3 +408,27 @@ struct MonthBudgetTests {
         #expect(engine.yearBudget(containing: yearDate) == 1200)
     }
 }
+
+struct CurrencyFormattingTests {
+    @Test func formatsLargeAmountsWithKSuffix() {
+        let zhCN = Locale(identifier: "zh_CN")
+        let enUS = Locale(identifier: "en_US")
+        #expect(Decimal(180000).currencyString(code: "CNY", locale: zhCN) == "¥180k")
+        #expect(Decimal(180000).currencyString(code: "USD", locale: enUS) == "$180k")
+        #expect(Decimal(string: "137442.36")!.currencyString(code: "CNY", locale: zhCN) == "¥137.44k")
+        #expect(Decimal(1500).currencyString(code: "CNY", locale: zhCN) == "¥1.5k")
+        #expect(Decimal(1000).currencyString(code: "CNY", locale: zhCN) == "¥1k")
+        #expect(Decimal(49955).currencyString(code: "USD", locale: enUS) == "$49.96k")
+        #expect(Decimal(6500).currencyString(code: "USD", locale: enUS) == "$6.5k")
+        #expect(Decimal(-4884).currencyString(code: "CNY", locale: zhCN) == "-¥4.88k")
+    }
+
+    @Test func formatsAmountsBelowOneThousandWithoutTrailingZeros() {
+        let zhCN = Locale(identifier: "zh_CN")
+        #expect(Decimal(30).currencyString(code: "CNY", locale: zhCN) == "¥30")
+        #expect(Decimal(0).currencyString(code: "CNY", locale: zhCN) == "¥0")
+        #expect(Decimal(string: "29.55")!.currencyString(code: "CNY", locale: zhCN) == "¥29.55")
+        #expect(Decimal(string: "19.90")!.currencyString(code: "CNY", locale: zhCN) == "¥19.9")
+        #expect(Decimal(string: "999.999")!.currencyString(code: "CNY", locale: zhCN) == "¥1k")
+    }
+}

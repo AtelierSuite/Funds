@@ -15690,31 +15690,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monthly Categories & Budgets"
+            "value": "Categories & Budgets"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "月間カテゴリと予算"
+            "value": "カテゴリと予算"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "월간 카테고리 및 예산"
+            "value": "카테고리 및 예산"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "月度分类与预算"
+            "value": "分类与预算"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "月度分類與預算"
+            "value": "分類與預算"
           }
         }
       }
@@ -19898,6 +19898,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "方案"
+          }
+        }
+      }
+    },
+    "Today.Action.AddCategory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Category"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリを追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카테고리 추가"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加分类"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增分類"
+          }
+        }
+      }
+    },
+    "Today.Action.AddCategory.Subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New monthly budget"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月間予算を追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월간 예산 추가"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增月度预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增月度預算"
           }
         }
       }

@@ -12,6 +12,7 @@ struct TodayView: View {
 
     @State private var spendTarget: SpendTarget?
     @State private var showingQuickLog = false
+    @State private var showingAddCategory = false
     @State private var pickedTarget: SpendTarget?
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var pendingScreenshot: IdentifiableImageData?
@@ -64,6 +65,9 @@ struct TodayView: View {
                     pickedTarget = target
                     showingQuickLog = false
                 }
+            }
+            .sheet(isPresented: $showingAddCategory) {
+                AddCategorySheet()
             }
             .sheet(item: $pendingScreenshot) { item in
                 AIScreenshotConfirmSheet(imageData: item.data)
@@ -246,12 +250,12 @@ struct TodayView: View {
 
                 Button {
                     actionTapCount += 1
-                    showingQuickLog = true
+                    showingAddCategory = true
                 } label: {
                     quickActionCard(
-                        systemImage: "plus.circle.fill",
-                        title: "Today.Action.AddExpense",
-                        subtitle: "Today.Action.AddExpense.Subtitle",
+                        systemImage: "folder.badge.plus",
+                        title: "Today.Action.AddCategory",
+                        subtitle: "Today.Action.AddCategory.Subtitle",
                         tint: .accentColor
                     )
                 }
