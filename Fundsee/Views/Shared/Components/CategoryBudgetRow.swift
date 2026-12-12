@@ -16,14 +16,20 @@ struct CategoryBudgetRow: View {
                     if item.budget > 0 {
                         Text(verbatim: "\(item.spent.currencyString) / \(item.budget.currencyString)")
                             .font(.caption.weight(.medium))
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
                             .foregroundStyle(item.spent > item.budget ? .red : .primary)
                         let diff = item.budget - item.spent
                         Text(verbatim: diff >= 0 ? "+\(diff.currencyString)" : diff.currencyString)
                             .font(.caption2)
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
                             .foregroundStyle(diff >= 0 ? Color.green : Color.red)
                     } else {
                         Text(verbatim: item.spent.currencyString)
                             .font(.caption.weight(.medium))
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
                             .foregroundStyle(.primary)
                     }
                 }
@@ -33,5 +39,6 @@ struct CategoryBudgetRow: View {
             }
         }
         .padding(.vertical, 3)
+        .accessibilityElement(children: .combine)
     }
 }

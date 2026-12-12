@@ -63,6 +63,9 @@ struct ContentView: View {
         }
         .task {
             DefaultData.seedIfNeeded(context: modelContext)
+            #if DEBUG
+            importDebugCSVIfRequested()
+            #endif
             DefaultData.seedSampleDataIfRequested(context: modelContext)
             FundsShortcuts.updateAppShortcutParameters()
         }
@@ -81,6 +84,32 @@ struct ContentView: View {
             }
         }
     }
+
+    #if DEBUG
+    private func importDebugCSVIfRequested() {
+        guard let dirPath = UserDefaults.standard.string(forKey: "importCSVDir"), !dirPath.isEmpty else { return }
+        let dirURL = URL(fileURLWithPath: dirPath)
+        let budgetURL = dirURL.appendingPathComponent("Budget_converted.csv")
+        let txURL = dirURL.appendingPathComponent("Transactions_converted.csv")
+
+        if UserDefaults.standard.bool(forKey: "resetBeforeImport") {
+            for model in (try? modelContext.fetch(FetchDescriptor<SpendEntry>())) ?? [] { modelContext.delete(model) }
+            for model in (try? modelContext.fetch(FetchDescriptor<DayOverride>())) ?? [] { modelContext.delete(model) }
+            for model in (try? modelContext.fetch(FetchDescriptor<TemplateReminder>())) ?? [] { modelContext.delete(model) }
+            for model in (try? modelContext.fetch(FetchDescriptor<TemplateCategory>())) ?? [] { modelContext.delete(model) }
+            for model in (try? modelContext.fetch(FetchDescriptor<BudgetTemplate>())) ?? [] { modelContext.delete(model) }
+            try? modelContext.save()
+        }
+
+        if FileManager.default.fileExists(atPath: budgetURL.path) {
+            _ = try? CSVImporter.importCSV(from: budgetURL, context: modelContext)
+        }
+        if FileManager.default.fileExists(atPath: txURL.path) {
+            _ = try? CSVImporter.importCSV(from: txURL, context: modelContext)
+        }
+        store.invalidate()
+    }
+    #endif
 }
 
 #Preview {

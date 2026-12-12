@@ -25,13 +25,16 @@ struct CategoryAmountRow: View {
                 }
             } label: {
                 RoundRectIcon(systemImage: category.iconName, color: category.iconColor)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(.rect)
             }
             TextField("Template.Field.Category", text: $category.name)
             Spacer()
             TextField("Common.Amount", value: $category.amount, format: .number)
                 .keyboardType(.decimalPad)
                 .multilineTextAlignment(.trailing)
-                .frame(width: 90)
+                .monospacedDigit()
+                .frame(minWidth: 72, maxWidth: 120)
                 .foregroundStyle(.secondary)
         }
     }

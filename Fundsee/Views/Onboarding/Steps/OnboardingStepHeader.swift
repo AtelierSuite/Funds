@@ -5,13 +5,15 @@ struct OnboardingStepHeader: View {
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey
 
+    @ScaledMetric(relativeTo: .title) private var iconSize: CGFloat = 36
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Image(systemName: icon)
-                .font(.system(size: 36))
+                .font(.system(size: iconSize))
                 .foregroundStyle(Color.accentColor)
             Text(title)
-                .font(.system(size: 28, weight: .bold))
+                .font(.title.bold())
             Text(subtitle)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

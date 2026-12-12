@@ -87,6 +87,7 @@ struct ExtraBudgetCard: View {
                     Spacer(minLength: 12)
                     Text(verbatim: "\(used.currencyString) / \(budget.currencyString)")
                         .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                        .monospacedDigit()
                         .foregroundStyle(used > budget ? .red : .primary)
                         .contentTransition(.numericText())
                 }
@@ -100,6 +101,6 @@ struct ExtraBudgetCard: View {
                     .shadow(color: colorScheme == .light ? Color.accentColor.opacity(0.2) : .clear, radius: 8, y: 3)
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(TactileCardButtonStyle())
     }
 }

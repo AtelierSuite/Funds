@@ -45,7 +45,7 @@ struct TodayBudgetContentView: View {
         case .systemMedium:
             HStack(spacing: 16) {
                 ringButton
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 2) {
                     ForEach(entry.categories.prefix(4)) { category in
                         Button(intent: QuickLogIntent(categoryID: category.id)) {
                             HStack(spacing: 6) {
@@ -60,11 +60,14 @@ struct TodayBudgetContentView: View {
                                 Spacer()
                                 Text(category.used.compactCurrencyString)
                                     .font(.caption2.weight(.semibold))
+                                    .monospacedDigit()
                                     .foregroundStyle(category.used > category.amount ? .red : .primary)
                             }
+                            .padding(.vertical, 4)
                             .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(categoryAccessibilityLabel(for: category))
                     }
                 }
             }
@@ -72,6 +75,15 @@ struct TodayBudgetContentView: View {
         default:
             ringButton
         }
+    }
+
+    private func categoryAccessibilityLabel(for category: CategorySnapshot) -> String {
+        let spent = category.used.currencyString
+        if category.amount > 0 {
+            let budget = category.amount.currencyString
+            return String(localized: "Widget.Category.Accessibility", defaultValue: "Log \(category.name), \(spent) spent of \(budget)")
+        }
+        return String(localized: "Widget.Category.Accessibility.NoBudget", defaultValue: "Log \(category.name), \(spent) spent")
     }
 
     private var ringButton: some View {
@@ -98,6 +110,7 @@ struct TodayBudgetContentView: View {
                     .foregroundStyle(.secondary)
                 Text((entry.overBudget ? -entry.remaining : entry.remaining).compactCurrencyString)
                     .font(.system(.subheadline, design: .rounded, weight: .bold))
+                    .monospacedDigit()
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
             }

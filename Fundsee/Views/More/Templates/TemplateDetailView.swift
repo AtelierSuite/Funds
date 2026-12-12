@@ -29,6 +29,8 @@ struct TemplateDetailView: View {
                                 )
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(iconAccessibilityLabel(for: icon))
+                        .accessibilityAddTraits(template.iconName == icon ? .isSelected : [])
                     }
                 }
             }
@@ -97,6 +99,20 @@ struct TemplateDetailView: View {
             _ = await NotificationService.requestAuthorization()
             notificationsDenied = await NotificationService.isDenied()
             await NotificationService.reschedule(engine: store.engine())
+        }
+    }
+
+    private func iconAccessibilityLabel(for icon: String) -> LocalizedStringKey {
+        switch icon {
+        case "building.2.fill": "Template.Icon.Office"
+        case "house.fill": "Template.Icon.Home"
+        case "sofa.fill": "Template.Icon.Relax"
+        case "party.popper.fill": "Template.Icon.Celebration"
+        case "airplane": "Template.Icon.Travel"
+        case "figure.walk": "Template.Icon.Outdoors"
+        case "cart.fill": "Template.Icon.Shopping"
+        case "star.fill": "Template.Icon.Favorite"
+        default: "Template.Section.Icon"
         }
     }
 }

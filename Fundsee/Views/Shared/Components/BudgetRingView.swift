@@ -16,13 +16,38 @@ struct BudgetRingView: View {
     var showsLabel: Bool = true
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let showsGuides = UserDefaults.standard.bool(forKey: "ringGuides")
 
     private var overBudget: Bool { used > budget }
     private var remaining: Decimal { budget - used }
+    private var trackColor: Color {
+        colorScheme == .dark ? Color.white.opacity(0.10) : Color.gray.opacity(0.18)
+    }
 
     private var planUsed: Decimal { used - extraArcs.reduce(0) { $0 + $1.used } }
+
+    private var accessibilityValueText: String {
+        if budget <= 0 {
+            return String(
+                localized: "Accessibility.BudgetRing.SpentOnly",
+                defaultValue: "Spent \(used.currencyString)"
+            )
+        }
+        if overBudget {
+            let over = (used - budget).currencyString
+            return String(
+                localized: "Accessibility.BudgetRing.Over",
+                defaultValue: "Spent \(used.currencyString) of \(budget.currencyString), over by \(over)"
+            )
+        }
+        let left = remaining.currencyString
+        return String(
+            localized: "Accessibility.BudgetRing.Remaining",
+            defaultValue: "Spent \(used.currencyString) of \(budget.currencyString), \(left) remaining"
+        )
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -34,32 +59,45 @@ struct BudgetRingView: View {
             let corner = thickness * 0.3
 
             ZStack {
-                ForEach(Array(spans(cap: cap).enumerated()), id: \.offset) { _, span in
-                    let track = RingSegment(
-                        start: span.start,
-                        end: span.end,
-                        thickness: thickness,
-                        cornerRadius: corner
-                    )
+                if budget <= 0 {
+                    RingSegment(start: 0.004, end: 0.996, thickness: thickness, cornerRadius: corner)
+                        .fill(trackColor)
+                } else {
+                    ForEach(Array(spans(cap: cap).enumerated()), id: \.offset) { _, span in
+                        let track = RingSegment(
+                            start: span.start,
+                            end: span.end,
+                            thickness: thickness,
+                            cornerRadius: corner
+                        )
 
-                    track.fill(Color.gray.opacity(0.2))
+                        track.fill(trackColor)
 
-                    ZStack {
-                        if let carried = span.carried {
-                            RingSegment(start: carried, end: span.end, thickness: thickness, cornerRadius: corner)
-                                .fill(Color.accentColor.opacity(0.3))
+                        ZStack {
+                            if let carried = span.carried {
+                                RingSegment(start: carried, end: span.end, thickness: thickness, cornerRadius: corner)
+                                    .fill(Color.accentColor.opacity(0.3))
+                            }
+
+                            if let filled = span.filled {
+                                RingSegment(start: span.start, end: filled, thickness: thickness, cornerRadius: corner)
+                                    .fill(span.style)
+                            }
                         }
-
-                        if let filled = span.filled {
-                            RingSegment(start: span.start, end: filled, thickness: thickness, cornerRadius: corner)
-                                .fill(span.style)
-                        }
+                        .clipShape(track)
                     }
-                    .clipShape(track)
+
+                    if overBudget {
+                        Circle()
+                            .inset(by: thickness + 3)
+                            .stroke(Color.red.opacity(0.85), lineWidth: 3)
+                    }
                 }
             }
             .shadow(color: colorScheme == .light ? .black.opacity(0.12) : .clear, radius: 8, y: 3)
             .rotationEffect(.degrees(-90))
+            .animation(Animation.adaptive(.standard, reduceMotion: reduceMotion), value: used)
+            .animation(Animation.adaptive(.standard, reduceMotion: reduceMotion), value: budget)
             .overlay {
                 if Self.showsGuides {
                     ZStack {
@@ -78,6 +116,9 @@ struct BudgetRingView: View {
                     .padding(.horizontal, 24)
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Accessibility.BudgetRing"))
+        .accessibilityValue(accessibilityValueText)
     }
 
     private typealias Span = (start: Double, end: Double, filled: Double?, carried: Double?, style: AnyShapeStyle)
@@ -118,9 +159,7 @@ struct BudgetRingView: View {
             let end = cursor + span
             let filled = usedShare > 0 ? min(end, max(start, start + (end - start) * usedShare)) : nil
             let style: AnyShapeStyle
-            if part.used > part.budget {
-                style = AnyShapeStyle(Color.red)
-            } else if let color = part.color {
+            if let color = part.color {
                 style = AnyShapeStyle(color)
             } else {
                 style = spentStyle(from: start, to: filled ?? end)
@@ -182,6 +221,14 @@ struct RingSegment: Shape {
     var end: Double
     var thickness: Double
     var cornerRadius: Double
+
+    var animatableData: AnimatablePair<Double, Double> {
+        get { AnimatablePair(start, end) }
+        set {
+            start = newValue.first
+            end = newValue.second
+        }
+    }
 
     func path(in rect: CGRect) -> Path {
         var path = Path()

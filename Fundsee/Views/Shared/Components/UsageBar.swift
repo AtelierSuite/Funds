@@ -1,8 +1,15 @@
 import SwiftUI
 
 struct UsageBar: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var used: Decimal
     var budget: Decimal
+
+    private var accessibilityPercent: String {
+        let ratio = budget > 0 ? (used.doubleValue / budget.doubleValue) : (used > 0 ? 1 : 0)
+        return ratio.formatted(.percent.precision(.fractionLength(0)))
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -16,5 +23,10 @@ struct UsageBar: View {
             }
         }
         .frame(height: 8)
+        .animation(Animation.adaptive(.standard, reduceMotion: reduceMotion), value: used)
+        .animation(Animation.adaptive(.standard, reduceMotion: reduceMotion), value: budget)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Accessibility.UsageBar"))
+        .accessibilityValue(accessibilityPercent)
     }
 }

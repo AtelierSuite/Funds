@@ -1,6 +1,2148 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "AIProvider.Anthropic": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic"
+          }
+        }
+      }
+    },
+    "AIProvider.CustomAnthropic": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom (Anthropic Compatible)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム（Anthropic互換）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용자 지정 (Anthropic 호환)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义（Anthropic 兼容）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自訂（Anthropic 相容）"
+          }
+        }
+      }
+    },
+    "AIProvider.CustomOpenAI": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom (OpenAI Compatible)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム（OpenAI互換）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용자 지정 (OpenAI 호환)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义（OpenAI 兼容）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自訂（OpenAI 相容）"
+          }
+        }
+      }
+    },
+    "AIProvider.DeepSeek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepSeek"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepSeek"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepSeek"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepSeek"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepSeek"
+          }
+        }
+      }
+    },
+    "AIProvider.OpenAI": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI"
+          }
+        }
+      }
+    },
+    "AIScan.Analyzing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading text and extracting expense..."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字を読み取り支出を抽出しています..."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "텍스트를 읽고 지출 정보를 추출하는 중..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在识别文字并提取账单信息..."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在辨識文字並提取帳單資訊..."
+          }
+        }
+      }
+    },
+    "AIScan.ConfigureAPIKey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configure API Key"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーを設定"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키 설정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置 API Key"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定 API Key"
+          }
+        }
+      }
+    },
+    "AIScan.Confirm.Title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Expense"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出を確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지출 확인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認支出"
+          }
+        }
+      }
+    },
+    "AIScan.Error.HTTP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request failed with status %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リクエストがステータス %@ で失敗しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "요청이 상태 코드 %@(으)로 실패했습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接口请求失败（状态码 %@）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請求失敗（狀態碼 %@）。"
+          }
+        }
+      }
+    },
+    "AIScan.Error.InvalidEndpoint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI API endpoint URL is invalid."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI APIのエンドポイントURLが無効です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI API 엔드포인트 URL이 올바르지 않습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 接口地址无效，请检查 Base URL。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 接口網址無效，請檢查 Base URL。"
+          }
+        }
+      }
+    },
+    "AIScan.Error.InvalidResponse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not parse the AI response."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIの応答を解析できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 응답을 해석할 수 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法解析 AI 返回结果。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法解析 AI 回傳結果。"
+          }
+        }
+      }
+    },
+    "AIScan.Error.MissingAPIKey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI API key is missing. Configure it in Settings."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI APIキーが未設定です。設定から追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI API 키가 없습니다. 설정에서 추가하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未配置 AI API Key，请在“更多 > AI 截图记账”中添加。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未設定 AI API Key，請在「更多 > AI 截圖記帳」中新增。"
+          }
+        }
+      }
+    },
+    "AIScan.Error.Network": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network error: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ネットワークエラー: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네트워크 오류: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络错误：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "網路錯誤：%@"
+          }
+        }
+      }
+    },
+    "AIScan.Error.NoExpenseFound": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No expense amount was found in the text."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テキストから支出金額が見つかりませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "텍스트에서 지출 금액을 찾지 못했습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未在识别文本中找到有效支出金额。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未在辨識文字中找到有效支出金額。"
+          }
+        }
+      }
+    },
+    "AIScan.Error.NoTextDetected": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No text was detected in the image."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像から文字が検出されませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지에서 텍스트를 찾을 수 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片中未识别到文字。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖片中未辨識到文字。"
+          }
+        }
+      }
+    },
+    "AIScan.Error.Title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Parse Receipt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取りに失敗しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영수증을 분석할 수 없습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识别失败"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辨識失敗"
+          }
+        }
+      }
+    },
+    "AIScan.Error.UnreadableImage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the image."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像を読み込めませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지를 읽을 수 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取该图片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法讀取該圖片。"
+          }
+        }
+      }
+    },
+    "AIScan.Field.Category": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카테고리"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分类"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分類"
+          }
+        }
+      }
+    },
+    "AIScan.OCRText": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognized Text"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認識されたテキスト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인식된 텍스트"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识别原文"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辨識原文"
+          }
+        }
+      }
+    },
+    "AIScan.Retry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試"
+          }
+        }
+      }
+    },
+    "AISettings.APIKey.ConfiguredPlaceholder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved in Keychain (enter new key to replace)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーチェーンに保存済み（変更する場合は再入力）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키체인에 저장됨 (교체하려면 새 키 입력)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安全保存在钥匙串（输入新 Key 可覆盖）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安全儲存在鑰匙圈（輸入新 Key 可覆寫）"
+          }
+        }
+      }
+    },
+    "AISettings.APIKey.Delete": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove API Key"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーを削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키 삭제"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 API Key"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除 API Key"
+          }
+        }
+      }
+    },
+    "AISettings.APIKey.Footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OCR runs on-device with Apple Vision. Only recognized text is sent to your selected AI provider (DeepSeek, OpenAI, or Anthropic) to extract amount, category, date, and note. Your API key is stored locally in Keychain."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字認識は端末内のApple Visionで実行され、抽出されたテキストのみ選択したAIプロバイダー（DeepSeek、OpenAI、またはAnthropic）へ送信されます。APIキーは端末のキーチェーンに保存されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "텍스트 인식은 기기 내 Apple Vision으로 실행되며, 인식된 텍스트만 선택한 AI 공급자(DeepSeek, OpenAI 또는 Anthropic)로 전송됩니다. API 키는 기기 키체인에 안전하게 저장됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字识别在设备端通过 Apple Vision 完成，仅将识别后的文本发送至所选 AI 服务商（DeepSeek、OpenAI 或 Anthropic）提取金额、分类、时间与备注。API Key 安全保存在本机钥匙串中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字辨識在裝置端透過 Apple Vision 完成，僅將辨識後的文字傳送至所選 AI 服務商（DeepSeek、OpenAI 或 Anthropic）提取金額、分類、時間與備註。API Key 安全儲存在本機鑰匙圈中。"
+          }
+        }
+      }
+    },
+    "AISettings.APIKey.Placeholder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter API Key (sk-...)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーを入力 (sk-...)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키 입력 (sk-...)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入 API Key (sk-...)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輸入 API Key (sk-...)"
+          }
+        }
+      }
+    },
+    "AISettings.APIKey.Save": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save API Key"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーを保存"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키 저장"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存 API Key"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存 API Key"
+          }
+        }
+      }
+    },
+    "AISettings.Field.APIFormat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Format"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API形式"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 형식"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接口协议"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接口協定"
+          }
+        }
+      }
+    },
+    "AISettings.Field.BaseURL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base URL"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ベースURL"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 URL"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base URL"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base URL"
+          }
+        }
+      }
+    },
+    "AISettings.Field.Model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モデル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모델"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型名稱"
+          }
+        }
+      }
+    },
+    "AISettings.Field.Provider": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provider"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロバイダー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공급자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务商"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服務商"
+          }
+        }
+      }
+    },
+    "AISettings.HowTo.InApp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the scan button in Today or open any image in Funds to review and confirm before saving."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「今日」のスキャンボタン、または画像をFundsで開くと確認画面が表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 탭의 스캔 버튼이나 이미지를 Funds에서 열면 저장 전 확인 화면이 표시됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击“今天”页右上角识图按钮，或在系统共享中选择用 Funds 打开截图，确认后入账。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點選「今天」頁右上角識圖按鈕，或在系統分享中選擇用 Funds 開啟截圖，確認後入帳。"
+          }
+        }
+      }
+    },
+    "AISettings.HowTo.Shortcuts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Apple Shortcuts, add the Log Screenshot action from Funds for Share Sheet, Back Tap, or Action Button auto-logging."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカットAppでFundsの「スクリーンショットを記録」アクションを使うと、共有シートや背面タップから自動記録できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단축어 앱에서 Funds의 '스크린샷으로 기록' 동작을 추가해 공유 시트, 뒷면 탭 또는 동작 버튼으로 자동 기록할 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在快捷指令中添加 Funds 的「截图记账」操作，可绑定共享表单、轻点背面或操作按钮实现截屏自动记账。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在捷徑中加入 Funds 的「截圖記帳」動作，可綁定分享表單、輕點背面或動作按鈕實現截圖自動記帳。"
+          }
+        }
+      }
+    },
+    "AISettings.Section.APIKey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key"
+          }
+        }
+      }
+    },
+    "AISettings.Section.HowToUse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to Use"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使い方"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 방법"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用方式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用方式"
+          }
+        }
+      }
+    },
+    "AISettings.Section.Provider": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provider"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロバイダー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공급자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型服务商"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模型服務商"
+          }
+        }
+      }
+    },
+    "AISettings.Status.ConfigSaved": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provider settings saved."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロバイダー設定を保存しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공급자 설정이 저장되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存模型服务商设置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已儲存模型服務商設定。"
+          }
+        }
+      }
+    },
+    "AISettings.Status.Deleted": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key removed."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーを削除しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키가 삭제되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除 API Key。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已刪除 API Key。"
+          }
+        }
+      }
+    },
+    "AISettings.Status.Saved": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key saved securely in Keychain."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーをキーチェーンに保存しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키가 키체인에 저장되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key 已安全保存至钥匙串。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key 已安全儲存至鑰匙圈。"
+          }
+        }
+      }
+    },
+    "Accessibility.BudgetRing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget ring"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予算リング"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예산 링"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预算圆环"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預算圓環"
+          }
+        }
+      }
+    },
+    "Accessibility.BudgetRing.Over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent %1$@ of %2$@, over by %3$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予算%2$@のうち%1$@支出、%3$@超過"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예산 %2$@ 중 %1$@ 지출, %3$@ 초과"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已支出 %1$@，预算 %2$@，超支 %3$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已支出 %1$@，預算 %2$@，超支 %3$@"
+          }
+        }
+      }
+    },
+    "Accessibility.BudgetRing.Remaining": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent %1$@ of %2$@, %3$@ remaining"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予算%2$@のうち%1$@支出、残り%3$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예산 %2$@ 중 %1$@ 지출, %3$@ 남음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已支出 %1$@，预算 %2$@，剩余 %3$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已支出 %1$@，預算 %2$@，剩餘 %3$@"
+          }
+        }
+      }
+    },
+    "Accessibility.BudgetRing.SpentOnly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지출 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已支出 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已支出 %@"
+          }
+        }
+      }
+    },
+    "Accessibility.UsageBar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budget usage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予算使用率"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예산 사용률"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预算使用进度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "預算使用進度"
+          }
+        }
+      }
+    },
+    "Appearance.Dark": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダーク"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다크"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色"
+          }
+        }
+      }
+    },
+    "Appearance.Light": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라이트"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "淺色"
+          }
+        }
+      }
+    },
+    "Appearance.System": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムに合わせる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 설정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟隨系統"
+          }
+        }
+      }
+    },
+    "AutoExport.Enabled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Auto-Export"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動書き出しを有効にする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 내보내기 활성화"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启自动导出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟自動匯出"
+          }
+        }
+      }
+    },
+    "AutoExport.Error.FolderUnavailable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected export folder is no longer accessible. Please choose it again."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したフォルダにアクセスできません。もう一度選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 폴더에 접근할 수 없습니다. 다시 선택해 주세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选导出目录已失效，请重新选择。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所選匯出資料夾已失效，請重新選擇。"
+          }
+        }
+      }
+    },
+    "AutoExport.Error.NoFolder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No export folder selected."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存先フォルダが選択されていません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택된 내보내기 폴더가 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未选择导出目录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未選擇匯出資料夾。"
+          }
+        }
+      }
+    },
+    "AutoExport.Error.WriteFailed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to write CSV files: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSVファイルの書き込みに失敗しました: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV 파일 쓰기 실패: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写入 CSV 文件失败：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寫入 CSV 檔案失敗：%@"
+          }
+        }
+      }
+    },
+    "AutoExport.ExportNow": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Now"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今すぐ書き出す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即导出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即匯出"
+          }
+        }
+      }
+    },
+    "AutoExport.Folder.Choose": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Folder..."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダを選択..."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더 선택..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择文件夹..."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇資料夾..."
+          }
+        }
+      }
+    },
+    "AutoExport.Folder.Clear": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Folder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダを解除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더 해제"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除导出目录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除匯出資料夾"
+          }
+        }
+      }
+    },
+    "AutoExport.Folder.Current": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前目录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前資料夾"
+          }
+        }
+      }
+    },
+    "AutoExport.Folder.NotSet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Selected"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未選択"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택 안 됨"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未选择"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未選擇"
+          }
+        }
+      }
+    },
+    "AutoExport.Footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you open Funds after the selected interval, spending and budget CSV files and an Apple Numbers (.numbers) backup are automatically exported to your chosen iCloud Drive or local folder."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指定した間隔を過ぎた後にFundsを開くと、支出と予算のCSVファイルおよびApple Numbers（.numbers）バックアップが選択したiCloud Driveまたはローカルフォルダに自動書き出しされます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정한 주기가 지난 후 Funds를 열면 지출 및 예산 CSV 파일과 Apple Numbers(.numbers) 백업이 선택한 iCloud Drive 또는 로컬 폴더로 자동 내보내기됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "达到设定周期后打开 Funds 时，将自动把支出与预算 CSV 文件以及 Apple Numbers (.numbers) 备份导出到你选择的 iCloud Drive 或本地文件夹。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "達到設定週期後開啟 Funds 時，將自動把支出與預算 CSV 檔案以及 Apple Numbers (.numbers) 備份匯出至你選擇的 iCloud Drive 或本機資料夾。"
+          }
+        }
+      }
+    },
+    "AutoExport.LastExport": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Export"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回の書き出し"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次导出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次匯出"
+          }
+        }
+      }
+    },
+    "AutoExport.Never": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从未"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從未"
+          }
+        }
+      }
+    },
+    "AutoExport.Schedule": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequency"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "頻度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出频率"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出頻率"
+          }
+        }
+      }
+    },
+    "AutoExport.Schedule.Monthly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎月"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매월"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每月"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每月"
+          }
+        }
+      }
+    },
+    "AutoExport.Schedule.Weekly": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎週"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매주"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每週"
+          }
+        }
+      }
+    },
+    "AutoExport.Section.Folder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination Folder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存先フォルダ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장 폴더"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出目录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出資料夾"
+          }
+        }
+      }
+    },
+    "AutoExport.Section.Status": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup Status"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップ状況"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "백업 상태"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出状态"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出狀態"
+          }
+        }
+      }
+    },
+    "AutoExport.Status.Success": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exported %1$lld entries to %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld件の記録を「%2$@」に書き出しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld개의 기록을 %2$@ 폴더로 내보냈습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将 %1$lld 条支出导出至“%2$@”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已將 %1$lld 筆支出匯出至「%2$@」。"
+          }
+        }
+      }
+    },
     "Carryover.Footer": {
       "localizations": {
         "en": {
@@ -171,6 +2313,334 @@
         }
       }
     },
+    "CategoryCell.Accessibility.Over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ spent of %3$@, %4$@ over"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@、予算%3$@のうち%2$@支出、%4$@超過"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, 예산 %3$@ 중 %2$@ 지출, %4$@ 초과"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，已支出 %2$@，预算 %3$@，超支 %4$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，已支出 %2$@，預算 %3$@，超支 %4$@"
+          }
+        }
+      }
+    },
+    "CategoryCell.Accessibility.Remaining": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ spent of %3$@, %4$@ left"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@、予算%3$@のうち%2$@支出、残り%4$@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, 예산 %3$@ 중 %2$@ 지출, %4$@ 남음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，已支出 %2$@，预算 %3$@，剩余 %4$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，已支出 %2$@，預算 %3$@，剩餘 %4$@"
+          }
+        }
+      }
+    },
+    "CategoryCell.Accessibility.Spent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ spent"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@、%2$@支出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ 지출"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，已支出 %2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，已支出 %2$@"
+          }
+        }
+      }
+    },
+    "CategoryDetail.AverageEntry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg %@ per entry"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1件あたり平均 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건당 평균 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均每笔 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "平均每筆 %@"
+          }
+        }
+      }
+    },
+    "CategoryDetail.BudgetCaption": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %1$@ in %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@の%1$@中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ %1$@ 중"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@共 %1$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@共 %1$@"
+          }
+        }
+      }
+    },
+    "CategoryDetail.Empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No spending in this category"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このカテゴリの支出はありません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 카테고리에 지출이 없습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该分类暂无支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此分類暫無支出"
+          }
+        }
+      }
+    },
+    "CategoryDetail.EntryCount": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@entries@"
+          },
+          "substitutions": {
+            "entries": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg entry"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg entries"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld件の支出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld건의 지출"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 笔支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 筆支出"
+          }
+        }
+      }
+    },
+    "CategoryDetail.Section.Entries": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transactions"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出明細"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지출 내역"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出明细"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出明細"
+          }
+        }
+      }
+    },
+    "Chart.Axis.Day": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日"
+          }
+        }
+      }
+    },
     "Chart.Axis.Month": {
       "localizations": {
         "en": {
@@ -273,6 +2743,40 @@
         }
       }
     },
+    "Chart.Series.DailyPace": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Pace"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1日の目安"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일일 기준"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日均预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日均預算"
+          }
+        }
+      }
+    },
     "Chart.Series.Spent": {
       "localizations": {
         "en": {
@@ -303,6 +2807,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "已支出"
+          }
+        }
+      }
+    },
+    "Common.Add": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추가"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增"
           }
         }
       }
@@ -443,36 +2981,36 @@
         }
       }
     },
-    "Common.None": {
+    "Common.Done": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "None"
+            "value": "Done"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "なし"
+            "value": "完了"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "없음"
+            "value": "완료"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无"
+            "value": "完成"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "無"
+            "value": "完成"
           }
         }
       }
@@ -507,6 +3045,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "無方案"
+          }
+        }
+      }
+    },
+    "Common.None": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無"
           }
         }
       }
@@ -575,6 +3147,380 @@
           "stringUnit": {
             "state": "translated",
             "value": "今日支出"
+          }
+        }
+      }
+    },
+    "Common.Undo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取り消す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실행 취소"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還原"
+          }
+        }
+      }
+    },
+    "DataTransfer.ExportBudgets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Monthly Budgets CSV"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月別予算をCSVで書き出す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월별 예산 CSV 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出月度预算 CSV"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出月度預算 CSV"
+          }
+        }
+      }
+    },
+    "DataTransfer.ExportNumbers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Apple Numbers (.numbers)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Numbers (.numbers) を書き出す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Numbers (.numbers) 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出 Apple Numbers (.numbers)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出 Apple Numbers (.numbers)"
+          }
+        }
+      }
+    },
+    "DataTransfer.ExportSpending": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Spending CSV"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出をCSVで書き出す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지출 CSV 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出支出账单 CSV"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出支出帳單 CSV"
+          }
+        }
+      }
+    },
+    "DataTransfer.Import.Footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supports spending records and monthly budgets in CSV or Apple Numbers (.numbers) format. Multiple files can be selected at once, and duplicate transactions are skipped automatically."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSVおよびApple Numbers（.numbers）形式の支出記録と月別予算に対応しています。複数ファイルを同時に選択でき、重複する支出は自動的にスキップされます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV 및 Apple Numbers(.numbers) 형식의 지출 기록과 월별 예산을 모두 지원합니다. 여러 파일을 한 번에 선택할 수 있으며 중복 내역은 자동으로 건너뜁니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持同时导入 CSV 或 Apple Numbers (.numbers) 格式的支出账单与月度预算，重复记录会自动跳过。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支援同時匯入 CSV 或 Apple Numbers (.numbers) 格式的支出帳單與月度預算，重複記錄會自動跳過。"
+          }
+        }
+      }
+    },
+    "DataTransfer.ImportCSV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import CSV Files..."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSVファイルを読み込む..."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV 파일 가져오기..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 CSV 文件..."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯入 CSV 檔案..."
+          }
+        }
+      }
+    },
+    "DataTransfer.ImportFile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import CSV or Numbers..."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV・Numbers を読み込む..."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV 또는 Numbers 가져오기..."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 CSV 或 Numbers..."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯入 CSV 或 Numbers..."
+          }
+        }
+      }
+    },
+    "DataTransfer.ManualExport.Footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exports UTF-8 CSV files or a two-sheet Apple Numbers (.numbers) workbook through the system share sheet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム共有シートからUTF-8形式のCSVファイル、または支出と予算の2シートを含むApple Numbers（.numbers）ブックを書き出します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 공유 시트를 통해 UTF-8 CSV 파일 또는 지출과 예산 시트가 포함된 Apple Numbers(.numbers) 통합 문서를 내보냅니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过系统共享表单导出标准 UTF-8 CSV 文件，或包含账单与预算双工作表的 Apple Numbers (.numbers) 文档。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過系統分享表單匯出標準 UTF-8 CSV 檔案，或包含帳單與預算雙工作表的 Apple Numbers (.numbers) 文件。"
+          }
+        }
+      }
+    },
+    "DataTransfer.Section.AutoExport": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheduled Auto-Export"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定期自動書き出し"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예약 자동 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定时自动备份"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定時自動備份"
+          }
+        }
+      }
+    },
+    "DataTransfer.Section.Import": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入数据"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯入資料"
+          }
+        }
+      }
+    },
+    "DataTransfer.Section.ManualExport": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual Export"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動書き出し"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수동 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手动导出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手動匯出"
           }
         }
       }
@@ -6279,6 +9225,210 @@
         }
       }
     },
+    "Intent.LogScreenshot.Confirm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log %1$@ for %2$@?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@に%1$@を記録しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 항목에 %1$@을(를) 기록할까요?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认将 %1$@ 记入“%2$@”？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認將 %1$@ 記入「%2$@」？"
+          }
+        }
+      }
+    },
+    "Intent.LogScreenshot.Description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extracts an expense from a payment screenshot or receipt using Vision OCR and your configured AI provider, then logs it in Funds."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払いスクリーンショットやレシートから支出を抽出し、Fundsに記録します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 스크린샷이나 영수증에서 지출을 추출하여 Funds에 기록합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过端侧 OCR 和已配置的 AI 接口从付款截图或小票提取消费信息并记入 Funds。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過裝置端 OCR 與已設定的 AI 接口從付款截圖或收據提取消費資訊並記入 Funds。"
+          }
+        }
+      }
+    },
+    "Intent.LogScreenshot.Dialog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logged %1$@ for %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@に%1$@を記録しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 항목에 %1$@을(를) 기록했습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将 %1$@ 记入“%2$@”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已將 %1$@ 記入「%2$@」。"
+          }
+        }
+      }
+    },
+    "Intent.LogScreenshot.Dialog.WithNote": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logged %1$@ for %2$@ (%3$@)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@に%1$@を記録しました（%3$@）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ 항목에 %1$@을(를) 기록했습니다 (%3$@)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已将 %1$@ 记入“%2$@”（%3$@）。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已將 %1$@ 記入「%2$@」（%3$@）。"
+          }
+        }
+      }
+    },
+    "Intent.LogScreenshot.Summary ${image}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log expense from ${image}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${image}から支出を記録"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${image}에서 지출 기록"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 ${image} 识别并记账"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從 ${image} 辨識並記帳"
+          }
+        }
+      }
+    },
+    "Intent.LogScreenshot.Title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log Screenshot"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクリーンショットを記録"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크린샷으로 기록"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截图记账"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截圖記帳"
+          }
+        }
+      }
+    },
     "Intent.LogSpend.Description": {
       "localizations": {
         "en": {
@@ -6891,6 +10041,40 @@
         }
       }
     },
+    "Intent.Parameter.ConfirmBeforeSaving": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Before Saving"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存前に確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장 전 확인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存前确认"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存前確認"
+          }
+        }
+      }
+    },
     "Intent.Parameter.Date": {
       "localizations": {
         "en": {
@@ -7023,6 +10207,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "圖示"
+          }
+        }
+      }
+    },
+    "Intent.Parameter.Image": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖片"
           }
         }
       }
@@ -7503,40 +10721,6 @@
         }
       }
     },
-    "Intent.ParameterDescription.Assignments": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One item per plan change. Each item names a plan and the first and last day that should use it, so several days or ranges can use different plans."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プランの変更ごとに1件。各項目でプランと、それを使う最初と最後の日を指定するので、複数の日や期間に別々のプランを設定できます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "플랜 변경마다 한 항목. 각 항목에 플랜과 그 플랜을 쓸 첫날과 마지막 날을 지정하므로, 여러 날짜나 기간에 서로 다른 플랜을 줄 수 있습니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每次方案更改一项。每项指定一个方案以及使用它的第一天和最后一天，因此可以为多个日期或范围设置不同的方案。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每次方案變更一項。每項指定一個方案以及使用它的第一天和最後一天，因此可以為多個日期或範圍設定不同的方案。"
-          }
-        }
-      }
-    },
     "Intent.ParameterDescription.AssignmentStart": {
       "localizations": {
         "en": {
@@ -7567,6 +10751,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用該方案的第一天。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Assignments": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One item per plan change. Each item names a plan and the first and last day that should use it, so several days or ranges can use different plans."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プランの変更ごとに1件。各項目でプランと、それを使う最初と最後の日を指定するので、複数の日や期間に別々のプランを設定できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "플랜 변경마다 한 항목. 각 항목에 플랜과 그 플랜을 쓸 첫날과 마지막 날을 지정하므로, 여러 날짜나 기간에 서로 다른 플랜을 줄 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次方案更改一项。每项指定一个方案以及使用它的第一天和最后一天，因此可以为多个日期或范围设置不同的方案。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次方案變更一項。每項指定一個方案以及使用它的第一天和最後一天，因此可以為多個日期或範圍設定不同的方案。"
           }
         }
       }
@@ -7703,6 +10921,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "這筆購買所屬的預算類別，例如晚上吃拉麵對應晚餐。留空則檢查今天的總預算。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.ConfirmBeforeSaving": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When enabled, asks for confirmation before saving the extracted expense."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンにすると、抽出した支出を保存する前に確認します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "켜면 추출된 지출을 저장하기 전에 확인을 요청합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启后将在保存提取结果前弹窗确认，默认自动保存。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟後將在儲存提取結果前彈窗確認，預設自動儲存。"
           }
         }
       }
@@ -7907,6 +11159,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "只包含此類別的支出。留空則包含所有類別。"
+          }
+        }
+      }
+    },
+    "Intent.ParameterDescription.Image": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A screenshot or photo of a payment or receipt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "決済スクリーンショットまたはレシートの画像。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "결제 스크린샷 또는 영수증 이미지입니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "付款截图或消费小票图片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "付款截圖或消費收據圖片。"
           }
         }
       }
@@ -11141,6 +14427,40 @@
         }
       }
     },
+    "Language.System": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Default"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムデフォルト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 기본값"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟隨系統"
+          }
+        }
+      }
+    },
     "ManageData.DeleteAll": {
       "localizations": {
         "en": {
@@ -11345,6 +14665,108 @@
         }
       }
     },
+    "Month.Day.AccessibilityNoSpend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, no spending"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@、支出なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, 지출 없음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，暂无支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，暫無支出"
+          }
+        }
+      }
+    },
+    "Month.Day.AccessibilitySpent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ spent"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@、%2$@支出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ 지출"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，已支出 %2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，已支出 %2$@"
+          }
+        }
+      }
+    },
+    "Month.Day.NoSpend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No spending recorded on this day."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この日の支出記録はありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 날의 지출 기록이 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当天暂无支出记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當天暫無支出記錄。"
+          }
+        }
+      }
+    },
     "Month.Extra.Caption": {
       "localizations": {
         "en": {
@@ -11413,6 +14835,40 @@
         }
       }
     },
+    "Month.Pie.Empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No spending recorded this month."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今月の支出記録はありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 달 지출 기록이 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月暂无支出记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月暫無支出記錄"
+          }
+        }
+      }
+    },
     "Month.Previous": {
       "localizations": {
         "en": {
@@ -11447,6 +14903,380 @@
         }
       }
     },
+    "Month.Section.CategoryBudget": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category Budgets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリ別予算"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카테고리별 예산"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月分类预算对比"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月分類預算對比"
+          }
+        }
+      }
+    },
+    "Month.Section.CategoryPie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending Breakdown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出の内訳"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지출 비중"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月支出占比"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月支出佔比"
+          }
+        }
+      }
+    },
+    "Month.Section.DailyChart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Spending"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日別支出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일별 지출"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日支出"
+          }
+        }
+      }
+    },
+    "Month.Summary.Carryover": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carryover %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繰越 %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이월 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结转 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結轉 %@"
+          }
+        }
+      }
+    },
+    "Month.ThisMonth": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Month"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今月"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 달"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月"
+          }
+        }
+      }
+    },
+    "MonthlyCategories.ModeFooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculate monthly and yearly budgets from fixed per-category monthly limits instead of daily weekday templates."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "曜日ごとのテンプレートではなく、カテゴリごとの固定月間上限から月間・年間予算を計算します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "요일별 템플릿 대신 카테고리별 고정 월간 한도를 기준으로 월간 및 연간 예산을 계산합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启后按每个分类的固定月度预算计算月度与年度预算，而非按每天模板累加。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟後依每個分類的固定月度預算計算月度與年度預算，而非依每日範本累加。"
+          }
+        }
+      }
+    },
+    "MonthlyCategories.ModeToggle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly Budget Mode"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月間予算モード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월간 예산 모드"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度预算模式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度預算模式"
+          }
+        }
+      }
+    },
+    "MonthlyCategories.MonthlyTotal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly Total"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月間合計"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월간 총액"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度总预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度總預算"
+          }
+        }
+      }
+    },
+    "More.AIScan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Receipt Scan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIレシート読み取り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 영수증 스캔"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 截图记账"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 截圖記帳"
+          }
+        }
+      }
+    },
+    "More.Appearance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外観モード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 스타일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外观"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外觀"
+          }
+        }
+      }
+    },
+    "More.AutoExport": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-Export"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動書き出し"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动导出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動匯出"
+          }
+        }
+      }
+    },
     "More.BudgetTemplates": {
       "localizations": {
         "en": {
@@ -11477,6 +15307,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "預算方案"
+          }
+        }
+      }
+    },
+    "More.DataTransfer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import & Export"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込みと書き出し"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기 및 내보내기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入与导出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯入與匯出"
           }
         }
       }
@@ -11617,6 +15481,142 @@
         }
       }
     },
+    "More.ImportCSV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Transactions / Budget CSV"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取引・予算CSVを読み込む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거래 / 예산 CSV 가져오기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入账单 / 预算 CSV"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯入帳單 / 預算 CSV"
+          }
+        }
+      }
+    },
+    "More.ImportCSV.ResultTitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Result"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込み結果"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기 결과"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入结果"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯入結果"
+          }
+        }
+      }
+    },
+    "More.ImportCSV.Summary": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %lld transactions (%lld duplicates skipped), %lld budgets, and %lld new categories."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld件の取引（重複%lld件をスキップ）、%lld件の予算、%lld件の新規カテゴリを読み込みました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거래 %lld건(중복 %lld건 건너뜀), 예산 %lld개, 새 카테고리 %lld개를 가져왔습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %lld 条支出（跳过 %lld 条重复），%lld 项预算，新增 %lld 个分类。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已匯入 %lld 筆支出（略過 %lld 筆重複），%lld 項預算，新增 %lld 個分類。"
+          }
+        }
+      }
+    },
+    "More.Language": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "언어"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "語言"
+          }
+        }
+      }
+    },
     "More.Leftovers": {
       "localizations": {
         "en": {
@@ -11681,6 +15681,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "管理資料"
+          }
+        }
+      }
+    },
+    "More.MonthlyCategories": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly Categories & Budgets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月間カテゴリと予算"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월간 카테고리 및 예산"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度分类与预算"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度分類與預算"
           }
         }
       }
@@ -11753,6 +15787,40 @@
         }
       }
     },
+    "More.Section.Appearance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance & Language"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外観と言語"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 및 언어"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外观与语言"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外觀與語言"
+          }
+        }
+      }
+    },
     "More.Section.Behavior": {
       "localizations": {
         "en": {
@@ -11817,6 +15885,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "預算設定"
+          }
+        }
+      }
+    },
+    "More.Section.Data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data & Backup"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データとバックアップ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데이터 및 백업"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据与备份"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "資料與備份"
           }
         }
       }
@@ -12463,6 +16565,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "在週日晚上傳送。"
+          }
+        }
+      }
+    },
+    "Onboarding.AIScan.Subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optionally connect DeepSeek, OpenAI, or Anthropic to extract spending from payment screenshots."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "必要に応じてDeepSeek、OpenAI、またはAnthropicを設定し、支払いスクリーンショットから支出を自動抽出できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원할 경우 DeepSeek, OpenAI 또는 Anthropic을 연결해 결제 스크린샷에서 지출 내역을 추출할 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选配置 DeepSeek、OpenAI 或 Anthropic 接口，从付款截图自动识别并提取消费记录。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可選設定 DeepSeek、OpenAI 或 Anthropic 接口，從付款截圖自動辨識並提取消費記錄。"
+          }
+        }
+      }
+    },
+    "Onboarding.AIScan.Title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Receipt Scan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIレシート読み取り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 영수증 스캔"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 截图记账"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 截圖記帳"
           }
         }
       }
@@ -13220,31 +17390,65 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your budgets stay private, synced securely with iCloud."
+            "value": "Your budgets stay private on your device, with optional local backup."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "予算はプライベートに保たれ、iCloudで安全に同期されます。"
+            "value": "予算データはデバイス上にプライベートに保存され、必要に応じてバックアップできます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "예산은 비공개로 유지되며 iCloud를 통해 안전하게 동기화됩니다."
+            "value": "예산 데이터는 기기에 안전하게 보관되며 원할 때 로컬로 백업할 수 있습니다."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的预算保持私密，并通过 iCloud 安全同步。"
+            "value": "你的预算数据仅保存在设备本地，支持按需导出备份。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的預算保持私密，並透過 iCloud 安全同步。"
+            "value": "你的預算資料僅保存在裝置本機，支援按需匯出備份。"
+          }
+        }
+      }
+    },
+    "Onboarding.Skip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキップ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "건너뛰기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "略過"
           }
         }
       }
@@ -13861,6 +18065,40 @@
         }
       }
     },
+    "Seed.Category.Dining": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Food & Dining"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食費"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "식비"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "餐饮美食"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "餐飲美食"
+          }
+        }
+      }
+    },
     "Seed.Category.Dinner": {
       "localizations": {
         "en": {
@@ -13929,6 +18167,142 @@
         }
       }
     },
+    "Seed.Category.Essentials": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily Essentials"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日用品"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "생활용품"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日常用品"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日常用品"
+          }
+        }
+      }
+    },
+    "Seed.Category.FitnessLearning": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitness & Learning"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "運動・学習"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "운동·학습"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运动学习"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "運動學習"
+          }
+        }
+      }
+    },
+    "Seed.Category.Health": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "医療・健康"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "의료·건강"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "医疗健康"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "醫療健康"
+          }
+        }
+      }
+    },
+    "Seed.Category.Housing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Housing"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "住居費"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주거"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "住房相关"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "住房相關"
+          }
+        }
+      }
+    },
     "Seed.Category.Lunch": {
       "localizations": {
         "en": {
@@ -13959,6 +18333,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "午餐"
+          }
+        }
+      }
+    },
+    "Seed.Category.Other": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기타"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他"
+          }
+        }
+      }
+    },
+    "Seed.Category.Social": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Social & Gifts"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交際費"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모임·선물"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关系社交"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關係社交"
+          }
+        }
+      }
+    },
+    "Seed.Category.Transport": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transport"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交通費"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "교통"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交通出行"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交通出行"
           }
         }
       }
@@ -14095,6 +18571,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "加入"
+          }
+        }
+      }
+    },
+    "SpendInput.NotePlaceholder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a note (optional)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモを追加（任意）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메모 추가 (선택)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加备注（可选）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增備註（選填）"
           }
         }
       }
@@ -14678,6 +19188,278 @@
         }
       }
     },
+    "Template.Icon.Celebration": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celebration"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お祝い"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "축하"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聚会庆祝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聚會慶祝"
+          }
+        }
+      }
+    },
+    "Template.Icon.Favorite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorite"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お気に入り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "즐겨찾기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏"
+          }
+        }
+      }
+    },
+    "Template.Icon.Home": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自宅"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "집"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "居家"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "居家"
+          }
+        }
+      }
+    },
+    "Template.Icon.Office": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Office"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフィス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사무실"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "办公"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辦公"
+          }
+        }
+      }
+    },
+    "Template.Icon.Outdoors": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outdoors"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アウトドア"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "야외"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "户外"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "戶外"
+          }
+        }
+      }
+    },
+    "Template.Icon.Relax": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relax"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リラックス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴식"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休息"
+          }
+        }
+      }
+    },
+    "Template.Icon.Shopping": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shopping"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショッピング"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "쇼핑"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "购物"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購物"
+          }
+        }
+      }
+    },
+    "Template.Icon.Travel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여행"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行"
+          }
+        }
+      }
+    },
     "Template.NewCategory": {
       "localizations": {
         "en": {
@@ -15120,6 +19902,312 @@
         }
       }
     },
+    "Today.Action.AddExpense": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Expense"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出を記録"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지출 추가"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记一笔"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記一筆"
+          }
+        }
+      }
+    },
+    "Today.Action.AddExpense.Subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick entry"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すばやく入力"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빠른 입력"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速手动记账"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速手動記帳"
+          }
+        }
+      }
+    },
+    "Today.Action.ScanReceipt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan Receipt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシート読取"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영수증 스캔"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截图记账"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截圖記帳"
+          }
+        }
+      }
+    },
+    "Today.Action.ScanReceipt.SetupSubtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configure API Key"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APIキーを設定"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 키 설정"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置 API Key"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定 API Key"
+          }
+        }
+      }
+    },
+    "Today.Action.ScanReceipt.Subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import screenshot"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクショから入力"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크린샷 인식"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识别账单图片"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辨識帳單圖片"
+          }
+        }
+      }
+    },
+    "Today.Log": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记一笔"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記一筆"
+          }
+        }
+      }
+    },
+    "Today.MonthOver": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over this month"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今月の超過"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 달 초과"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月超支"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月超支"
+          }
+        }
+      }
+    },
+    "Today.MonthRemaining": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left this month"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今月の残り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 달 남음"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月剩余"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本月剩餘"
+          }
+        }
+      }
+    },
+    "Today.NoCategories.Title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No categories yet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリがありません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 카테고리가 없습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有支出分类"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還沒有支出分類"
+          }
+        }
+      }
+    },
     "Today.NoTemplate.Description": {
       "localizations": {
         "en": {
@@ -15222,6 +20310,40 @@
         }
       }
     },
+    "Today.ScanReceipt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan Receipt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートをスキャン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "영수증 스캔"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识图记账"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "識圖記帳"
+          }
+        }
+      }
+    },
     "Today.Section.Entries": {
       "localizations": {
         "en": {
@@ -15252,6 +20374,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "今日消費明細"
+          }
+        }
+      }
+    },
+    "Today.Section.Recent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent Spending"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近の支出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 지출"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近期支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近期支出"
           }
         }
       }
@@ -15380,6 +20536,40 @@
         }
       }
     },
+    "Undo.DeletedEntry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entry deleted"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支出を削除しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지출이 삭제되었습니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除支出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已刪除支出"
+          }
+        }
+      }
+    },
     "Week.Extra.Caption": {
       "localizations": {
         "en": {
@@ -15478,6 +20668,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "上週"
+          }
+        }
+      }
+    },
+    "WeekPlan.Footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each weekday uses this plan unless you override a specific day."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "特定の日を変更しない限り、その曜日はこのプランを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "특정 날짜를 변경하지 않으면 해당 요일은 이 플랜을 사용합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "除非另行设置某一天，该星期几都使用此方案。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "除非另行設定某一天，該星期幾都使用此方案。"
           }
         }
       }
@@ -15720,36 +20944,70 @@
         }
       }
     },
-    "WeekPlan.Footer": {
+    "Widget.Category.Accessibility": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each weekday uses this plan unless you override a specific day."
+            "value": "Log %1$@, %2$@ spent of %3$@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "特定の日を変更しない限り、その曜日はこのプランを使用します。"
+            "value": "%1$@を記録、予算%3$@のうち%2$@支出"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "특정 날짜를 변경하지 않으면 해당 요일은 이 플랜을 사용합니다."
+            "value": "%1$@ 기록, 예산 %3$@ 중 %2$@ 지출"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "除非另行设置某一天，该星期几都使用此方案。"
+            "value": "记录 %1$@，已支出 %2$@，预算 %3$@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "除非另行設定某一天，該星期幾都使用此方案。"
+            "value": "記錄 %1$@，已支出 %2$@，預算 %3$@"
+          }
+        }
+      }
+    },
+    "Widget.Category.Accessibility.NoBudget": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log %1$@, %2$@ spent"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@を記録、%2$@支出"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 기록, %2$@ 지출"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录 %1$@，已支出 %2$@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記錄 %1$@，已支出 %2$@"
           }
         }
       }
@@ -16026,6 +21284,40 @@
         }
       }
     },
+    "Year.Pie.Empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No spending recorded this year."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今年の支出記録はありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "올해 지출 기록이 없습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本年暂无支出记录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本年暫無支出記錄"
+          }
+        }
+      }
+    },
     "Year.Previous": {
       "localizations": {
         "en": {
@@ -16056,6 +21348,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "上一年"
+          }
+        }
+      }
+    },
+    "Year.Section.CategoryBudget": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annual Category Budgets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年間カテゴリ別予算"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연간 카테고리별 예산"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年度分类预算对比"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年度分類預算對比"
+          }
+        }
+      }
+    },
+    "Year.Section.CategoryPie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annual Spending Breakdown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年間の支出内訳"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연간 지출 비중"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年度支出占比"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年度支出佔比"
           }
         }
       }
@@ -16128,1014 +21488,38 @@
         }
       }
     },
-    "More.MonthlyCategories": {
-      "extractionState": "manual",
+    "Year.ThisYear": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monthly Categories & Budgets"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "月度分类与预算"
-          }
-        }
-      }
-    },
-    "MonthlyCategories.ModeToggle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monthly Budget Mode"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "月度预算模式"
-          }
-        }
-      }
-    },
-    "MonthlyCategories.ModeFooter": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calculate monthly and yearly budgets from fixed per-category monthly limits instead of daily weekday templates."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启后按每个分类的固定月度预算计算月度与年度预算，而非按每天模板累加。"
-          }
-        }
-      }
-    },
-    "MonthlyCategories.MonthlyTotal": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monthly Total"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "月度总预算"
-          }
-        }
-      }
-    },
-    "More.ImportCSV": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import Transactions / Budget CSV"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入账单 / 预算 CSV"
-          }
-        }
-      }
-    },
-    "More.ImportCSV.ResultTitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import Result"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导入结果"
-          }
-        }
-      }
-    },
-    "More.ImportCSV.Summary": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Imported %lld transactions (%lld duplicates skipped), %lld budgets, and %lld new categories."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已导入 %lld 条支出（跳过 %lld 条重复），%lld 项预算，新增 %lld 个分类。"
-          }
-        }
-      }
-    },
-    "Month.Section.CategoryPie": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spending Breakdown"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本月支出占比"
-          }
-        }
-      }
-    },
-    "Month.Pie.Empty": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No spending recorded this month."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本月暂无支出记录"
-          }
-        }
-      }
-    },
-    "Month.Section.CategoryBudget": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Category Budgets"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本月分类预算对比"
-          }
-        }
-      }
-    },
-    "Year.Section.CategoryPie": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annual Spending Breakdown"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "年度支出占比"
-          }
-        }
-      }
-    },
-    "Year.Pie.Empty": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No spending recorded this year."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本年暂无支出记录"
-          }
-        }
-      }
-    },
-    "Year.Section.CategoryBudget": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annual Category Budgets"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "年度分类预算对比"
-          }
-        }
-      }
-    },
-    "Chart.Axis.Day": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Day"
+            "value": "This Year"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "日"
+            "value": "今年"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "일"
+            "value": "올해"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "日"
+            "value": "今年"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "日"
+            "value": "今年"
           }
         }
-      }
-    },
-    "Chart.Series.DailyPace": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daily Pace"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1日の目安"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일일 기준"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日均预算"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日均預算"
-          }
-        }
-      }
-    },
-    "Today.Log": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記録"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "기록"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "记一笔"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記一筆"
-          }
-        }
-      }
-    },
-    "Month.Day.NoSpend": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No spending recorded on this day."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この日の支出記録はありません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 날의 지출 기록이 없습니다."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当天暂无支出记录。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "當天暫無支出記錄。"
-          }
-        }
-      }
-    },
-    "Month.Section.DailyChart": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daily Spending"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日別支出"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일별 지출"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每日支出"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每日支出"
-          }
-        }
-      }
-    },
-    "Month.Summary.Carryover": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carryover %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "繰越 %@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이월 %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "结转 %@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "結轉 %@"
-          }
-        }
-      }
-    },
-    "More.AIScan": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "AI Receipt Scan" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "AIレシート読み取り" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "AI 영수증 스캔" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "AI 截图记账" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "AI 截圖記帳" } }
-      }
-    },
-    "Today.ScanReceipt": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Scan Receipt" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "レシートをスキャン" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "영수증 스캔" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "识图记账" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "識圖記帳" } }
-      }
-    },
-    "AIScan.Confirm.Title": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Confirm Expense" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "支出を確認" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "지출 확인" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "确认支出" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "確認支出" } }
-      }
-    },
-    "AIScan.Analyzing": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Reading text and extracting expense..." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "文字を読み取り支出を抽出しています..." } },
-        "ko": { "stringUnit": { "state": "translated", "value": "텍스트를 읽고 지출 정보를 추출하는 중..." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在识别文字并提取账单信息..." } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "正在辨識文字並提取帳單資訊..." } }
-      }
-    },
-    "AIScan.Error.Title": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Could Not Parse Receipt" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "読み取りに失敗しました" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "영수증을 분석할 수 없습니다" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "识别失败" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "辨識失敗" } }
-      }
-    },
-    "AIScan.Retry": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Try Again" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "再試行" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "다시 시도" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "重试" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "重試" } }
-      }
-    },
-    "AIScan.Field.Category": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Category" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "カテゴリ" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "카테고리" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "分类" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "分類" } }
-      }
-    },
-    "AIScan.OCRText": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Recognized Text" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "認識されたテキスト" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "인식된 텍스트" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "识别原文" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "辨識原文" } }
-      }
-    },
-    "AIScan.Error.MissingAPIKey": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "DeepSeek API key is missing. Add it in Settings." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "DeepSeek APIキーが未設定です。設定から追加してください。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "DeepSeek API 키가 없습니다. 설정에서 추가하세요." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "尚未配置 DeepSeek API Key，请在“更多 > AI 截图记账”中添加。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "尚未設定 DeepSeek API Key，請在「更多 > AI 截圖記帳」中新增。" } }
-      }
-    },
-    "AIScan.Error.UnreadableImage": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Could not read the image." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "画像を読み込めませんでした。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "이미지를 읽을 수 없습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法读取该图片。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法讀取該圖片。" } }
-      }
-    },
-    "AIScan.Error.NoTextDetected": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "No text was detected in the image." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "画像から文字が検出されませんでした。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "이미지에서 텍스트를 찾을 수 없습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "图片中未识别到文字。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "圖片中未辨識到文字。" } }
-      }
-    },
-    "AIScan.Error.Network": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Network error: %@" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "ネットワークエラー: %@" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "네트워크 오류: %@" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "网络错误：%@" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "網路錯誤：%@" } }
-      }
-    },
-    "AIScan.Error.HTTP": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Request failed with status %@." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "リクエストがステータス %@ で失敗しました。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "요청이 상태 코드 %@(으)로 실패했습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "接口请求失败（状态码 %@）。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "請求失敗（狀態碼 %@）。" } }
-      }
-    },
-    "AIScan.Error.InvalidResponse": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Could not parse the AI response." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "AIの応答を解析できませんでした。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "AI 응답을 해석할 수 없습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法解析 AI 返回结果。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "無法解析 AI 回傳結果。" } }
-      }
-    },
-    "AIScan.Error.NoExpenseFound": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "No expense amount was found in the text." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "テキストから支出金額が見つかりませんでした。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "텍스트에서 지출 금액을 찾지 못했습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未在识别文本中找到有效支出金额。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "未在辨識文字中找到有效支出金額。" } }
-      }
-    },
-    "AISettings.Section.APIKey": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "DeepSeek API Key" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "DeepSeek APIキー" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "DeepSeek API 키" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "DeepSeek API Key" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "DeepSeek API Key" } }
-      }
-    },
-    "AISettings.APIKey.Placeholder": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Enter DeepSeek API Key (sk-...)" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "DeepSeek APIキーを入力 (sk-...)" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "DeepSeek API 키 입력 (sk-...)" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "输入 DeepSeek API Key (sk-...)" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "輸入 DeepSeek API Key (sk-...)" } }
-      }
-    },
-    "AISettings.APIKey.ConfiguredPlaceholder": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Saved in Keychain (enter new key to replace)" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "キーチェーンに保存済み（変更する場合は再入力）" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "키체인에 저장됨 (교체하려면 새 키 입력)" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已安全保存在钥匙串（输入新 Key 可覆盖）" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已安全儲存在鑰匙圈（輸入新 Key 可覆寫）" } }
-      }
-    },
-    "AISettings.APIKey.Save": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Save API Key" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "APIキーを保存" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "API 키 저장" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存 API Key" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "儲存 API Key" } }
-      }
-    },
-    "AISettings.APIKey.Delete": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Remove API Key" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "APIキーを削除" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "API 키 삭제" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除 API Key" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "刪除 API Key" } }
-      }
-    },
-    "AISettings.APIKey.Footer": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "OCR runs on-device with Apple Vision. Only recognized text is sent to DeepSeek API to extract amount, category, date, and note. Your API key is stored locally in Keychain." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "文字認識は端末内のApple Visionで実行され、抽出されたテキストのみDeepSeek APIへ送信されます。APIキーは端末のキーチェーンに保存されます。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "텍스트 인식은 기기 내 Apple Vision으로 실행되며, 인식된 텍스트만 DeepSeek API로 전송됩니다. API 키는 기기 키체인에 안전하게 저장됩니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文字识别在设备端通过 Apple Vision 完成，仅将识别后的文本发送至 DeepSeek API 提取金额、分类、时间与备注。API Key 安全保存在本机钥匙串中。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "文字辨識在裝置端透過 Apple Vision 完成，僅將辨識後的文字傳送至 DeepSeek API 提取金額、分類、時間與備註。API Key 安全儲存在本機鑰匙圈中。" } }
-      }
-    },
-    "AISettings.Status.Saved": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "API key saved securely in Keychain." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "APIキーをキーチェーンに保存しました。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "API 키가 키체인에 저장되었습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "API Key 已安全保存至钥匙串。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "API Key 已安全儲存至鑰匙圈。" } }
-      }
-    },
-    "AISettings.Status.Deleted": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "API key removed." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "APIキーを削除しました。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "API 키가 삭제되었습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已删除 API Key。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已刪除 API Key。" } }
-      }
-    },
-    "AISettings.Section.HowToUse": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "How to Use" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "使い方" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "사용 방법" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "使用方式" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "使用方式" } }
-      }
-    },
-    "AISettings.HowTo.InApp": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Tap the scan button in Today or open any image in Funds to review and confirm before saving." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "「今日」のスキャンボタン、または画像をFundsで開くと確認画面が表示されます。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "오늘 탭의 스캔 버튼이나 이미지를 Funds에서 열면 저장 전 확인 화면이 표시됩니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "点击“今天”页右上角识图按钮，或在系统共享中选择用 Funds 打开截图，确认后入账。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "點選「今天」頁右上角識圖按鈕，或在系統分享中選擇用 Funds 開啟截圖，確認後入帳。" } }
-      }
-    },
-    "AISettings.HowTo.Shortcuts": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "In Apple Shortcuts, add the Log Screenshot action from Funds for Share Sheet, Back Tap, or Action Button auto-logging." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "ショートカットAppでFundsの「スクリーンショットを記録」アクションを使うと、共有シートや背面タップから自動記録できます。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "단축어 앱에서 Funds의 '스크린샷으로 기록' 동작을 추가해 공유 시트, 뒷면 탭 또는 동작 버튼으로 자동 기록할 수 있습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在快捷指令中添加 Funds 的「截图记账」操作，可绑定共享表单、轻点背面或操作按钮实现截屏自动记账。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "在捷徑中加入 Funds 的「截圖記帳」動作，可綁定分享表單、輕點背面或動作按鈕實現截圖自動記帳。" } }
-      }
-    },
-    "Intent.LogScreenshot.Title": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Log Screenshot" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "スクリーンショットを記録" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "스크린샷으로 기록" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "截图记账" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "截圖記帳" } }
-      }
-    },
-    "Intent.LogScreenshot.Description": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Extracts an expense from a payment screenshot or receipt using Vision OCR and DeepSeek API, then logs it in Funds." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "支払いスクリーンショットやレシートから支出を抽出し、Fundsに記録します。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "결제 스크린샷이나 영수증에서 지출을 추출하여 Funds에 기록합니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "通过端侧 OCR 和 DeepSeek API 从付款截图或小票提取消费信息并记入 Funds。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "透過裝置端 OCR 與 DeepSeek API 從付款截圖或收據提取消費資訊並記入 Funds。" } }
-      }
-    },
-    "Intent.LogScreenshot.Summary ${image}": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Log expense from ${image}" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "${image}から支出を記録" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "${image}에서 지출 기록" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "从 ${image} 识别并记账" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "從 ${image} 辨識並記帳" } }
-      }
-    },
-    "Intent.LogScreenshot.Confirm": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Log %1$@ for %2$@?" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "%2$@に%1$@を記録しますか？" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "%2$@ 항목에 %1$@을(를) 기록할까요?" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "确认将 %1$@ 记入“%2$@”？" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "確認將 %1$@ 記入「%2$@」？" } }
-      }
-    },
-    "Intent.LogScreenshot.Dialog": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Logged %1$@ for %2$@." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "%2$@に%1$@を記録しました。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "%2$@ 항목에 %1$@을(를) 기록했습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已将 %1$@ 记入“%2$@”。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已將 %1$@ 記入「%2$@」。" } }
-      }
-    },
-    "Intent.LogScreenshot.Dialog.WithNote": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Logged %1$@ for %2$@ (%3$@)." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "%2$@に%1$@を記録しました（%3$@）。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "%2$@ 항목에 %1$@을(를) 기록했습니다 (%3$@)." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已将 %1$@ 记入“%2$@”（%3$@）。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已將 %1$@ 記入「%2$@」（%3$@）。" } }
-      }
-    },
-    "Intent.Parameter.Image": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Image" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "画像" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "이미지" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "图片" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "圖片" } }
-      }
-    },
-    "Intent.ParameterDescription.Image": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "A screenshot or photo of a payment or receipt." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "決済スクリーンショットまたはレシートの画像。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "결제 스크린샷 또는 영수증 이미지입니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "付款截图或消费小票图片。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "付款截圖或消費收據圖片。" } }
-      }
-    },
-    "Intent.Parameter.ConfirmBeforeSaving": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Confirm Before Saving" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "保存前に確認" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "저장 전 확인" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存前确认" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "儲存前確認" } }
-      }
-    },
-    "Intent.ParameterDescription.ConfirmBeforeSaving": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "When enabled, asks for confirmation before saving the extracted expense." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "オンにすると、抽出した支出を保存する前に確認します。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "켜면 추출된 지출을 저장하기 전에 확인을 요청합니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "开启后将在保存提取结果前弹窗确认，默认自动保存。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "開啟後將在儲存提取結果前彈窗確認，預設自動儲存。" } }
-      }
-    },
-    "More.AutoExport": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Auto-Export" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "自動書き出し" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "자동 내보내기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "自动导出" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "自動匯出" } }
-      }
-    },
-    "AutoExport.Enabled": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Enable Auto-Export" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "自動書き出しを有効にする" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "자동 내보내기 활성화" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "开启自动导出" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "開啟自動匯出" } }
-      }
-    },
-    "AutoExport.Schedule": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Frequency" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "頻度" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "주기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导出频率" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯出頻率" } }
-      }
-    },
-    "AutoExport.Schedule.Weekly": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Weekly" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "毎週" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "매주" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "每周" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "每週" } }
-      }
-    },
-    "AutoExport.Schedule.Monthly": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Monthly" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "毎月" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "매월" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "每月" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "每月" } }
-      }
-    },
-    "AutoExport.Footer": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "When you open Funds after the selected interval, spending and budget CSV files are automatically exported to your chosen iCloud Drive or local folder." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "指定した間隔を過ぎた後にFundsを開くと、支出と予算のCSVファイルが選択したiCloud Driveまたはローカルフォルダに自動書き出しされます。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "설정한 주기가 지난 후 Funds를 열면 지출 및 예산 CSV 파일이 선택한 iCloud Drive 또는 로컬 폴더로 자동 내보내기됩니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "达到设定周期后打开 Funds 时，将自动把支出与预算 CSV 文件导出到你选择的 iCloud Drive 或本地文件夹。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "達到設定週期後開啟 Funds 時，將自動把支出與預算 CSV 檔案匯出至你選擇的 iCloud Drive 或本機資料夾。" } }
-      }
-    },
-    "AutoExport.Section.Folder": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Destination Folder" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "保存先フォルダ" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "저장 폴더" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导出目录" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯出資料夾" } }
-      }
-    },
-    "AutoExport.Folder.Current": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Folder" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "フォルダ" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "폴더" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "当前目录" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "目前資料夾" } }
-      }
-    },
-    "AutoExport.Folder.NotSet": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Not Selected" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "未選択" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "선택 안 됨" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未选择" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "未選擇" } }
-      }
-    },
-    "AutoExport.Folder.Choose": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Choose Folder..." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "フォルダを選択..." } },
-        "ko": { "stringUnit": { "state": "translated", "value": "폴더 선택..." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择文件夹..." } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "選擇資料夾..." } }
-      }
-    },
-    "AutoExport.Folder.Clear": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Clear Folder" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "フォルダを解除" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "폴더 해제" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "清除导出目录" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "清除匯出資料夾" } }
-      }
-    },
-    "AutoExport.Section.Status": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Backup Status" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "バックアップ状況" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "백업 상태" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导出状态" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯出狀態" } }
-      }
-    },
-    "AutoExport.LastExport": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Last Export" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "前回の書き出し" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "마지막 내보내기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上次导出" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "上次匯出" } }
-      }
-    },
-    "AutoExport.Never": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Never" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "なし" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "없음" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "从未" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "從未" } }
-      }
-    },
-    "AutoExport.ExportNow": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Export Now" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "今すぐ書き出す" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "지금 내보내기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "立即导出" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "立即匯出" } }
-      }
-    },
-    "AutoExport.Status.Success": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Exported %1$lld entries to %2$@." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "%1$lld件の記録を「%2$@」に書き出しました。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "%1$lld개의 기록을 %2$@ 폴더로 내보냈습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已将 %1$lld 条支出导出至“%2$@”。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "已將 %1$lld 筆支出匯出至「%2$@」。" } }
-      }
-    },
-    "AutoExport.Error.NoFolder": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "No export folder selected." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "保存先フォルダが選択されていません。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "선택된 내보내기 폴더가 없습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "尚未选择导出目录。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "尚未選擇匯出資料夾。" } }
-      }
-    },
-    "AutoExport.Error.FolderUnavailable": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "The selected export folder is no longer accessible. Please choose it again." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "選択したフォルダにアクセスできません。もう一度選択してください。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "선택한 폴더에 접근할 수 없습니다. 다시 선택해 주세요." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "所选导出目录已失效，请重新选择。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "所選匯出資料夾已失效，請重新選擇。" } }
-      }
-    },
-    "AutoExport.Error.WriteFailed": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Failed to write CSV files: %@" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "CSVファイルの書き込みに失敗しました: %@" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "CSV 파일 쓰기 실패: %@" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "写入 CSV 文件失败：%@" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "寫入 CSV 檔案失敗：%@" } }
-      }
-    },
-    "More.Section.Data": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Data & Backup" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "データとバックアップ" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "데이터 및 백업" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "数据与备份" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "資料與備份" } }
-      }
-    },
-    "More.DataTransfer": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Import & Export" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "読み込みと書き出し" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "가져오기 및 내보내기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入与导出" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯入與匯出" } }
-      }
-    },
-    "DataTransfer.Section.Import": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Import" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "読み込み" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "가져오기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入数据" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯入資料" } }
-      }
-    },
-    "DataTransfer.ImportCSV": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Import CSV Files..." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "CSVファイルを読み込む..." } },
-        "ko": { "stringUnit": { "state": "translated", "value": "CSV 파일 가져오기..." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入 CSV 文件..." } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯入 CSV 檔案..." } }
-      }
-    },
-    "DataTransfer.Import.Footer": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Supports both spending records and monthly budget CSV files. Multiple files can be selected at once, and duplicate transactions are skipped automatically." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "支出記録と月別予算のCSVファイルに対応しています。複数ファイルを同時に選択でき、重複する支出は自動的にスキップされます。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "지출 기록과 월별 예산 CSV 파일을 모두 지원합니다. 여러 파일을 한 번에 선택할 수 있으며 중복 내역은 자동으로 건너뜁니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "支持同时导入支出账单与月度预算 CSV 文件（包括 Apple Numbers 转换结果），重复记录会自动跳过。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "支援同時匯入支出帳單與月度預算 CSV 檔案（包含 Apple Numbers 轉換結果），重複記錄會自動跳過。" } }
-      }
-    },
-    "DataTransfer.Section.ManualExport": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Manual Export" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "手動書き出し" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "수동 내보내기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "手动导出" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "手動匯出" } }
-      }
-    },
-    "DataTransfer.ExportSpending": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Export Spending CSV" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "支出をCSVで書き出す" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "지출 CSV 내보내기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导出支出账单 CSV" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯出支出帳單 CSV" } }
-      }
-    },
-    "DataTransfer.ExportBudgets": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Export Monthly Budgets CSV" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "月別予算をCSVで書き出す" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "월별 예산 CSV 내보내기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导出月度预算 CSV" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "匯出月度預算 CSV" } }
-      }
-    },
-    "DataTransfer.ManualExport.Footer": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Exports UTF-8 CSV files through the system share sheet for backup or analysis in Numbers and Excel." } },
-        "ja": { "stringUnit": { "state": "translated", "value": "システム共有シートからUTF-8形式のCSVファイルを書き出し、NumbersやExcelでの分析やバックアップに利用できます。" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "시스템 공유 시트를 통해 UTF-8 CSV 파일을 내보내 Numbers나 Excel에서 분석하거나 백업할 수 있습니다." } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "通过系统共享表单导出标准 UTF-8 CSV 文件，可直接用于备份或在 Numbers、Excel 中分析。" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "透過系統分享表單匯出標準 UTF-8 CSV 檔案，可直接用於備份或在 Numbers、Excel 中分析。" } }
-      }
-    },
-    "DataTransfer.Section.AutoExport": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Scheduled Auto-Export" } },
-        "ja": { "stringUnit": { "state": "translated", "value": "定期自動書き出し" } },
-        "ko": { "stringUnit": { "state": "translated", "value": "예약 자동 내보내기" } },
-        "zh-Hans": { "stringUnit": { "state": "translated", "value": "定时自动备份" } },
-        "zh-Hant": { "stringUnit": { "state": "translated", "value": "定時自動備份" } }
       }
     }
   },

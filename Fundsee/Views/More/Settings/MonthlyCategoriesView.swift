@@ -11,6 +11,7 @@ struct MonthlyCategoriesView: View {
     @State private var newCategoryName = ""
     @State private var newCategoryBudget: Decimal = 0
     @State private var isAddingCategory = false
+    @FocusState private var focusedCategoryID: PersistentIdentifier?
 
     private var primaryTemplate: BudgetTemplate? {
         templates.first
@@ -36,7 +37,7 @@ struct MonthlyCategoriesView: View {
         return List {
             Section("Template.Section.Categories") {
                 ForEach(categories) { category in
-                    MonthlyCategoryRow(category: category) {
+                    MonthlyCategoryRow(category: category, focusedID: $focusedCategoryID) {
                         saveAndInvalidate()
                     }
                 }
@@ -56,6 +57,15 @@ struct MonthlyCategoriesView: View {
             Section {
                 LabeledContent("MonthlyCategories.MonthlyTotal", value: total.currencyString)
                     .font(.headline)
+                    .monospacedDigit()
+            }
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Common.Done") {
+                    focusedCategoryID = nil
+                }
             }
         }
         .onDisappear {
@@ -106,6 +116,17 @@ struct MonthlyCategoriesView: View {
     private func addCategory() {
         let trimmed = newCategoryName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
+        let matches = templates.flatMap(\.sortedCategories).filter {
+            $0.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                .localizedCaseInsensitiveCompare(trimmed) == .orderedSame
+        }
+        if !matches.isEmpty {
+            for match in matches {
+                match.monthlyBudget = newCategoryBudget
+            }
+            saveAndInvalidate()
+            return
+        }
         let template = ensurePrimaryTemplate()
         let nextOrder = (displayedCategories.last?.sortOrder ?? -1) + 1
         let category = TemplateCategory(
@@ -122,6 +143,7 @@ struct MonthlyCategoriesView: View {
 
 private struct MonthlyCategoryRow: View {
     @Bindable var category: TemplateCategory
+    var focusedID: FocusState<PersistentIdentifier?>.Binding
     var onCommit: () -> Void
 
     private static let iconRows: [[String]] = stride(from: 0, to: AppSymbol.categoryIcons.count, by: 5).map {
@@ -146,13 +168,17 @@ private struct MonthlyCategoryRow: View {
                 }
             } label: {
                 RoundRectIcon(systemImage: category.iconName, color: category.iconColor)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(.rect)
             }
             TextField("Template.Field.Category", text: $category.name)
             Spacer()
             TextField("Common.Amount", value: $category.monthlyBudget, format: .number)
                 .keyboardType(.decimalPad)
+                .focused(focusedID, equals: category.id)
                 .multilineTextAlignment(.trailing)
-                .frame(width: 90)
+                .monospacedDigit()
+                .frame(minWidth: 72, maxWidth: 120)
                 .foregroundStyle(.secondary)
         }
         .onChange(of: category.iconName) { _, _ in

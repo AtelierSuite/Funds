@@ -12,6 +12,7 @@ struct StatBlock: View {
                 .foregroundStyle(.secondary)
             Text(amount.currencyString)
                 .font(.system(.headline, design: .rounded))
+                .monospacedDigit()
                 .foregroundStyle(tint)
                 .contentTransition(.numericText())
         }

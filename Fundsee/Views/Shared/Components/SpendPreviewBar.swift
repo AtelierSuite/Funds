@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SpendPreviewBar: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var used: Decimal
     var pending: Decimal
@@ -54,18 +55,21 @@ struct SpendPreviewBar: View {
             labelLayout {
                 Text(used.currencyString)
                     .foregroundStyle(.secondary)
+                    .monospacedDigit()
                 if !dynamicTypeSize.isAccessibilitySize {
                     Spacer()
                 }
                 Text(remainingLabel)
                     .foregroundStyle(remaining < 0 ? Color.red : .primary)
+                    .monospacedDigit()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .lineLimit(1)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
             .minimumScaleFactor(0.6)
             .font(.system(.subheadline, design: .rounded, weight: .semibold))
             .contentTransition(.numericText())
         }
-        .animation(.smooth, value: pending)
+        .animation(Animation.adaptive(.standard, reduceMotion: reduceMotion), value: pending)
+        .accessibilityElement(children: .combine)
     }
 }

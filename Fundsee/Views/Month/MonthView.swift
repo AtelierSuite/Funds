@@ -3,17 +3,40 @@ import SwiftData
 import SwiftUI
 
 struct MonthView: View {
+    private struct CategoryDetailRoute: Identifiable, Hashable {
+        let id: String
+        let name: String
+        let categoryID: String?
+        let iconName: String
+        let budget: Decimal
+    }
+
     @Environment(BudgetStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
 
-    @State private var monthOffset = 0
+    @State private var monthOffset: Int
     @State private var selectedDay: Date?
     @State private var spendTarget: SpendTarget?
+    @State private var selectedCategoryRoute: CategoryDetailRoute?
+    @State private var selectedChartDay: Int?
+    @State private var deletedSnapshot: DeletedSpendSnapshot?
+    @State private var daySelectionHaptic = 0
+    @State private var didApplyInitialDebugRoute = false
     @Namespace private var daySelection
     @Namespace private var cardZoom
 
     private static let selectionID = "MonthView.daySelection"
+
+    init() {
+        #if DEBUG
+        _monthOffset = State(initialValue: UserDefaults.standard.integer(forKey: "initialMonthOffset"))
+        #else
+        _monthOffset = State(initialValue: 0)
+        #endif
+    }
 
     private var engine: BudgetEngine { store.engine(around: referenceDate) }
 
@@ -47,9 +70,18 @@ struct MonthView: View {
                 categoryBudgetSection
             }
             .listStyle(.plain)
-            .navigationTitle(referenceDate.formatted(.dateTime.month(.wide).year()))
+            .navigationTitle(referenceDate.formatted(.dateTime.month(.wide).year().locale(locale)))
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
+                if monthOffset != 0 {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Month.ThisMonth") {
+                            withAnimation(Animation.adaptive(.standard, reduceMotion: reduceMotion)) {
+                                monthOffset = 0
+                            }
+                        }
+                    }
+                }
                 ToolbarItemGroup(placement: .primaryAction) {
                     Button("Month.Previous", systemImage: "chevron.left") { monthOffset -= 1 }
                     Button("Month.Next", systemImage: "chevron.right") { monthOffset += 1 }
@@ -57,6 +89,22 @@ struct MonthView: View {
             }
             .onChange(of: monthOffset) { _, _ in
                 selectedDay = nil
+                selectedChartDay = nil
+            }
+            .sensoryFeedback(.selection, trigger: daySelectionHaptic)
+            .undoDeleteBanner(snapshot: $deletedSnapshot) { snapshot in
+                snapshot.restore(into: modelContext)
+                store.invalidate()
+            }
+            .navigationDestination(item: $selectedCategoryRoute) { route in
+                CategoryDetailView(
+                    categoryName: route.name,
+                    categoryID: route.categoryID,
+                    iconName: route.iconName,
+                    interval: engine.monthInterval(containing: referenceDate),
+                    periodTitle: referenceDate.formatted(.dateTime.month(.wide).year().locale(locale)),
+                    budget: route.budget
+                )
             }
             .sheet(item: $spendTarget) { target in
                 SpendInputSheet(
@@ -66,7 +114,33 @@ struct MonthView: View {
                     scope: target.scope,
                     period: target.period
                 )
+                .navigationTransition(.zoom(sourceID: target.name, in: cardZoom))
             }
+            #if DEBUG
+            .task {
+                guard !didApplyInitialDebugRoute else { return }
+                didApplyInitialDebugRoute = true
+                guard let target = UserDefaults.standard.string(forKey: "openCategoryDetail"), !target.isEmpty else { return }
+                let month = engine.monthInterval(containing: referenceDate)
+                let rows = engine.categoryBudgetComparisons(in: month, months: 1)
+                let match: CategoryBudgetProgress?
+                if target == "first" {
+                    match = rows.first(where: { $0.budget > 0 && $0.spent > $0.budget }) ?? rows.first
+                } else {
+                    let normalized = target.trimmingCharacters(in: .whitespacesAndNewlines)
+                    match = rows.first(where: { $0.name.trimmingCharacters(in: .whitespacesAndNewlines) == normalized })
+                }
+                if let match {
+                    selectedCategoryRoute = CategoryDetailRoute(
+                        id: match.id,
+                        name: match.name,
+                        categoryID: match.id.hasPrefix("unbudgeted:") ? nil : match.id,
+                        iconName: match.iconName,
+                        budget: match.budget
+                    )
+                }
+            }
+            #endif
         }
     }
 
@@ -80,14 +154,14 @@ struct MonthView: View {
             BudgetSummaryHeader(
                 used: used,
                 budget: budget,
-                caption: String(localized: "Ring.Caption.OfThisMonth", defaultValue: "of \(budget.currencyString) this month"),
+                caption: String(localized: LocalizedStringResource("Ring.Caption.OfThisMonth", defaultValue: "of \(budget.currencyString) this month", locale: locale)),
                 carryover: carryover,
                 spendPalette: engine.spendPalette(in: month),
                 extraArcs: monthExtraArcs(engine: engine, month: month)
             ) {
                 if carryover != 0 {
                     let signed = carryover > 0 ? "+\(carryover.currencyString)" : carryover.currencyString
-                    Text(String(localized: "Month.Summary.Carryover", defaultValue: "Carryover \(signed)"))
+                    Text(String(localized: LocalizedStringResource("Month.Summary.Carryover", defaultValue: "Carryover \(signed)", locale: locale)))
                         .font(.caption)
                         .foregroundStyle(carryover > 0 ? Color.green : Color.red)
                 }
@@ -130,8 +204,28 @@ struct MonthView: View {
                             let inMonth = Self.interval(month, contains: day)
                             if inMonth {
                                 let isSelected = day == shown
+                                let daySpent = engine.spent(on: day)
+                                let formattedDay = day.formatted(Date.FormatStyle(date: .complete, time: .omitted).locale(locale))
+                                let accessibilityLabel = daySpent > 0
+                                    ? String(
+                                        localized: LocalizedStringResource(
+                                            "Month.Day.AccessibilitySpent",
+                                            defaultValue: "\(formattedDay), \(daySpent.currencyString) spent",
+                                            locale: locale
+                                        )
+                                    )
+                                    : String(
+                                        localized: LocalizedStringResource(
+                                            "Month.Day.AccessibilityNoSpend",
+                                            defaultValue: "\(formattedDay), no spending",
+                                            locale: locale
+                                        )
+                                    )
                                 Button {
-                                    withAnimation(.standard) { selectedDay = day }
+                                    withAnimation(Animation.adaptive(.snappy, reduceMotion: reduceMotion)) {
+                                        selectedDay = day
+                                    }
+                                    daySelectionHaptic += 1
                                 } label: {
                                     VStack(spacing: 6) {
                                         Text(calendar.component(.day, from: day), format: .number.grouping(.never))
@@ -140,13 +234,18 @@ struct MonthView: View {
                                             .frame(width: 36, height: 36)
                                             .background {
                                                 if isSelected {
-                                                    Circle()
-                                                        .fill(Color.accentColor)
-                                                        .matchedGeometryEffect(id: Self.selectionID, in: daySelection)
+                                                    if reduceMotion {
+                                                        Circle()
+                                                            .fill(Color.accentColor)
+                                                    } else {
+                                                        Circle()
+                                                            .fill(Color.accentColor)
+                                                            .matchedGeometryEffect(id: Self.selectionID, in: daySelection)
+                                                    }
                                                 }
                                             }
                                         Circle()
-                                            .fill(dayColor(spent: engine.spent(on: day), dailyPace: dailyPace, day: day, today: today))
+                                            .fill(dayColor(spent: daySpent, dailyPace: dailyPace, day: day, today: today))
                                             .frame(width: 5, height: 5)
                                     }
                                     .frame(maxWidth: .infinity)
@@ -155,6 +254,9 @@ struct MonthView: View {
                                 }
                                 .buttonStyle(.borderless)
                                 .tint(.primary)
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel(accessibilityLabel)
+                                .accessibilityAddTraits(isSelected ? .isSelected : [])
                             } else {
                                 VStack(spacing: 6) {
                                     Color.clear.frame(width: 36, height: 36)
@@ -182,11 +284,12 @@ struct MonthView: View {
 
         return Section {
             HStack(spacing: 12) {
-                Text(day.formatted(.dateTime.month(.abbreviated).day().weekday(.abbreviated)))
+                Text(day.formatted(.dateTime.month(.abbreviated).day().weekday(.abbreviated).locale(locale)))
                     .font(.subheadline.weight(.semibold))
                 Spacer()
                 Text(dayTotal.currencyString)
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
             }
@@ -207,7 +310,7 @@ struct MonthView: View {
                                 Text(engine.categoryName(for: entry))
                                     .font(.subheadline.weight(.medium))
                                 HStack(spacing: 6) {
-                                    Text(entry.timestamp.formatted(date: .omitted, time: .shortened))
+                                    Text(entry.timestamp.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)))
                                     if !entry.note.isEmpty {
                                         Text(entry.note)
                                             .lineLimit(1)
@@ -219,14 +322,18 @@ struct MonthView: View {
                             Spacer(minLength: 12)
                             Text(entry.amount.currencyString)
                                 .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                                .monospacedDigit()
                                 .contentTransition(.numericText())
                         }
                     }
                     .swipeActions(edge: .trailing) {
                         Button("Common.Delete", systemImage: "trash", role: .destructive) {
-                            modelContext.delete(entry)
-                            try? modelContext.save()
-                            store.invalidate()
+                            withAnimation(Animation.adaptive(.standard, reduceMotion: reduceMotion)) {
+                                deletedSnapshot = DeletedSpendSnapshot(entry: entry)
+                                modelContext.delete(entry)
+                                try? modelContext.save()
+                                store.invalidate()
+                            }
                         }
                     }
                 }
@@ -284,6 +391,7 @@ struct MonthView: View {
                 }
             }
             .chartXScale(domain: 1...max(days.count, 1))
+            .chartXSelection(value: $selectedChartDay)
             .chartXAxis {
                 AxisMarks(values: axisDays) { _ in
                     AxisGridLine()
@@ -293,6 +401,17 @@ struct MonthView: View {
             .frame(height: 160)
             .padding(.vertical, 6)
             .listRowSeparator(.hidden)
+            .onChange(of: selectedChartDay) { _, dayNumber in
+                guard let dayNumber,
+                      let matched = days.first(where: { calendar.component(.day, from: $0) == dayNumber }),
+                      matched != selectedDay else {
+                    return
+                }
+                withAnimation(Animation.adaptive(.snappy, reduceMotion: reduceMotion)) {
+                    selectedDay = matched
+                }
+                daySelectionHaptic += 1
+            }
         }
     }
 
@@ -306,7 +425,27 @@ struct MonthView: View {
                 items: breakdown,
                 totalSpent: totalSpent,
                 emptyText: "Month.Pie.Empty"
-            )
+            ) { item in
+                let rows = engine.categoryBudgetComparisons(in: month, months: 1)
+                let normalized = item.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                if let match = rows.first(where: { $0.name.trimmingCharacters(in: .whitespacesAndNewlines) == normalized }) {
+                    selectedCategoryRoute = CategoryDetailRoute(
+                        id: match.id,
+                        name: match.name,
+                        categoryID: match.id.hasPrefix("unbudgeted:") ? nil : match.id,
+                        iconName: match.iconName,
+                        budget: match.budget
+                    )
+                } else {
+                    selectedCategoryRoute = CategoryDetailRoute(
+                        id: normalized,
+                        name: item.name,
+                        categoryID: nil,
+                        iconName: item.iconName ?? "tag.fill",
+                        budget: 0
+                    )
+                }
+            }
         }
     }
 
@@ -324,7 +463,18 @@ struct MonthView: View {
                     .padding(.vertical, 12)
             } else {
                 ForEach(rows) { row in
-                    CategoryBudgetRow(item: row)
+                    NavigationLink {
+                        CategoryDetailView(
+                            categoryName: row.name,
+                            categoryID: row.id.hasPrefix("unbudgeted:") ? nil : row.id,
+                            iconName: row.iconName,
+                            interval: month,
+                            periodTitle: referenceDate.formatted(.dateTime.month(.wide).year().locale(locale)),
+                            budget: row.budget
+                        )
+                    } label: {
+                        CategoryBudgetRow(item: row)
+                    }
                 }
             }
         }
@@ -343,7 +493,9 @@ struct MonthView: View {
     }
 
     private func orderedWeekdaySymbols(_ calendar: Calendar) -> [String] {
-        let symbols = calendar.veryShortWeekdaySymbols
+        var localizedCalendar = calendar
+        localizedCalendar.locale = locale
+        let symbols = localizedCalendar.veryShortWeekdaySymbols
         let start = calendar.firstWeekday - 1
         return Array(symbols[start...] + symbols[..<start])
     }
