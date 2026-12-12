@@ -42,7 +42,7 @@ A visual personal monthly budgeting and expense tracking app for iOS 26.0+, feat
 ## Core Features
 
 ### 1. Monthly Category Budgets & Visual Views
-- **Today**: Summary card showing today's spending and entry count alongside a monthly remaining mini-ring, thumb-reachable **Scan Receipt** and **Add Expense** action tiles, 8 default monthly budget categories (**Housing**, **Transport**, **Food & Dining**, **Daily Essentials**, **Social & Gifts**, **Fitness & Learning**, **Health**, **Other**) with live progress cards, a recent spending fallback when today has no entries yet, and an Undo delete banner after swiping to delete.
+- **Today**: Summary card showing today's spending and entry count alongside a monthly remaining mini-ring, thumb-reachable **Scan Receipt** and **Add Category** action tiles, 8 default monthly budget categories (**Housing**, **Transport**, **Food & Dining**, **Daily Essentials**, **Social & Gifts**, **Fitness & Learning**, **Health**, **Other**) with live progress cards, a recent spending fallback when today has no entries yet, and an Undo delete banner after swiping to delete.
 - **Month**: Monthly budget ring (retaining category colors even when over budget) with carryover summary, an interactive calendar with daily spending dots (tap any day to inspect or edit entries), a daily spending bar chart with touch scrubbing and daily budget pace line, and a category donut chart plus progress rows. Tap any category to drill into **Category Detail** (`CategoryDetailView`) with its complete transaction history.
 - **Year**: Year-to-date budget vs. spent balance, an interactive 12-month budget vs. spent bar chart, annual category breakdown with drill-down, and global monthly carryover options (**Leave As-Is** or **Carry to Next Month**, including December-to-January transitions).
 
@@ -75,7 +75,7 @@ Requires macOS and Xcode 27.3+ (iOS 26.0+ deployment target):
 The script outputs an unsigned IPA to `build/sidestore/Funds-SideStore.ipa`. Send it to your iPhone via AirDrop or iCloud Drive and sign/install it with SideStore.
 
 ### 2. Set Up Categories & Import Existing Data
-1. Complete onboarding on first launch, or manage category names, icons, and monthly budgets in **More > Monthly Categories & Budgets**.
+1. Complete onboarding on first launch, or manage category names, icons, and monthly budgets in **More > Categories & Budgets**.
 2. To import historical data, go to **More > Import & Export > Import CSV or Numbers...** and select one or more `.numbers` or CSV files.
    - Budget CSV headers: `Category,Budget,Currency` (or `分类,预算,备注`)
    - Spending CSV headers: `Date,Time,Category,Amount,Currency,Note` (or `日期,类型,金额,分类,备注`)
