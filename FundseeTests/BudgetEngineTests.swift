@@ -361,6 +361,38 @@ struct MonthBudgetTests {
         #expect(rows.first { $0.name == "Dining" }?.spent == 25)
     }
 
+    @Test func entriesForCategoryMatchesBudgetedAndUnbudgetedRows() throws {
+        let fixture = try BudgetFixture()
+        let june1 = fixture.date(2026, 6, 1)
+        let june2 = fixture.date(2026, 6, 2)
+        let june3 = fixture.date(2026, 6, 3)
+        let may31 = fixture.date(2026, 5, 31)
+
+        let olderLunch = fixture.spend(4, on: june1, to: fixture.officeLunch)
+        olderLunch.timestamp = fixture.date(2026, 6, 1, hour: 12)
+        let middleLunch = fixture.spend(6, on: june2, to: fixture.homeLunch)
+        middleLunch.timestamp = fixture.date(2026, 6, 2, hour: 13)
+        let newestLunch = fixture.spend(3, on: june3, category: "Lunch ", at: fixture.date(2026, 6, 3, hour: 14))
+        fixture.spend(20, on: june2, category: "Lunch", scope: .week)
+        fixture.spend(50, on: june2, category: "Lunch", scope: .month)
+        fixture.spend(9, on: may31, to: fixture.officeLunch)
+
+        let olderSnack = fixture.spend(5, on: june1, category: "Snacks", at: fixture.date(2026, 6, 1, hour: 15))
+        let newerSnack = fixture.spend(7, on: june3, category: "Snacks ", at: fixture.date(2026, 6, 3, hour: 16))
+        fixture.spend(12, on: june2, category: "Coffee")
+
+        let engine = try fixture.engine()
+        let month = engine.monthInterval(containing: june2)
+
+        let lunchEntries = engine.entries(in: month, forCategoryNamed: "Lunch", categoryID: fixture.officeLunch.uuid)
+        #expect(lunchEntries.map(\.amount) == [3, 6, 4])
+        #expect(lunchEntries.map(\.timestamp) == [newestLunch.timestamp, middleLunch.timestamp, olderLunch.timestamp])
+
+        let snackEntries = engine.entries(in: month, forCategoryNamed: "Snacks", categoryID: "unbudgeted:Snacks")
+        #expect(snackEntries.map(\.amount) == [7, 5])
+        #expect(snackEntries.map(\.timestamp) == [newerSnack.timestamp, olderSnack.timestamp])
+    }
+
     @Test func yearBudgetToDateSumsStartedMonthsWithoutCarryover() throws {
         let fixture = try BudgetFixture()
         fixture.settings.carryover = .nextMonth

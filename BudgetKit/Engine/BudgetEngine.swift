@@ -116,22 +116,26 @@ struct BudgetEngine {
     }
 
     var monthlyCategories: [TemplateCategory] {
-        var byName: [String: TemplateCategory] = [:]
+        var byName: [String: (category: TemplateCategory, order: Int)] = [:]
+        var nextOrder = 0
         let orderedTemplates = templates.sorted { ($0.createdAt, $0.uuid) < ($1.createdAt, $1.uuid) }
         for template in orderedTemplates {
             for category in template.sortedCategories where !category.name.isEmpty {
                 let key = Self.normalizedCategoryName(category.name)
                 guard !key.isEmpty else { continue }
                 if let existing = byName[key] {
-                    if monthlyCategoryBudget(for: category) > monthlyCategoryBudget(for: existing) {
-                        byName[key] = category
+                    if monthlyCategoryBudget(for: category) > monthlyCategoryBudget(for: existing.category) {
+                        byName[key] = (category, existing.order)
                     }
                 } else {
-                    byName[key] = category
+                    byName[key] = (category, nextOrder)
+                    nextOrder += 1
                 }
             }
         }
-        return byName.values.sorted { ($0.sortOrder, $0.name) < ($1.sortOrder, $1.name) }
+        return byName.values
+            .sorted { ($0.order, $0.category.sortOrder, $0.category.name) < ($1.order, $1.category.sortOrder, $1.category.name) }
+            .map(\.category)
     }
 
     func monthlyCategoryBudget(for category: TemplateCategory) -> Decimal {
@@ -190,6 +194,20 @@ struct BudgetEngine {
 
     func entries(in interval: DateInterval) -> [SpendEntry] {
         days(within: interval).flatMap { entriesByDay[$0] ?? [] }
+    }
+
+    func entries(in interval: DateInterval, forCategoryNamed name: String, categoryID: String? = nil) -> [SpendEntry] {
+        let normalizedTarget = Self.normalizedCategoryName(name)
+        let targetID = categoryID.flatMap { !$0.isEmpty && !$0.hasPrefix("unbudgeted:") ? $0 : nil }
+        return entries(in: interval)
+            .filter { entry in
+                guard entry.scope == .day else { return false }
+                if let targetID, entry.categoryID == targetID {
+                    return true
+                }
+                return Self.normalizedCategoryName(categoryName(for: entry)) == normalizedTarget
+            }
+            .sorted { $0.timestamp > $1.timestamp }
     }
 
     private func days(within interval: DateInterval) -> [Date] {

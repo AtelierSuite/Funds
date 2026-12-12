@@ -11,13 +11,13 @@ struct CategorySnapshot: Identifiable {
 }
 
 extension CategorySnapshot {
-    init(_ category: TemplateCategory, used: Decimal) {
+    init(_ category: TemplateCategory, used: Decimal, budget: Decimal? = nil) {
         self.init(
             id: category.uuid.isEmpty ? category.name : category.uuid,
             name: category.name,
             iconName: category.iconName,
             used: used,
-            amount: category.amount
+            amount: budget ?? (category.monthlyBudget > 0 ? category.monthlyBudget : category.amount)
         )
     }
 }
