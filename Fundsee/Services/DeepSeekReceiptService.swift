@@ -2,6 +2,7 @@ import Foundation
 
 enum ReceiptAIError: Error, LocalizedError, CustomLocalizedStringResourceConvertible, Equatable {
     case missingAPIKey
+    case invalidEndpoint
     case unreadableImage
     case noTextDetected
     case networkError(String)
@@ -12,7 +13,9 @@ enum ReceiptAIError: Error, LocalizedError, CustomLocalizedStringResourceConvert
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .missingAPIKey:
-            LocalizedStringResource("AIScan.Error.MissingAPIKey", defaultValue: "DeepSeek API key is missing. Add it in Settings.")
+            LocalizedStringResource("AIScan.Error.MissingAPIKey", defaultValue: "AI API key is missing. Configure it in Settings.")
+        case .invalidEndpoint:
+            LocalizedStringResource("AIScan.Error.InvalidEndpoint", defaultValue: "The AI API endpoint URL is invalid.")
         case .unreadableImage:
             LocalizedStringResource("AIScan.Error.UnreadableImage", defaultValue: "Could not read the image.")
         case .noTextDetected:
@@ -34,15 +37,23 @@ enum ReceiptAIError: Error, LocalizedError, CustomLocalizedStringResourceConvert
 }
 
 enum DeepSeekReceiptService {
-    private static let endpoint = URL(string: "https://api.deepseek.com/chat/completions")!
-    private static let model = "deepseek-flash"
-
-    static func analyzeImageData(_ data: Data, categories: [String], referenceDate: Date = .now) async throws -> ExtractedExpense {
-        guard let key = KeychainStore.loadAPIKey(), !key.isEmpty else {
+    static func analyzeImageData(
+        _ data: Data,
+        categories: [String],
+        referenceDate: Date = .now,
+        config: ReceiptAIConfig = .current
+    ) async throws -> ExtractedExpense {
+        guard let key = KeychainStore.loadAPIKey(for: config.provider), !key.isEmpty else {
             throw ReceiptAIError.missingAPIKey
         }
         let text = try await ScreenshotOCRService.recognizeText(from: data)
-        return try await extractExpense(ocrText: text, categories: categories, referenceDate: referenceDate, apiKey: key)
+        return try await extractExpense(
+            ocrText: text,
+            categories: categories,
+            referenceDate: referenceDate,
+            apiKey: key,
+            config: config
+        )
     }
 
     static func extractExpense(
@@ -50,9 +61,10 @@ enum DeepSeekReceiptService {
         categories: [String],
         referenceDate: Date = .now,
         apiKey: String? = nil,
+        config: ReceiptAIConfig = .current,
         session: URLSession = .shared
     ) async throws -> ExtractedExpense {
-        let resolvedKey = (apiKey ?? KeychainStore.loadAPIKey())?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let resolvedKey = (apiKey ?? KeychainStore.loadAPIKey(for: config.provider))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard !resolvedKey.isEmpty else {
             throw ReceiptAIError.missingAPIKey
         }
@@ -87,24 +99,19 @@ enum DeepSeekReceiptService {
         \(ocrText)
         """
 
-        let body: [String: Any] = [
-            "model": model,
-            "temperature": 0.1,
-            "max_tokens": 512,
-            "thinking": ["type": "disabled"],
-            "response_format": ["type": "json_object"],
-            "messages": [
-                ["role": "system", "content": systemPrompt],
-                ["role": "user", "content": userPrompt],
-            ],
-        ]
-
-        var request = URLRequest(url: endpoint)
-        request.httpMethod = "POST"
-        request.timeoutInterval = 30
-        request.setValue("Bearer \(resolvedKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        let request: URLRequest
+        do {
+            request = try ReceiptAIProtocol.buildRequest(
+                config: config,
+                apiKey: resolvedKey,
+                systemPrompt: systemPrompt,
+                userPrompt: userPrompt
+            )
+        } catch ReceiptAIProtocolError.invalidEndpoint {
+            throw ReceiptAIError.invalidEndpoint
+        } catch {
+            throw ReceiptAIError.invalidResponse
+        }
 
         let data: Data
         let response: URLResponse
@@ -123,10 +130,10 @@ enum DeepSeekReceiptService {
             throw ReceiptAIError.httpError(httpResponse.statusCode)
         }
 
-        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let choices = root["choices"] as? [[String: Any]],
-              let message = choices.first?["message"] as? [String: Any],
-              let content = message["content"] as? String else {
+        let content: String
+        do {
+            content = try ReceiptAIProtocol.extractTextContent(from: data, format: config.apiFormat)
+        } catch {
             throw ReceiptAIError.invalidResponse
         }
 

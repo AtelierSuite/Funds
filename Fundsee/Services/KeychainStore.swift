@@ -7,17 +7,28 @@ enum KeychainStoreError: Error {
 
 enum KeychainStore {
     private static let service = "com.charles.Funds.secrets"
-    private static let apiKeyAccount = "deepseek.apiKey"
 
     static var hasAPIKey: Bool {
-        !(loadAPIKey() ?? "").isEmpty
+        hasAPIKey(for: ReceiptAIConfig.current.provider)
+    }
+
+    static var hasAnyConfiguredAPIKey: Bool {
+        AIProviderPreset.allCases.contains { hasAPIKey(for: $0) }
+    }
+
+    static func hasAPIKey(for provider: AIProviderPreset) -> Bool {
+        !(loadAPIKey(for: provider) ?? "").isEmpty
     }
 
     static func loadAPIKey() -> String? {
+        loadAPIKey(for: ReceiptAIConfig.current.provider)
+    }
+
+    static func loadAPIKey(for provider: AIProviderPreset) -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: apiKeyAccount,
+            kSecAttrAccount as String: provider.keychainAccount,
             kSecReturnData as String: true,
             kSecMatchLimit as String: kSecMatchLimitOne,
         ]
@@ -33,16 +44,20 @@ enum KeychainStore {
     }
 
     static func saveAPIKey(_ key: String) throws {
+        try saveAPIKey(key, for: ReceiptAIConfig.current.provider)
+    }
+
+    static func saveAPIKey(_ key: String, for provider: AIProviderPreset) throws {
         let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            try deleteAPIKey()
+            try deleteAPIKey(for: provider)
             return
         }
-        try deleteAPIKey()
+        try deleteAPIKey(for: provider)
         let attributes: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: apiKeyAccount,
+            kSecAttrAccount as String: provider.keychainAccount,
             kSecValueData as String: Data(trimmed.utf8),
             kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
         ]
@@ -53,10 +68,14 @@ enum KeychainStore {
     }
 
     static func deleteAPIKey() throws {
+        try deleteAPIKey(for: ReceiptAIConfig.current.provider)
+    }
+
+    static func deleteAPIKey(for provider: AIProviderPreset) throws {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: apiKeyAccount,
+            kSecAttrAccount as String: provider.keychainAccount,
         ]
         let status = SecItemDelete(query as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else {

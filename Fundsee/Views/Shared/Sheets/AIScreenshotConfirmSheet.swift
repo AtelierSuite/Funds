@@ -28,6 +28,9 @@ struct AIScreenshotConfirmSheet: View {
     @State private var rawOCRText = ""
     @State private var showingOCRText = false
     @State private var attempt = 0
+    @State private var showingAISettings = false
+    @State private var isMissingKeyError = false
+    @State private var saveCount = 0
 
     private var canSave: Bool {
         phase == .ready
@@ -69,10 +72,21 @@ struct AIScreenshotConfirmSheet: View {
                     } description: {
                         Text(message)
                     } actions: {
-                        Button("AIScan.Retry") {
-                            attempt += 1
+                        if isMissingKeyError {
+                            Button("AIScan.ConfigureAPIKey") {
+                                showingAISettings = true
+                            }
+                            .buttonStyle(.borderedProminent)
+                            Button("AIScan.Retry") {
+                                attempt += 1
+                            }
+                            .buttonStyle(.bordered)
+                        } else {
+                            Button("AIScan.Retry") {
+                                attempt += 1
+                            }
+                            .buttonStyle(.borderedProminent)
                         }
-                        .buttonStyle(.borderedProminent)
                     }
                 case .ready:
                     Form {
@@ -93,6 +107,7 @@ struct AIScreenshotConfirmSheet: View {
                             TextField("Common.Amount", value: $amount, format: .number)
                                 .keyboardType(.decimalPad)
                                 .font(.system(.title2, design: .rounded, weight: .bold))
+                                .monospacedDigit()
                             Picker("AIScan.Field.Category", selection: $selectedCategoryName) {
                                 ForEach(availableCategoryNames, id: \.self) { name in
                                     Text(name).tag(name)
@@ -128,11 +143,26 @@ struct AIScreenshotConfirmSheet: View {
             .task(id: attempt) {
                 await analyze()
             }
+            .sheet(isPresented: $showingAISettings) {
+                NavigationStack {
+                    AISettingsView(onSaved: {
+                        showingAISettings = false
+                        attempt += 1
+                    })
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(role: .cancel) { showingAISettings = false }
+                        }
+                    }
+                }
+            }
+            .sensoryFeedback(.success, trigger: saveCount)
         }
     }
 
     private func analyze() async {
         phase = .loading
+        isMissingKeyError = false
         let categories = store.engine(around: .now).monthlyCategories
         do {
             let extracted = try await DeepSeekReceiptService.analyzeImageData(
@@ -158,6 +188,7 @@ struct AIScreenshotConfirmSheet: View {
         } catch is CancellationError {
             return
         } catch {
+            isMissingKeyError = (error as? ReceiptAIError) == .missingAPIKey
             phase = .failed(error.localizedDescription)
         }
     }
@@ -183,6 +214,7 @@ struct AIScreenshotConfirmSheet: View {
         modelContext.insert(entry)
         try? modelContext.save()
         store.invalidate()
+        saveCount += 1
         dismiss()
     }
 }
