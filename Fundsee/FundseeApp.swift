@@ -3,7 +3,6 @@ import SwiftUI
 
 @main
 struct FundseeApp: App {
-    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var container: ModelContainer
     @State private var store: BudgetStore
 
@@ -15,15 +14,9 @@ struct FundseeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                if hasCompletedOnboarding {
-                    ContentView()
-                } else {
-                    OnboardingView()
-                }
-            }
-            .modelContainer(container)
-            .environment(store)
+            RootView()
+                .modelContainer(container)
+                .environment(store)
         }
     }
 
@@ -44,4 +37,35 @@ struct FundseeApp: App {
 @MainActor
 enum SharedModelContainer {
     static var current: ModelContainer = FundseeApp.makeContainer()
+}
+
+private struct RootView: View {
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    @AppStorage(AppAppearance.storageKey) private var appearanceRaw = AppAppearance.system.rawValue
+    @AppStorage(AppLanguage.storageKey) private var languageRaw = AppLanguage.system.rawValue
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var systemLocale
+
+    private var appearance: AppAppearance {
+        AppAppearance(rawValue: appearanceRaw) ?? .system
+    }
+
+    private var language: AppLanguage {
+        AppLanguage(rawValue: languageRaw) ?? .system
+    }
+
+    var body: some View {
+        Group {
+            if hasCompletedOnboarding {
+                ContentView()
+                    .transition(.opacity)
+            } else {
+                OnboardingView()
+                    .transition(.opacity)
+            }
+        }
+        .preferredColorScheme(appearance.colorScheme)
+        .environment(\.locale, language.locale ?? systemLocale)
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .standard, value: hasCompletedOnboarding)
+    }
 }

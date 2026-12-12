@@ -4,6 +4,9 @@ import SwiftUI
 struct MoreView: View {
     @Environment(\.modelContext) private var modelContext
 
+    @AppStorage(AppAppearance.storageKey) private var appearanceRaw = AppAppearance.system.rawValue
+    @AppStorage(AppLanguage.storageKey) private var languageRaw = AppLanguage.system.rawValue
+
     @State private var openedPlan: BudgetTemplate?
     @State private var navigation = AppNavigation.shared
 
@@ -33,6 +36,29 @@ struct MoreView: View {
                         NotificationSettingsView()
                     } label: {
                         SettingsLabel(title: "More.Notifications", systemImage: "bell.badge.fill", color: .red)
+                    }
+                }
+
+                Section("More.Section.Appearance") {
+                    Picker(selection: $appearanceRaw) {
+                        ForEach(AppAppearance.allCases) { option in
+                            Text(option.titleKey).tag(option.rawValue)
+                        }
+                    } label: {
+                        SettingsLabel(title: "More.Appearance", systemImage: "circle.lefthalf.filled", color: .indigo)
+                    }
+                    Picker(selection: $languageRaw) {
+                        Text("Language.System").tag(AppLanguage.system.rawValue)
+                        ForEach(AppLanguage.allCases.filter { $0 != .system }) { option in
+                            Text(verbatim: option.displayName).tag(option.rawValue)
+                        }
+                    } label: {
+                        SettingsLabel(title: "More.Language", systemImage: "globe", color: .blue)
+                    }
+                    .onChange(of: languageRaw) { _, newValue in
+                        if let lang = AppLanguage(rawValue: newValue) {
+                            AppLanguage.applySystemOverride(lang)
+                        }
                     }
                 }
 
