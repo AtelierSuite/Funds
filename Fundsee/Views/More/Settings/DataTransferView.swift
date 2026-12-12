@@ -18,17 +18,25 @@ struct DataTransferView: View {
     @State private var isPickingFolder = false
     @State private var exportStatusMessage: String?
 
+    private static var importContentTypes: [UTType] {
+        var types: [UTType] = [.commaSeparatedText, .plainText]
+        if let sff = UTType("com.apple.iwork.numbers.sffnumbers") { types.append(sff) }
+        if let pkg = UTType("com.apple.iwork.numbers.numbers") { types.append(pkg) }
+        if let ext = UTType(filenameExtension: "numbers") { types.append(ext) }
+        return types
+    }
+
     var body: some View {
         List {
             Section {
                 Button {
                     isImportingCSV = true
                 } label: {
-                    Label("DataTransfer.ImportCSV", systemImage: "square.and.arrow.down")
+                    Label("DataTransfer.ImportFile", systemImage: "square.and.arrow.down")
                 }
                 .fileImporter(
                     isPresented: $isImportingCSV,
-                    allowedContentTypes: [.commaSeparatedText, .plainText],
+                    allowedContentTypes: Self.importContentTypes,
                     allowsMultipleSelection: true
                 ) { result in
                     handleImport(result)
@@ -40,6 +48,11 @@ struct DataTransferView: View {
             }
 
             Section {
+                Button {
+                    exportNumbers()
+                } label: {
+                    Label("DataTransfer.ExportNumbers", systemImage: "tablecells")
+                }
                 Button {
                     exportSpending()
                 } label: {
@@ -139,7 +152,7 @@ struct DataTransferView: View {
             var totalCats = 0
             do {
                 for url in urls {
-                    let summary = try CSVImporter.importCSV(from: url, context: modelContext)
+                    let summary = try CSVImporter.importFile(from: url, context: modelContext)
                     totalTx += summary.importedTransactions
                     totalDup += summary.skippedDuplicates
                     totalBudgets += summary.importedBudgets
@@ -158,17 +171,37 @@ struct DataTransferView: View {
         }
     }
 
+    private func exportNumbers() {
+        do {
+            shareURL = try NumbersExporter.exportWorkbook(
+                entries: modelContext.fetch(FetchDescriptor<SpendEntry>()),
+                categories: modelContext.fetch(FetchDescriptor<TemplateCategory>()),
+                templates: modelContext.fetch(FetchDescriptor<BudgetTemplate>())
+            )
+        } catch {
+            importMessage = error.localizedDescription
+        }
+    }
+
     private func exportSpending() {
-        shareURL = try? CSVExporter.exportEntries(
-            modelContext.fetch(FetchDescriptor<SpendEntry>()),
-            categories: modelContext.fetch(FetchDescriptor<TemplateCategory>())
-        )
+        do {
+            shareURL = try CSVExporter.exportEntries(
+                modelContext.fetch(FetchDescriptor<SpendEntry>()),
+                categories: modelContext.fetch(FetchDescriptor<TemplateCategory>())
+            )
+        } catch {
+            importMessage = error.localizedDescription
+        }
     }
 
     private func exportBudgets() {
-        shareURL = try? CSVExporter.exportMonthlyBudgets(
-            modelContext.fetch(FetchDescriptor<BudgetTemplate>())
-        )
+        do {
+            shareURL = try CSVExporter.exportMonthlyBudgets(
+                modelContext.fetch(FetchDescriptor<BudgetTemplate>())
+            )
+        } catch {
+            importMessage = error.localizedDescription
+        }
     }
 
     private func handleFolderSelection(_ result: Result<[URL], Error>) {

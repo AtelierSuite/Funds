@@ -174,6 +174,18 @@ enum AutoExportService {
             try writeCoordinated(spendingCSV, to: spendingURL)
             try writeCoordinated(budgetsCSV, to: budgetsURL)
 
+            if let templateURL = Bundle.main.url(forResource: "Template", withExtension: "numbers") {
+                let templateData = try Data(contentsOf: templateURL)
+                let numbersData = try NumbersExporter.workbookData(
+                    entries: entries,
+                    categories: categories,
+                    templates: templates,
+                    templateData: templateData
+                )
+                let numbersURL = folderURL.appendingPathComponent("Funds-Backup-\(stamp).numbers")
+                try writeCoordinated(numbersData, to: numbersURL)
+            }
+
             lastExportDate = now
             lastError = nil
             return AutoExportResult(
@@ -199,6 +211,10 @@ enum AutoExportService {
         guard let data = contents.data(using: .utf8) else {
             throw AutoExportError.writeFailed("UTF-8 encoding failed")
         }
+        try writeCoordinated(data, to: url)
+    }
+
+    private static func writeCoordinated(_ data: Data, to url: URL) throws {
         var coordinationError: NSError?
         var writeError: Error?
         let coordinator = NSFileCoordinator()

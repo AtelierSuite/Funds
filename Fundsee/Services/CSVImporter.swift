@@ -7,6 +7,14 @@ struct ImportSummary: Equatable {
     var skippedNonExpense = 0
     var importedBudgets = 0
     var createdCategories = 0
+
+    mutating func merge(_ other: ImportSummary) {
+        importedTransactions += other.importedTransactions
+        skippedDuplicates += other.skippedDuplicates
+        skippedNonExpense += other.skippedNonExpense
+        importedBudgets += other.importedBudgets
+        createdCategories += other.createdCategories
+    }
 }
 
 enum CSVImporter {
@@ -26,6 +34,14 @@ enum CSVImporter {
     ]
 
     @MainActor
+    static func importFile(from url: URL, context: ModelContext) throws -> ImportSummary {
+        if url.pathExtension.lowercased() == "numbers" {
+            return try importNumbers(from: url, context: context)
+        }
+        return try importCSV(from: url, context: context)
+    }
+
+    @MainActor
     static func importCSV(from url: URL, context: ModelContext) throws -> ImportSummary {
         let accessed = url.startAccessingSecurityScopedResource()
         defer {
@@ -38,36 +54,91 @@ enum CSVImporter {
             return ImportSummary()
         }
 
+        let cellRows = rows.dropFirst().map { $0.map(NumbersCellValue.string) }
         if header.contains("预算") || header.contains("Budget") {
-            return try importBudgetRows(Array(rows.dropFirst()), header: header, context: context)
+            return try importBudgetCells(cellRows, header: header, context: context)
         }
-        return try importTransactionRows(Array(rows.dropFirst()), header: header, context: context)
+        return try importTransactionCells(cellRows, header: header, context: context)
+    }
+
+    @MainActor
+    static func importNumbers(from url: URL, context: ModelContext) throws -> ImportSummary {
+        let accessed = url.startAccessingSecurityScopedResource()
+        defer {
+            if accessed { url.stopAccessingSecurityScopedResource() }
+        }
+        let document = try NumbersArchive.read(from: url)
+        var summary = ImportSummary()
+        var handledBudgetIndices: Set<Int> = []
+
+        for (idx, table) in document.tables.enumerated() {
+            guard let firstRow = table.rows.first else { continue }
+            let header = firstRow.map { cellString($0).trimmingCharacters(in: .whitespacesAndNewlines) }
+            let isBudgetSheet = table.sheetName.caseInsensitiveCompare("Budget") == .orderedSame
+                || header.contains(where: { $0 == "预算" || $0.caseInsensitiveCompare("Budget") == .orderedSame })
+            if isBudgetSheet {
+                handledBudgetIndices.insert(idx)
+                let part = try importBudgetCells(Array(table.rows.dropFirst()), header: header, context: context)
+                summary.merge(part)
+            }
+        }
+
+        for (idx, table) in document.tables.enumerated() where !handledBudgetIndices.contains(idx) {
+            guard let firstRow = table.rows.first else { continue }
+            let header = firstRow.map { cellString($0).trimmingCharacters(in: .whitespacesAndNewlines) }
+            let isTransactionSheet = table.sheetName.caseInsensitiveCompare("Transactions") == .orderedSame
+                || table.sheetName.caseInsensitiveCompare("Backup") == .orderedSame
+                || header.contains(where: { $0 == "金额" || $0.caseInsensitiveCompare("Amount") == .orderedSame })
+            if isTransactionSheet {
+                let part = try importTransactionCells(Array(table.rows.dropFirst()), header: header, context: context)
+                summary.merge(part)
+            }
+        }
+
+        return summary
     }
 
     // MARK: - Budget Import
 
     @MainActor
-    private static func importBudgetRows(_ rows: [[String]], header: [String], context: ModelContext) throws -> ImportSummary {
+    private static func importBudgetCells(_ rows: [[NumbersCellValue]], header: [String], context: ModelContext) throws -> ImportSummary {
         var summary = ImportSummary()
         let nameIdx = header.firstIndex(where: { $0 == "分类" || $0.lowercased() == "category" }) ?? 0
         let budgetIdx = header.firstIndex(where: { $0 == "预算" || $0.lowercased() == "budget" }) ?? 1
 
-        let template = try primaryTemplate(context: context)
-        var existingByName: [String: TemplateCategory] = [:]
-        for cat in template.sortedCategories {
-            existingByName[cat.name] = cat
+        var templates = try context.fetch(
+            FetchDescriptor<BudgetTemplate>(sortBy: [SortDescriptor(\.createdAt), SortDescriptor(\.uuid)])
+        )
+        let template: BudgetTemplate
+        if let first = templates.first {
+            template = first
+        } else {
+            let created = BudgetTemplate(name: "Monthly Budget", iconName: "wallet.bifold.fill")
+            context.insert(created)
+            template = created
+            templates = [created]
+        }
+        var existingByName: [String: [TemplateCategory]] = [:]
+        for t in templates {
+            for cat in t.sortedCategories {
+                let normalized = cat.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !normalized.isEmpty else { continue }
+                existingByName[normalized, default: []].append(cat)
+            }
         }
 
         var nextOrder = (template.sortedCategories.last?.sortOrder ?? -1) + 1
         for row in rows {
             guard nameIdx < row.count, budgetIdx < row.count else { continue }
-            let rawName = row[nameIdx].trimmingCharacters(in: .whitespacesAndNewlines)
+            let rawName = cellString(row[nameIdx]).trimmingCharacters(in: .whitespacesAndNewlines)
             guard !rawName.isEmpty, rawName.lowercased() != "total" else { continue }
-            let name = categoryAliases[rawName] ?? rawName
-            guard let amount = parseDecimal(row[budgetIdx]) else { continue }
+            let name = (categoryAliases[rawName] ?? rawName).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard let amount = cellDecimal(row[budgetIdx]) else { continue }
 
-            if let existing = existingByName[name] {
-                existing.monthlyBudget = amount
+            if let matches = existingByName[name], !matches.isEmpty {
+                for existing in matches {
+                    existing.monthlyBudget = amount
+                }
             } else {
                 let category = TemplateCategory(
                     name: name,
@@ -78,7 +149,7 @@ enum CSVImporter {
                 category.monthlyBudget = amount
                 category.template = template
                 context.insert(category)
-                existingByName[name] = category
+                existingByName[name] = [category]
                 nextOrder += 1
                 summary.createdCategories += 1
             }
@@ -96,7 +167,7 @@ enum CSVImporter {
     // MARK: - Transaction Import
 
     @MainActor
-    private static func importTransactionRows(_ rows: [[String]], header: [String], context: ModelContext) throws -> ImportSummary {
+    private static func importTransactionCells(_ rows: [[NumbersCellValue]], header: [String], context: ModelContext) throws -> ImportSummary {
         var summary = ImportSummary()
         let lower = header.map { $0.lowercased() }
 
@@ -126,21 +197,20 @@ enum CSVImporter {
         for row in rows {
             guard dateIdx < row.count, amountIdx < row.count, catIdx < row.count else { continue }
             if let typeIdx, typeIdx < row.count {
-                let kind = row[typeIdx].trimmingCharacters(in: .whitespacesAndNewlines)
+                let kind = cellString(row[typeIdx]).trimmingCharacters(in: .whitespacesAndNewlines)
                 if !kind.isEmpty && kind != "支出" && kind != "支付" && kind.lowercased() != "expense" {
                     summary.skippedNonExpense += 1
                     continue
                 }
             }
 
-            let dateStr = row[dateIdx].trimmingCharacters(in: .whitespacesAndNewlines)
-            let timeStr = timeIdx.flatMap { $0 < row.count ? row[$0].trimmingCharacters(in: .whitespacesAndNewlines) : nil }
-            guard let timestamp = parseDateTime(dateStr, timeString: timeStr) else { continue }
-            guard let amount = parseDecimal(row[amountIdx]), amount > 0 else { continue }
+            let timeCell = timeIdx.flatMap { $0 < row.count ? row[$0] : nil }
+            guard let timestamp = cellDateTime(row[dateIdx], timeCell: timeCell) else { continue }
+            guard let amount = cellDecimal(row[amountIdx]), amount > 0 else { continue }
 
-            let rawCat = row[catIdx].trimmingCharacters(in: .whitespacesAndNewlines)
+            let rawCat = cellString(row[catIdx]).trimmingCharacters(in: .whitespacesAndNewlines)
             let catName = categoryAliases[rawCat] ?? (rawCat.isEmpty ? "其他" : rawCat)
-            let note = noteIdx.flatMap { $0 < row.count ? row[$0].trimmingCharacters(in: .whitespacesAndNewlines) : nil } ?? ""
+            let note = noteIdx.flatMap { $0 < row.count ? cellString(row[$0]).trimmingCharacters(in: .whitespacesAndNewlines) : nil } ?? ""
 
             let category: TemplateCategory
             if let found = categoriesByName[catName] {
@@ -186,6 +256,60 @@ enum CSVImporter {
     }
 
     // MARK: - Helpers
+
+    private static func cellString(_ cell: NumbersCellValue) -> String {
+        switch cell {
+        case .empty:
+            return ""
+        case .string(let s):
+            return s
+        case .number(let d):
+            return "\(d)"
+        case .date(let dt):
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.timeZone = .current
+            formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+            return formatter.string(from: dt)
+        case .bool(let b):
+            return b ? "true" : "false"
+        }
+    }
+
+    private static func cellDecimal(_ cell: NumbersCellValue) -> Decimal? {
+        switch cell {
+        case .number(let d):
+            return d
+        case .string(let s):
+            return parseDecimal(s)
+        case .empty, .date, .bool:
+            return nil
+        }
+    }
+
+    private static func cellDateTime(_ cell: NumbersCellValue, timeCell: NumbersCellValue?) -> Date? {
+        switch cell {
+        case .date(let dt):
+            if let timeCell {
+                let timeStr = cellString(timeCell).trimmingCharacters(in: .whitespacesAndNewlines)
+                if !timeStr.isEmpty {
+                    let formatter = DateFormatter()
+                    formatter.locale = Locale(identifier: "en_US_POSIX")
+                    formatter.timeZone = .current
+                    formatter.dateFormat = "yyyy-MM-dd"
+                    if let combined = parseDateTime(formatter.string(from: dt), timeString: timeStr) {
+                        return combined
+                    }
+                }
+            }
+            return dt
+        case .string(let s):
+            let timeStr = timeCell.map { cellString($0).trimmingCharacters(in: .whitespacesAndNewlines) }
+            return parseDateTime(s.trimmingCharacters(in: .whitespacesAndNewlines), timeString: timeStr)
+        case .empty, .number, .bool:
+            return nil
+        }
+    }
 
     @MainActor
     private static func primaryTemplate(context: ModelContext) throws -> BudgetTemplate {
