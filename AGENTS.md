@@ -60,7 +60,7 @@ Adding a widget kind means updating `_XCWidgetKind` in all five.
 
 ## Working on this machine
 
-Simulator tap injection is broken (SimulatorKit is missing under the Xcode-beta path), so verify UI headlessly: `xcodebuild` to the simulator by device ID, `simctl install/launch`, `simctl io screenshot`, then read the screenshot. The app reads launch arguments to make this possible:
+Check UI changes on an existing iPhone simulator (the app is iPhone-only): build with `xcodebuild` by device ID, then launch, drive and screenshot with the T3 Device panel tools (`device_open`, `agent-device`, `device_screenshot`), not `simctl`. The app reads launch arguments that jump straight to a state; pass each one with `agent-device open --launch-args`:
 
 - `-hasCompletedOnboarding YES`, `-onboardingStep N`, `-initialTab today|week|month|year|more`
 - `-ringGuides YES` overlays the budget ring's outer edge, centerline and inner edge in thin red, for checking segment geometry.
