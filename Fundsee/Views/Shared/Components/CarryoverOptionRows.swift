@@ -2,14 +2,14 @@ import SwiftUI
 
 struct CarryoverOptionRows: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.saveFailed) private var saveFailed
 
     let settings: PlanSettings
 
     var body: some View {
         ForEach(CarryoverBehavior.allCases) { behavior in
             Button {
-                settings.carryover = behavior
-                try? modelContext.save()
+                modelContext.commit(reportingTo: saveFailed) { settings.carryover = behavior }
             } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {

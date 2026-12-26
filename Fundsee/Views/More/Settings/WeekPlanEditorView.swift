@@ -5,6 +5,7 @@ struct WeekPlanEditorView: View {
     var isEmbedded = false
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.saveFailed) private var saveFailed
     @Query(sort: \BudgetTemplate.createdAt) private var templates: [BudgetTemplate]
     @Query private var allSettings: [PlanSettings]
 
@@ -39,8 +40,9 @@ struct WeekPlanEditorView: View {
         Binding(
             get: { settings.templateUUID(forWeekday: weekday) ?? "" },
             set: { newValue in
-                settings.setTemplateUUID(newValue.isEmpty ? nil : newValue, forWeekday: weekday)
-                try? modelContext.save()
+                modelContext.commit(reportingTo: saveFailed) {
+                    settings.setTemplateUUID(newValue.isEmpty ? nil : newValue, forWeekday: weekday)
+                }
             }
         )
     }

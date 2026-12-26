@@ -3,6 +3,7 @@ import SwiftUI
 
 struct TemplatesEditorView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.saveFailed) private var saveFailed
     @Query(sort: \BudgetTemplate.createdAt) private var templates: [BudgetTemplate]
 
     @State private var newTemplate: BudgetTemplate?
@@ -13,10 +14,11 @@ struct TemplatesEditorView: View {
                 PlanRow(template: template)
             }
             .onDelete { indexSet in
-                for index in indexSet {
-                    modelContext.delete(templates[index])
+                modelContext.commit(reportingTo: saveFailed) {
+                    for index in indexSet {
+                        modelContext.delete(templates[index])
+                    }
                 }
-                try? modelContext.save()
             }
         }
         .navigationTitle("Templates.Title")
@@ -24,12 +26,14 @@ struct TemplatesEditorView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Templates.Add", systemImage: "plus") {
-                    let template = DefaultData.insertBlankTemplate(
-                        named: String(localized: "Templates.NewTemplate", defaultValue: "New Plan"),
-                        context: modelContext
-                    )
-                    try? modelContext.save()
-                    newTemplate = template
+                    var template: BudgetTemplate?
+                    let added = modelContext.commit(reportingTo: saveFailed) {
+                        template = DefaultData.insertBlankTemplate(
+                            named: String(localized: "Templates.NewTemplate", defaultValue: "New Plan"),
+                            context: modelContext
+                        )
+                    }
+                    if added { newTemplate = template }
                 }
             }
         }

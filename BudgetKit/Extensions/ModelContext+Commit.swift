@@ -1,10 +1,10 @@
 import SwiftData
 
 extension ModelContext {
-    func commit(_ changes: () -> Void) throws {
+    func commit(_ changes: () throws -> Void) throws {
         if hasChanges { try save() }
-        changes()
         do {
+            try changes()
             try save()
         } catch {
             rollback()

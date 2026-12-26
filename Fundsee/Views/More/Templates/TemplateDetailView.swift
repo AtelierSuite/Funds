@@ -4,6 +4,7 @@ import SwiftUI
 
 struct TemplateDetailView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.saveFailed) private var saveFailed
     @Environment(BudgetStore.self) private var store
     @Bindable var template: BudgetTemplate
 
@@ -38,20 +39,22 @@ struct TemplateDetailView: View {
                 }
                 .onDelete { indexSet in
                     let sorted = template.sortedCategories
-                    for index in indexSet {
-                        modelContext.delete(sorted[index])
+                    modelContext.commit(reportingTo: saveFailed) {
+                        for index in indexSet {
+                            modelContext.delete(sorted[index])
+                        }
                     }
-                    try? modelContext.save()
                 }
                 Button("Template.AddCategory", systemImage: "plus") {
-                    let category = TemplateCategory(
-                        name: String(localized: "Template.NewCategory", defaultValue: "New Category"),
-                        amount: 0,
-                        sortOrder: (template.sortedCategories.last?.sortOrder ?? -1) + 1
-                    )
-                    category.template = template
-                    modelContext.insert(category)
-                    try? modelContext.save()
+                    modelContext.commit(reportingTo: saveFailed) {
+                        let category = TemplateCategory(
+                            name: String(localized: "Template.NewCategory", defaultValue: "New Category"),
+                            amount: 0,
+                            sortOrder: (template.sortedCategories.last?.sortOrder ?? -1) + 1
+                        )
+                        category.template = template
+                        modelContext.insert(category)
+                    }
                 }
             }
             Section {
@@ -60,10 +63,11 @@ struct TemplateDetailView: View {
                 }
                 .onDelete { indexSet in
                     let sorted = template.sortedReminders
-                    for index in indexSet {
-                        modelContext.delete(sorted[index])
+                    modelContext.commit(reportingTo: saveFailed) {
+                        for index in indexSet {
+                            modelContext.delete(sorted[index])
+                        }
                     }
-                    try? modelContext.save()
                 }
                 if template.sortedReminders.count < TemplateReminder.limitPerPlan {
                     Button("Template.AddReminder", systemImage: "plus", action: addReminder)
@@ -84,15 +88,17 @@ struct TemplateDetailView: View {
             activity.title = template.name
             activity.appEntityIdentifier = EntityIdentifier(for: PlanEntity.self, identifier: template.uuid)
         }
-        .onDisappear { try? modelContext.save() }
+        .onDisappear { modelContext.commit(reportingTo: saveFailed) }
         .task { notificationsDenied = await NotificationService.isDenied() }
     }
 
     private func addReminder() {
-        let reminder = TemplateReminder()
-        reminder.template = template
-        modelContext.insert(reminder)
-        try? modelContext.save()
+        let added = modelContext.commit(reportingTo: saveFailed) {
+            let reminder = TemplateReminder()
+            reminder.template = template
+            modelContext.insert(reminder)
+        }
+        guard added else { return }
         Task {
             _ = await NotificationService.requestAuthorization()
             notificationsDenied = await NotificationService.isDenied()
