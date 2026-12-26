@@ -17,6 +17,21 @@ struct BudgetStoreTests {
         #expect(amounts == [2, 3, 4])
     }
 
+    @Test func monthsBeforeTheFirstRecordAreNotTracked() throws {
+        let fixture = try BudgetFixture()
+        let store = BudgetStore(context: fixture.context)
+        #expect(!store.engine().isTracked(monthContaining: fixture.date(2024, 5, 31)))
+        #expect(store.engine().isTracked(monthContaining: .now))
+
+        fixture.spend(3, on: fixture.date(2024, 6, 20))
+        try fixture.context.save()
+        store.invalidate()
+        let engine = store.engine()
+        #expect(!engine.isTracked(monthContaining: fixture.date(2024, 5, 31)))
+        #expect(engine.isTracked(monthContaining: fixture.date(2024, 6, 1)))
+        #expect(engine.isTracked(monthContaining: fixture.date(2024, 7, 1)))
+    }
+
     @Test func engineIsCachedUntilInvalidated() throws {
         let fixture = try BudgetFixture()
         let day = fixture.date(2026, 6, 2)

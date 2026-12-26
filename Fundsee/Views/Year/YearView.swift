@@ -42,7 +42,7 @@ struct YearView: View {
         let engine = self.engine
         let today = Calendar.current.startOfDay(for: .now)
         let started = months.filter { engine.monthInterval(containing: $0).start <= today }
-        let budget = started.reduce(Decimal(0)) { total, month in
+        let budget = started.filter(engine.isTracked).reduce(Decimal(0)) { total, month in
             let interval = engine.monthInterval(containing: month)
             let full = interval.end <= today
             return total + (full ? engine.monthBudget(containing: month) : engine.monthBudgetToDate(containing: month, asOf: today))

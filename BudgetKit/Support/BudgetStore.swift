@@ -84,12 +84,16 @@ final class BudgetStore {
         let end = calendar.date(byAdding: .day, value: windowPadding, to: year.end) ?? year.end
         let entries = FetchDescriptor<SpendEntry>(predicate: #Predicate { $0.dayKey >= start && $0.dayKey < end })
         let overrides = FetchDescriptor<DayOverride>(predicate: #Predicate { $0.dayKey >= start && $0.dayKey < end })
+        var earliest = FetchDescriptor<SpendEntry>(sortBy: [SortDescriptor(\.dayKey)])
+        earliest.fetchLimit = 1
+        let firstDay = (try? context.fetch(earliest))?.first?.dayKey
         return BudgetEngine(
             templates: (try? context.fetch(FetchDescriptor<BudgetTemplate>())) ?? [],
             overrides: (try? context.fetch(overrides)) ?? [],
             entries: (try? context.fetch(entries)) ?? [],
             settings: ((try? context.fetch(FetchDescriptor<PlanSettings>())) ?? []).primary,
-            calendar: calendar
+            calendar: calendar,
+            trackingStart: min(firstDay ?? .now, .now)
         )
     }
 }

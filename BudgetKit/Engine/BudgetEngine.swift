@@ -12,6 +12,7 @@ struct BudgetEngine {
     var entries: [SpendEntry]
     var settings: PlanSettings?
     var calendar: Calendar = .current
+    var trackingStart: Date
     private var entriesByDay: [Date: [SpendEntry]]
     private var totalsByDay: [Date: ScopeTotals]
     private var overridesByDay: [Date: DayOverride]
@@ -45,12 +46,13 @@ struct BudgetEngine {
         }
     }
 
-    init(templates: [BudgetTemplate], overrides: [DayOverride], entries: [SpendEntry], settings: PlanSettings?, calendar: Calendar = .current) {
+    init(templates: [BudgetTemplate], overrides: [DayOverride], entries: [SpendEntry], settings: PlanSettings?, calendar: Calendar = .current, trackingStart: Date = .distantPast) {
         self.templates = templates
         self.overrides = overrides
         self.entries = entries
         self.settings = settings
         self.calendar = calendar
+        self.trackingStart = trackingStart
 
         var entriesByDay: [Date: [SpendEntry]] = [:]
         var totalsByDay: [Date: ScopeTotals] = [:]
@@ -272,6 +274,10 @@ struct BudgetEngine {
         let month = monthInterval(containing: date)
         let base = days(in: month).reduce(Decimal(0)) { $0 + baseBudget(for: $1) }
         return base + monthlyExtra + weeklyExtra * Decimal(weekStarts(in: month).count)
+    }
+
+    func isTracked(monthContaining date: Date) -> Bool {
+        monthInterval(containing: date).end > trackingStart
     }
 
     func weekStarts(in month: DateInterval) -> [Date] {

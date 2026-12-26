@@ -137,7 +137,7 @@ enum IntentData {
             return (engine.monthBudget(containing: date), engine.budgetedSpent(in: engine.monthInterval(containing: date)))
         case .year:
             let year = Calendar.current.dateInterval(of: .year, for: date) ?? engine.monthInterval(containing: date)
-            let months = engine.days(in: year).filter { Calendar.current.component(.day, from: $0) == 1 }
+            let months = engine.days(in: year).filter { Calendar.current.component(.day, from: $0) == 1 && engine.isTracked(monthContaining: $0) }
             let budget = months.reduce(Decimal(0)) { $0 + engine.monthBudget(containing: $1) }
             return (budget, engine.budgetedSpent(in: year))
         }
