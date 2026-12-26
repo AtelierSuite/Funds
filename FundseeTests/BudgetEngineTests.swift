@@ -313,4 +313,16 @@ struct MonthBudgetTests {
         #expect(engine.weeklyExtraSpent(in: engine.monthInterval(containing: fixture.date(2026, 6, 1))) == 16)
         #expect(engine.weeklyExtraSpent(in: engine.monthInterval(containing: fixture.date(2026, 7, 1))) == 3)
     }
+
+    @Test func weeklySpendingCountsInTheMonthThatBudgetsItsWeek() throws {
+        let fixture = try BudgetFixture()
+        fixture.settings.weeklyOverallBudget = 10
+        fixture.spend(5, on: fixture.date(2026, 7, 2))
+        fixture.spend(9, on: fixture.date(2026, 7, 2), category: "Weekly", scope: .week)
+        fixture.spend(3, on: fixture.date(2026, 7, 7), category: "Weekly", scope: .week)
+        fixture.spend(20, on: fixture.date(2026, 7, 2), category: "Monthly", scope: .month)
+        let engine = try fixture.engine()
+        #expect(engine.budgetedSpent(in: engine.monthInterval(containing: fixture.date(2026, 6, 1))) == 9)
+        #expect(engine.budgetedSpent(in: engine.monthInterval(containing: fixture.date(2026, 7, 1))) == 28)
+    }
 }

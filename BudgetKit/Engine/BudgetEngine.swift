@@ -194,6 +194,10 @@ struct BudgetEngine {
         total(in: week) { $0.day + $0.week }
     }
 
+    func budgetedSpent(in period: DateInterval) -> Decimal {
+        total(in: period) { $0.day + $0.month } + weeklyExtraSpent(in: period)
+    }
+
     func spentByCategory(in interval: DateInterval, scope: SpendScope) -> [CategorySpend] {
         breakdown(of: entries(in: interval).filter { $0.scope == scope })
     }

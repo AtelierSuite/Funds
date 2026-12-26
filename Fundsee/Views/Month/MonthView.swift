@@ -109,7 +109,7 @@ struct MonthView: View {
         let engine = self.engine
         let month = engine.monthInterval(containing: referenceDate)
         let budget = engine.monthBudget(containing: referenceDate)
-        let used = engine.spent(in: month)
+        let used = engine.budgetedSpent(in: month)
         return Section {
             BudgetSummaryHeader(
                 used: used,

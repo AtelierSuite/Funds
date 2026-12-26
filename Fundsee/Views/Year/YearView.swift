@@ -47,7 +47,7 @@ struct YearView: View {
             let full = interval.end <= today
             return total + (full ? engine.monthBudget(containing: month) : engine.monthBudgetToDate(containing: month, asOf: today))
         }
-        let used = started.reduce(Decimal(0)) { $0 + engine.spent(in: engine.monthInterval(containing: $1)) }
+        let used = started.reduce(Decimal(0)) { $0 + engine.budgetedSpent(in: engine.monthInterval(containing: $1)) }
         let balance = budget - used
         return Section {
             VStack(spacing: 8) {
@@ -77,7 +77,7 @@ struct YearView: View {
             Chart {
                 ForEach(months, id: \.self) { month in
                     let budget = engine.monthBudget(containing: month)
-                    let used = engine.spent(in: engine.monthInterval(containing: month))
+                    let used = engine.budgetedSpent(in: engine.monthInterval(containing: month))
                     BarMark(
                         x: .value("Chart.Axis.Month", month, unit: .month),
                         yStart: .value("Chart.Series.Budget", 0),
@@ -111,7 +111,7 @@ struct YearView: View {
         return Section {
             ForEach(months, id: \.self) { month in
                 let budget = engine.monthBudget(containing: month)
-                let used = engine.spent(in: engine.monthInterval(containing: month))
+                let used = engine.budgetedSpent(in: engine.monthInterval(containing: month))
                 HStack {
                     Text(month.formatted(.dateTime.month(.wide)))
                         .font(.subheadline.weight(.medium))
