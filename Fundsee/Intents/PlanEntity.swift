@@ -50,7 +50,7 @@ struct PlanEntityQuery: EntityStringQuery {
     }
 
     @MainActor
-    private func uniqueTemplates() -> [BudgetTemplate] {
+    func uniqueTemplates() -> [BudgetTemplate] {
         var seen: Set<String> = []
         return IntentData.templates().filter { seen.insert($0.uuid).inserted }
     }

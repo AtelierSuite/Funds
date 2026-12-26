@@ -4,9 +4,20 @@ import SwiftData
 
 @MainActor
 enum SpotlightIndex {
+    private static var latestRefresh: Task<Void, Never>?
+
     static func refresh() async {
-        var seen: Set<String> = []
-        let plans = IntentData.templates().filter { seen.insert($0.uuid).inserted }.map(PlanEntity.init)
+        let previous = latestRefresh
+        let task = Task {
+            await previous?.value
+            await rebuild()
+        }
+        latestRefresh = task
+        await task.value
+    }
+
+    private static func rebuild() async {
+        let plans = PlanEntityQuery().uniqueTemplates().map(PlanEntity.init)
         let since = Calendar.current.date(byAdding: .year, value: -1, to: Calendar.current.startOfDay(for: .now)) ?? .distantPast
         let entries = (try? IntentData.context.fetch(FetchDescriptor<SpendEntry>(predicate: #Predicate { $0.dayKey >= since }))) ?? []
         let names = IntentData.categoryNames()

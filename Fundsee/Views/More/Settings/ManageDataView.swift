@@ -41,6 +41,7 @@ struct ManageDataView: View {
         try? modelContext.save()
 
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        Task { await SpotlightIndex.refresh() }
         WidgetCenter.shared.reloadAllTimelines()
         hasCompletedOnboarding = false
     }
