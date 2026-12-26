@@ -6,11 +6,16 @@ struct BudgetEntry: TimelineEntry {
     let spent: Decimal
     let budget: Decimal
     let categories: [CategorySnapshot]
+    var isUnavailable = false
 
     var remaining: Decimal { budget - spent }
     var overBudget: Bool { spent > budget }
     var fractionUsed: Double {
         budget > 0 ? min(1, spent.doubleValue / budget.doubleValue) : (spent > 0 ? 1 : 0)
+    }
+
+    static func unavailable(at date: Date) -> BudgetEntry {
+        BudgetEntry(date: date, spent: 0, budget: 0, categories: [], isUnavailable: true)
     }
 
     static let placeholder = BudgetEntry(

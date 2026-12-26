@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 func makeTodayBudgetEntry(at today: Date = .now) -> BudgetEntry {
-    (try? loadTodayBudgetEntry(at: today)) ?? .placeholder
+    (try? loadTodayBudgetEntry(at: today)) ?? .unavailable(at: today)
 }
 
 func loadTodayBudgetEntry(at today: Date = .now) throws -> BudgetEntry {

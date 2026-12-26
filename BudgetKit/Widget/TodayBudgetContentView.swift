@@ -9,6 +9,30 @@ struct TodayBudgetContentView: View {
     private static let lime = Color(red: 0.65, green: 0.86, blue: 0.13)
 
     var body: some View {
+        if entry.isUnavailable {
+            unavailable
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder
+    private var unavailable: some View {
+        switch family {
+        case .accessoryInline:
+            Text("Widget.Unavailable")
+        case .accessoryCircular:
+            Image(systemName: "exclamationmark.triangle.fill")
+                .accessibilityLabel("Widget.Unavailable")
+        default:
+            Label("Widget.Unavailable", systemImage: "exclamationmark.triangle.fill")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
         switch family {
         case .accessoryInline:
             if entry.overBudget {
