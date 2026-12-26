@@ -34,14 +34,14 @@ struct AddPlanReminderIntent: AppIntent {
         )
         reminder.template = template
         IntentData.context.insert(reminder)
-        _ = await NotificationService.requestAuthorization()
+        let willNotify = await NotificationService.requestAuthorization()
         try await IntentData.commit()
         let timeText = time.formatted(date: .omitted, time: .shortened)
         let name = template.name
-        return .result(dialog: IntentDialog(text: String(
-            localized: "Intent.AddReminder.Dialog",
-            defaultValue: "You'll be reminded at \(timeText) on days using \(name)."
-        )))
+        let dialog = willNotify
+            ? String(localized: "Intent.AddReminder.Dialog", defaultValue: "You'll be reminded at \(timeText) on days using \(name).")
+            : String(localized: "Intent.AddReminder.Dialog.Denied", defaultValue: "Added a \(timeText) reminder to \(name), but notifications are turned off for Funds. Turn them on in Settings to receive it.")
+        return .result(dialog: IntentDialog(text: dialog))
     }
 }
 

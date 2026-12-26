@@ -2109,6 +2109,40 @@
         }
       }
     },
+    "Intent.AddReminder.Dialog.Denied" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added a %1$@ reminder to %2$@, but notifications are turned off for Funds. Turn them on in Settings to receive it."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@に%1$@のリマインダーを追加しましたが、Fundsの通知がオフになっています。受け取るには、設定でオンにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@에 %1$@ 리마인더를 추가했지만 Funds의 알림이 꺼져 있습니다. 받으려면 설정에서 켜 주세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已为%2$@添加%1$@的提醒，但 Funds 的通知已关闭。若要接收提醒，请在“设置”中打开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已為%2$@加入%1$@的提醒，但 Funds 的通知已關閉。若要接收提醒，請在「設定」中開啟。"
+          }
+        }
+      }
+    },
     "Intent.AddReminder.Summary ${time} ${plan}" : {
       "localizations" : {
         "en" : {
