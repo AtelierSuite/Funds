@@ -7,6 +7,7 @@ struct FundseeApp: App {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var container: ModelContainer
     @State private var store: BudgetStore
+    @State private var saveFailed = false
 
     init() {
         let container = SharedModelContainer.current
@@ -25,6 +26,8 @@ struct FundseeApp: App {
             }
             .modelContainer(container)
             .environment(store)
+            .environment(\.saveFailed, $saveFailed)
+            .saveFailedAlert(isPresented: $saveFailed)
             .onChange(of: iCloudSyncEnabled) { _, enabled in
                 SharedModelContainer.current = Self.makeContainer(cloudSync: enabled)
                 container = SharedModelContainer.current

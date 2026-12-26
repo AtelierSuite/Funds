@@ -3,6 +3,7 @@ import SwiftUI
 
 struct OverallBudgetsView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.saveFailed) private var saveFailed
     @Query private var allSettings: [PlanSettings]
 
     var body: some View {
@@ -29,6 +30,6 @@ struct OverallBudgetsView: View {
         }
         .navigationTitle("More.OverallBudgets")
         .toolbarTitleDisplayMode(.inline)
-        .onDisappear { try? modelContext.save() }
+        .onDisappear { modelContext.commit(reportingTo: saveFailed) }
     }
 }

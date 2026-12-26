@@ -3,6 +3,7 @@ import SwiftUI
 
 struct OnboardingView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.saveFailed) private var saveFailed
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
     @State private var step = UserDefaults.standard.integer(forKey: "onboardingStep")
@@ -50,6 +51,7 @@ struct OnboardingView: View {
                     .padding(.horizontal, 40)
             }
             Button {
+                guard modelContext.commit(reportingTo: saveFailed) else { return }
                 if step == stepCount - 1 {
                     hasCompletedOnboarding = true
                 } else {

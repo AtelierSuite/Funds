@@ -8,6 +8,7 @@ struct ManageDataView: View {
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.saveFailed) private var saveFailed
 
     @State private var isConfirmingDeletion = false
 
@@ -32,13 +33,15 @@ struct ManageDataView: View {
     }
 
     private func deleteAllData() {
-        deleteAll(SpendEntry.self)
-        deleteAll(DayOverride.self)
-        deleteAll(TemplateCategory.self)
-        deleteAll(TemplateReminder.self)
-        deleteAll(BudgetTemplate.self)
-        deleteAll(PlanSettings.self)
-        try? modelContext.save()
+        let deleted = modelContext.commit(reportingTo: saveFailed) {
+            try deleteAll(SpendEntry.self)
+            try deleteAll(DayOverride.self)
+            try deleteAll(TemplateCategory.self)
+            try deleteAll(TemplateReminder.self)
+            try deleteAll(BudgetTemplate.self)
+            try deleteAll(PlanSettings.self)
+        }
+        guard deleted else { return }
 
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
         Task { await SpotlightIndex.refresh() }
@@ -46,8 +49,8 @@ struct ManageDataView: View {
         hasCompletedOnboarding = false
     }
 
-    private func deleteAll<Model: PersistentModel>(_ type: Model.Type) {
-        for model in (try? modelContext.fetch(FetchDescriptor<Model>())) ?? [] {
+    private func deleteAll<Model: PersistentModel>(_ type: Model.Type) throws {
+        for model in try modelContext.fetch(FetchDescriptor<Model>()) {
             modelContext.delete(model)
         }
     }
