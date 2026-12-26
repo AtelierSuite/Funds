@@ -17,6 +17,7 @@ struct SpendInputSheet: View {
 
     @State private var amount: Decimal?
     @State private var recentAmounts: [Decimal] = []
+    @State private var saveFailed = false
     @FocusState private var amountFocused: Bool
 
     init(date: Date, categoryName: String, categoryID: String? = nil, scope: SpendScope = .day, period: DateInterval? = nil) {
@@ -111,8 +112,7 @@ struct SpendInputSheet: View {
                             }
                             .swipeActions(edge: .trailing) {
                                 Button("Common.Delete", systemImage: "trash", role: .destructive) {
-                                    modelContext.delete(entry)
-                                    try? modelContext.save()
+                                    delete(entry)
                                 }
                             }
                         }
@@ -127,22 +127,37 @@ struct SpendInputSheet: View {
                     Button(role: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("SpendInput.Add") {
-                        if let amount, amount > 0 {
-                            modelContext.insert(SpendEntry(dayKey: date, categoryName: categoryName, categoryID: categoryID ?? "", amount: amount, scope: scope))
-                            try? modelContext.save()
-                        }
-                        dismiss()
-                    }
-                    .disabled((amount ?? 0) <= 0)
+                    Button("SpendInput.Add") { add() }
+                        .disabled((amount ?? 0) <= 0)
                 }
             }
             .onAppear {
                 amountFocused = true
                 recentAmounts = store.recentAmounts(categoryID: categoryID, name: categoryName, scope: scope)
             }
+            .saveFailedAlert(isPresented: $saveFailed)
         }
         .presentationDetents([.medium, .large])
+    }
+
+    private func add() {
+        guard let amount, amount > 0 else { return }
+        do {
+            try modelContext.commit {
+                modelContext.insert(SpendEntry(dayKey: date, categoryName: categoryName, categoryID: categoryID ?? "", amount: amount, scope: scope))
+            }
+            dismiss()
+        } catch {
+            saveFailed = true
+        }
+    }
+
+    private func delete(_ entry: SpendEntry) {
+        do {
+            try modelContext.commit { modelContext.delete(entry) }
+        } catch {
+            saveFailed = true
+        }
     }
 
     private var inputArea: some View {

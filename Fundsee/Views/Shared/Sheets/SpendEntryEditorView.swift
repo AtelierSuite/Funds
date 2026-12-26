@@ -11,6 +11,7 @@ struct SpendEntryEditorView: View {
     @State private var amount: Decimal?
     @State private var day: Date
     @State private var note: String
+    @State private var saveFailed = false
 
     init(entry: SpendEntry) {
         self.entry = entry
@@ -30,9 +31,7 @@ struct SpendEntryEditorView: View {
             }
             Section {
                 Button("EntryEditor.Delete", role: .destructive) {
-                    modelContext.delete(entry)
-                    try? modelContext.save()
-                    dismiss()
+                    commit { modelContext.delete(entry) }
                 }
             }
         }
@@ -47,14 +46,24 @@ struct SpendEntryEditorView: View {
                     .disabled((amount ?? 0) <= 0)
             }
         }
+        .saveFailedAlert(isPresented: $saveFailed)
     }
 
     private func save() {
         guard let amount, amount > 0 else { return }
-        entry.amount = amount
-        entry.dayKey = Calendar.current.startOfDay(for: day)
-        entry.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
-        try? modelContext.save()
-        dismiss()
+        commit {
+            entry.amount = amount
+            entry.dayKey = Calendar.current.startOfDay(for: day)
+            entry.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+    }
+
+    private func commit(_ changes: () -> Void) {
+        do {
+            try modelContext.commit(changes)
+            dismiss()
+        } catch {
+            saveFailed = true
+        }
     }
 }

@@ -5,12 +5,12 @@ struct TemplateOverrideSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
 
-    let initialDate: Date
+    let date: Date
 
     @Environment(BudgetStore.self) private var store
     @Query(sort: \BudgetTemplate.createdAt) private var templates: [BudgetTemplate]
 
-    private var date: Date { initialDate }
+    @State private var saveFailed = false
 
     private var engine: BudgetEngine { store.engine(around: date) }
 
@@ -40,7 +40,7 @@ struct TemplateOverrideSheet: View {
                 if engine.override(for: date) != nil {
                     Section {
                         Button("TemplateOverride.Remove", role: .destructive) {
-                            removeOverride()
+                            commit { removeOverride() }
                         }
                     } footer: {
                         Text("TemplateOverride.Remove.Footer")
@@ -54,15 +54,28 @@ struct TemplateOverrideSheet: View {
                     Button(role: .confirm) { dismiss() }
                 }
             }
+            .saveFailedAlert(isPresented: $saveFailed)
         }
         .presentationDetents([.medium, .large])
     }
 
     private func apply(_ template: BudgetTemplate) {
-        removeOverride()
-        modelContext.insert(DayOverride(dayKey: date, template: template))
-        try? modelContext.save()
-        dismiss()
+        let saved = commit {
+            removeOverride()
+            modelContext.insert(DayOverride(dayKey: date, template: template))
+        }
+        if saved { dismiss() }
+    }
+
+    @discardableResult
+    private func commit(_ changes: () -> Void) -> Bool {
+        do {
+            try modelContext.commit(changes)
+            return true
+        } catch {
+            saveFailed = true
+            return false
+        }
     }
 
     private func removeOverride() {
@@ -73,6 +86,5 @@ struct TemplateOverrideSheet: View {
         for override in (try? modelContext.fetch(descriptor)) ?? [] {
             modelContext.delete(override)
         }
-        try? modelContext.save()
     }
 }

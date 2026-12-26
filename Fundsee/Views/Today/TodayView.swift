@@ -27,7 +27,7 @@ struct TodayView: View {
             .navigationTitle(Date.now.formatted(.dateTime.weekday(.wide).month().day()))
             .toolbarTitleDisplayMode(.inlineLarge)
             .sheet(isPresented: $showingTemplatePicker) {
-                TemplateOverrideSheet(initialDate: today)
+                TemplateOverrideSheet(date: today)
                     .navigationTransition(.zoom(sourceID: "changePlan", in: cardZoom))
             }
             .sheet(item: $spendTarget) { target in
