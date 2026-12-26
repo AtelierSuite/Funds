@@ -12399,6 +12399,40 @@
         }
       }
     },
+    "Notifications.Footer.Denied" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are turned off for Funds. Turn them on in Settings to receive this report."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fundsの通知がオフになっています。このレポートを受け取るには、設定でオンにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funds의 알림이 꺼져 있습니다. 이 리포트를 받으려면 설정에서 켜 주세요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funds 的通知已关闭。若要接收此报告，请在“设置”中打开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funds 的通知已關閉。若要接收此報告，請在「設定」中開啟。"
+          }
+        }
+      }
+    },
     "Notifications.Monthly" : {
       "localizations" : {
         "en" : {

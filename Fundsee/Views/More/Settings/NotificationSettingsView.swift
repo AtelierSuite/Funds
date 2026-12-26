@@ -11,6 +11,8 @@ struct NotificationSettingsView: View {
 
     @Environment(BudgetStore.self) private var store
 
+    @State private var notificationsDenied = false
+
     var body: some View {
         List {
             Section {
@@ -23,21 +25,22 @@ struct NotificationSettingsView: View {
                     }
                 }
             } footer: {
-                Text("Notifications.Daily.Footer")
+                Text(notificationsDenied && notifyDaily ? "Notifications.Footer.Denied" : "Notifications.Daily.Footer")
             }
             Section {
                 Toggle("Notifications.Weekly", isOn: $notifyWeekly)
             } footer: {
-                Text("Notifications.Weekly.Footer")
+                Text(notificationsDenied && notifyWeekly ? "Notifications.Footer.Denied" : "Notifications.Weekly.Footer")
             }
             Section {
                 Toggle("Notifications.Monthly", isOn: $notifyMonthly)
             } footer: {
-                Text("Notifications.Monthly.Footer")
+                Text(notificationsDenied && notifyMonthly ? "Notifications.Footer.Denied" : "Notifications.Monthly.Footer")
             }
         }
         .navigationTitle(isEmbedded ? Text(verbatim: "") : Text("More.Notifications"))
         .toolbarTitleDisplayMode(.inline)
+        .task(id: store.revision) { notificationsDenied = await NotificationService.isDenied() }
         .onChange(of: [notifyDaily, notifyWeekly, notifyMonthly]) {
             reschedule()
         }
@@ -51,6 +54,7 @@ struct NotificationSettingsView: View {
         Task {
             if notifyDaily || notifyWeekly || notifyMonthly {
                 _ = await NotificationService.requestAuthorization()
+                notificationsDenied = await NotificationService.isDenied()
             }
             await NotificationService.reschedule(engine: engine)
         }
