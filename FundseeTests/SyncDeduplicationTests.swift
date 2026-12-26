@@ -120,7 +120,7 @@ struct SyncDeduplicationTests {
         legacy.createdAt = .distantPast
         legacy.setTemplateUUID("legacy-office", forWeekday: 2)
         context.insert(legacy)
-        let fresh = seedDevice(at: .now).settings
+        _ = seedDevice(at: .now)
         try context.save()
 
         SyncDeduplication.mergeDuplicates(context: context)
@@ -130,7 +130,6 @@ struct SyncDeduplicationTests {
         #expect(plans.first === legacy)
         #expect(legacy.templateUUID(forWeekday: 2) == "legacy-office")
         #expect(legacy.templateUUID(forWeekday: 3) == DefaultData.officeSeedID)
-        _ = fresh
     }
 
     @Test func identicalSettingsAreLeftAlone() throws {

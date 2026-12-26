@@ -39,10 +39,6 @@ struct SpendRecordEntity: IndexedEntity {
         return attributes
     }
 
-    var persistentID: PersistentIdentifier? {
-        Self.persistentID(from: id)
-    }
-
     static func id(for entry: SpendEntry) -> String {
         (try? JSONEncoder().encode(entry.persistentModelID).base64EncodedString()) ?? ""
     }
@@ -136,11 +132,7 @@ struct SpendRecordEntityQuery: EntityPropertyQuery {
     func entities(for identifiers: [SpendRecordEntity.ID]) async throws -> [SpendRecordEntity] {
         let names = IntentData.categoryNames()
         return identifiers.compactMap { identifier in
-            guard let id = SpendRecordEntity.persistentID(from: identifier) else { return nil }
-            var descriptor = FetchDescriptor<SpendEntry>(predicate: #Predicate { $0.persistentModelID == id })
-            descriptor.fetchLimit = 1
-            guard let entry = (try? IntentData.context.fetch(descriptor))?.first else { return nil }
-            return SpendRecordEntity(entry, categoryNames: names)
+            (try? IntentData.entry(withID: identifier)).map { SpendRecordEntity($0, categoryNames: names) }
         }
     }
 

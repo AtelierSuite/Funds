@@ -8,7 +8,6 @@ struct CategorySpend {
 
 struct BudgetEngine {
     var templates: [BudgetTemplate]
-    var overrides: [DayOverride]
     var entries: [SpendEntry]
     var settings: PlanSettings?
     var calendar: Calendar = .current
@@ -48,7 +47,6 @@ struct BudgetEngine {
 
     init(templates: [BudgetTemplate], overrides: [DayOverride], entries: [SpendEntry], settings: PlanSettings?, calendar: Calendar = .current, trackingStart: Date = .distantPast) {
         self.templates = templates
-        self.overrides = overrides
         self.entries = entries
         self.settings = settings
         self.calendar = calendar
@@ -149,15 +147,11 @@ struct BudgetEngine {
     }
 
     func entries(in interval: DateInterval) -> [SpendEntry] {
-        days(within: interval).flatMap { entriesByDay[$0] ?? [] }
-    }
-
-    private func days(within interval: DateInterval) -> [Date] {
-        days(in: interval).filter { $0 >= interval.start }
+        days(in: interval).flatMap { entriesByDay[$0] ?? [] }
     }
 
     private func total(in interval: DateInterval, _ amount: (ScopeTotals) -> Decimal) -> Decimal {
-        days(within: interval).reduce(0) { sum, day in
+        days(in: interval).reduce(0) { sum, day in
             guard let totals = totalsByDay[day] else { return sum }
             return sum + amount(totals)
         }
@@ -178,10 +172,6 @@ struct BudgetEngine {
         entries(on: date)
             .filter { entry($0, belongsTo: category.uuid, named: category.name) }
             .reduce(0) { $0 + $1.amount }
-    }
-
-    func categoryName(for entry: SpendEntry) -> String {
-        categoriesByUUID[entry.categoryID]?.name ?? entry.categoryName
     }
 
     func spent(in interval: DateInterval) -> Decimal {
@@ -224,12 +214,11 @@ struct BudgetEngine {
         return totals.values.sorted { ($0.amount, $1.name) > ($1.amount, $0.name) }
     }
 
-    static func recentAmounts(in entries: [SpendEntry], limit: Int = 3) -> [Decimal] {
-        guard limit > 0 else { return [] }
+    static func recentAmounts(in entries: [SpendEntry]) -> [Decimal] {
         var seen: [Decimal] = []
         for entry in entries.sorted(by: { $0.timestamp > $1.timestamp }) where !seen.contains(entry.amount) {
             seen.append(entry.amount)
-            if seen.count == limit { break }
+            if seen.count == 3 { break }
         }
         return seen
     }

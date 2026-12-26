@@ -14,20 +14,7 @@ struct OnboardingTemplatesStep: View {
 
             List {
                 ForEach(templates) { template in
-                    NavigationLink {
-                        TemplateDetailView(template: template)
-                    } label: {
-                        HStack {
-                            Label {
-                                Text(template.name)
-                            } icon: {
-                                RoundRectIcon(systemImage: template.iconName)
-                            }
-                            Spacer()
-                            Text(template.total.currencyString)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
+                    PlanRow(template: template)
                 }
             }
             .scrollContentBackground(.hidden)

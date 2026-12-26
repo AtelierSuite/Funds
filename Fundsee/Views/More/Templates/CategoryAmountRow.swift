@@ -3,8 +3,9 @@ import SwiftUI
 struct CategoryAmountRow: View {
     @Bindable var category: TemplateCategory
 
-    private static let iconRows: [[String]] = stride(from: 0, to: AppSymbol.categoryIcons.count, by: 5).map {
-        Array(AppSymbol.categoryIcons[$0..<min($0 + 5, AppSymbol.categoryIcons.count)])
+    private static let icons = CategoryIconOption.allCases.map(\.rawValue)
+    private static let iconRows: [[String]] = stride(from: 0, to: icons.count, by: 5).map {
+        Array(icons[$0..<min($0 + 5, icons.count)])
     }
 
     var body: some View {

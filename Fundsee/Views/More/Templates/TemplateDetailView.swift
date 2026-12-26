@@ -16,7 +16,7 @@ struct TemplateDetailView: View {
             }
             Section("Template.Section.Icon") {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 12) {
-                    ForEach(AppSymbol.planIcons, id: \.self) { icon in
+                    ForEach(PlanIconOption.allCases.map(\.rawValue), id: \.self) { icon in
                         Button {
                             template.iconName = icon
                         } label: {

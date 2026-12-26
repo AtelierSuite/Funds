@@ -51,8 +51,8 @@ enum IntentData {
         return DefaultData.insertDefaultSettings(context: context, seeded: false)
     }
 
-    static func entry(for entity: SpendRecordEntity) throws -> SpendEntry {
-        guard let id = entity.persistentID else { throw IntentDataError.recordNotFound }
+    static func entry(withID recordID: String) throws -> SpendEntry {
+        guard let id = SpendRecordEntity.persistentID(from: recordID) else { throw IntentDataError.recordNotFound }
         var descriptor = FetchDescriptor<SpendEntry>(predicate: #Predicate { $0.persistentModelID == id })
         descriptor.fetchLimit = 1
         guard let entry = try context.fetch(descriptor).first else { throw IntentDataError.recordNotFound }

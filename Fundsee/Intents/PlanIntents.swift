@@ -278,14 +278,7 @@ struct CreatePlanIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<PlanEntity> & ProvidesDialog {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw $name.needsValueError() }
-        let context = IntentData.context
-        let template = BudgetTemplate(name: trimmed, iconName: AppSymbol.budgetTemplate)
-        context.insert(template)
-        for (index, categoryName) in DefaultData.categoryNames.enumerated() {
-            let category = TemplateCategory(name: categoryName, amount: 0, sortOrder: index, iconName: DefaultData.categoryIcons[index])
-            category.template = template
-            context.insert(category)
-        }
+        let template = DefaultData.insertBlankTemplate(named: trimmed, context: IntentData.context)
         try await IntentData.commit()
         return .result(value: PlanEntity(template), dialog: IntentDialog(text: String(
             localized: "Intent.CreatePlan.Dialog",

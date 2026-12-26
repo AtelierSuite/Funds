@@ -13,7 +13,7 @@ enum AppGroup {
         PlanSettings.self,
     ])
 
-    static func readOnlyContainer() throws -> ModelContainer {
+    static func localContainer() throws -> ModelContainer {
         let configuration = ModelConfiguration(
             schema: schema,
             groupContainer: .identifier(identifier),

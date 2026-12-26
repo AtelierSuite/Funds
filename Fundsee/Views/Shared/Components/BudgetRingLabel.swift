@@ -4,12 +4,11 @@ struct BudgetRingLabel: View {
     var used: Decimal
     var budget: Decimal
     var caption: String
-    var alignment: HorizontalAlignment = .leading
 
     private var overBudget: Bool { used > budget }
 
     var body: some View {
-        VStack(alignment: alignment, spacing: 4) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(overBudget ? LocalizedStringKey("Ring.OverBy") : LocalizedStringKey("Ring.Remaining"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -23,6 +22,5 @@ struct BudgetRingLabel: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
-        .multilineTextAlignment(alignment == .center ? .center : .leading)
     }
 }

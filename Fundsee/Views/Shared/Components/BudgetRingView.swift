@@ -9,18 +9,13 @@ struct ExtraArc: Equatable {
 struct BudgetRingView: View {
     var used: Decimal
     var budget: Decimal
-    var centerCaption: String
     var carryover: Decimal = 0
     var spendPalette: [SpendSlice] = []
     var extraArcs: [ExtraArc] = []
-    var showsLabel: Bool = true
 
     @Environment(\.colorScheme) private var colorScheme
 
     private static let showsGuides = UserDefaults.standard.bool(forKey: "ringGuides")
-
-    private var overBudget: Bool { used > budget }
-    private var remaining: Decimal { budget - used }
 
     private var planUsed: Decimal { used - extraArcs.reduce(0) { $0 + $1.used } }
 
@@ -71,12 +66,6 @@ struct BudgetRingView: View {
             }
             .frame(width: size, height: size)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .overlay {
-            if showsLabel {
-                BudgetRingLabel(used: used, budget: budget, caption: centerCaption, alignment: .center)
-                    .padding(.horizontal, 24)
-            }
         }
     }
 

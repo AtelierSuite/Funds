@@ -25,7 +25,6 @@ final class SpendEntry {
     }
 
     var scope: SpendScope {
-        get { SpendScope(rawValue: scopeRaw) ?? .day }
-        set { scopeRaw = newValue.rawValue }
+        SpendScope(rawValue: scopeRaw) ?? .day
     }
 }

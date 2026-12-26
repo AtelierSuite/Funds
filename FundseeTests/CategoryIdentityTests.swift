@@ -36,15 +36,6 @@ struct CategoryIdentityTests {
         #expect(engine.spent(on: day) == 8)
     }
 
-    @Test func legacyEntriesMatchByName() throws {
-        let fixture = try BudgetFixture()
-        let day = fixture.date(2026, 6, 2)
-        fixture.spend(5, on: day)
-        let engine = try fixture.engine()
-        #expect(engine.spent(on: day, category: fixture.officeLunch) == 5)
-        #expect(engine.spent(on: day, category: fixture.officeCoffee) == 0)
-    }
-
     @Test func breakdownUsesCurrentIcon() throws {
         let fixture = try BudgetFixture()
         let day = fixture.date(2026, 6, 2)

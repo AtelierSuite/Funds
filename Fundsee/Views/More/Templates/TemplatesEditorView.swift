@@ -10,20 +10,7 @@ struct TemplatesEditorView: View {
     var body: some View {
         List {
             ForEach(templates) { template in
-                NavigationLink {
-                    TemplateDetailView(template: template)
-                } label: {
-                    HStack {
-                        Label {
-                            Text(template.name)
-                        } icon: {
-                            RoundRectIcon(systemImage: template.iconName)
-                        }
-                        Spacer()
-                        Text(template.total.currencyString)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                PlanRow(template: template)
             }
             .onDelete { indexSet in
                 for index in indexSet {
@@ -37,13 +24,10 @@ struct TemplatesEditorView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("Templates.Add", systemImage: "plus") {
-                    let template = BudgetTemplate(name: String(localized: "Templates.NewTemplate", defaultValue: "New Plan"), iconName: AppSymbol.budgetTemplate)
-                    modelContext.insert(template)
-                    for (index, name) in DefaultData.categoryNames.enumerated() {
-                        let category = TemplateCategory(name: name, amount: 0, sortOrder: index, iconName: DefaultData.categoryIcons[index])
-                        category.template = template
-                        modelContext.insert(category)
-                    }
+                    let template = DefaultData.insertBlankTemplate(
+                        named: String(localized: "Templates.NewTemplate", defaultValue: "New Plan"),
+                        context: modelContext
+                    )
                     try? modelContext.save()
                     newTemplate = template
                 }

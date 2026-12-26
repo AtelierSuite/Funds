@@ -57,6 +57,18 @@ enum DefaultData {
     }
 
     @MainActor
+    static func insertBlankTemplate(named name: String, context: ModelContext) -> BudgetTemplate {
+        let template = BudgetTemplate(name: name, iconName: AppSymbol.budgetTemplate)
+        context.insert(template)
+        for (index, categoryName) in categoryNames.enumerated() {
+            let category = TemplateCategory(name: categoryName, amount: 0, sortOrder: index, iconName: categoryIcons[index])
+            category.template = template
+            context.insert(category)
+        }
+        return template
+    }
+
+    @MainActor
     static func insertDefaultSettings(context: ModelContext, seeded: Bool) -> PlanSettings {
         let settings = PlanSettings()
         if seeded {

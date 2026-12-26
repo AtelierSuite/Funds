@@ -250,7 +250,7 @@ struct EditSpendRecordIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<SpendRecordEntity> & ProvidesDialog {
-        let entry = try IntentData.entry(for: record)
+        let entry = try IntentData.entry(withID: record.id)
         if let amount {
             guard let value = IntentData.amount(amount), value > 0 else { throw $amount.needsValueError() }
             entry.amount = value
@@ -288,7 +288,7 @@ struct DeleteSpendRecordIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        let entry = try IntentData.entry(for: record)
+        let entry = try IntentData.entry(withID: record.id)
         return try await deleteRecord(entry)
     }
 }

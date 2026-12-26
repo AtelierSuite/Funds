@@ -37,16 +37,13 @@ struct CategoryEntityQuery: EntityStringQuery {
 
     @MainActor
     func suggestedEntities() async throws -> [CategoryEntity] {
-        let context = SharedModelContainer.current.mainContext
-        let today = BudgetStore.loadEngine(context: context, around: .now).template(for: .now)?.sortedCategories ?? []
+        let today = IntentData.engine().template(for: .now)?.sortedCategories ?? []
         return uniqueByName(today + allCategories())
     }
 
     @MainActor
     private func allCategories() -> [TemplateCategory] {
-        let context = SharedModelContainer.current.mainContext
-        let templates = (try? context.fetch(FetchDescriptor<BudgetTemplate>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
-        return templates.flatMap(\.sortedCategories).filter { !$0.uuid.isEmpty }
+        IntentData.templates().flatMap(\.sortedCategories).filter { !$0.uuid.isEmpty }
     }
 
     private func uniqueByName(_ categories: [TemplateCategory]) -> [CategoryEntity] {

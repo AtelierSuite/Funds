@@ -52,7 +52,7 @@ final class BudgetStore {
         return engine
     }
 
-    func recentAmounts(categoryID: String?, name: String, scope: SpendScope = .day, limit: Int = 3) -> [Decimal] {
+    func recentAmounts(categoryID: String?, name: String, scope: SpendScope = .day) -> [Decimal] {
         let scopeRaw = scope.rawValue
         let id = categoryID ?? ""
         let predicate: Predicate<SpendEntry>
@@ -69,7 +69,7 @@ final class BudgetStore {
         )
         descriptor.fetchLimit = 50
         let entries = (try? context.fetch(descriptor)) ?? []
-        return BudgetEngine.recentAmounts(in: entries, limit: limit)
+        return BudgetEngine.recentAmounts(in: entries)
     }
 
     static func loadEngine(context: ModelContext, around date: Date) -> BudgetEngine {

@@ -1,5 +1,3 @@
-import Charts
-import SwiftData
 import SwiftUI
 
 struct WeekView: View {

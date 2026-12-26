@@ -14,11 +14,9 @@ struct BudgetSummaryHeader<Footer: View>: View {
             BudgetRingView(
                 used: used,
                 budget: budget,
-                centerCaption: caption,
                 carryover: carryover,
                 spendPalette: spendPalette,
-                extraArcs: extraArcs,
-                showsLabel: false
+                extraArcs: extraArcs
             )
             .frame(width: 132, height: 132)
 

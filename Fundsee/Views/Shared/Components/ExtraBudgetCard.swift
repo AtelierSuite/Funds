@@ -1,35 +1,10 @@
 import SwiftUI
 
-enum ExtraBudgetKind: Hashable {
-    case weekly, monthly
-
-    var title: LocalizedStringKey {
-        switch self {
-        case .weekly: "OverallBudgets.Weekly.Header"
-        case .monthly: "OverallBudgets.Monthly.Header"
-        }
-    }
-
+private extension OverallBudgetKind {
     var caption: LocalizedStringKey {
         switch self {
         case .weekly: "Week.Extra.Caption"
         case .monthly: "Month.Extra.Caption"
-        }
-    }
-
-    var scope: SpendScope {
-        switch self {
-        case .weekly: .week
-        case .monthly: .month
-        }
-    }
-
-    var categoryName: String {
-        switch self {
-        case .weekly:
-            String(localized: "OverallBudgets.Weekly.Header", defaultValue: "Weekly Overall Budget")
-        case .monthly:
-            String(localized: "OverallBudgets.Monthly.Header", defaultValue: "Monthly Overall Budget")
         }
     }
 }
@@ -39,7 +14,7 @@ struct ExtraBudgetCards: View {
     let date: Date
     let namespace: Namespace.ID
     @Binding var spendTarget: SpendTarget?
-    var kinds: [ExtraBudgetKind] = [.weekly, .monthly]
+    var kinds: [OverallBudgetKind] = [.weekly, .monthly]
 
     var body: some View {
         VStack(spacing: 12) {
@@ -52,8 +27,8 @@ struct ExtraBudgetCards: View {
         }
     }
 
-    private func card(_ kind: ExtraBudgetKind, budget: Decimal, interval: DateInterval) -> some View {
-        let name = kind.categoryName
+    private func card(_ kind: OverallBudgetKind, budget: Decimal, interval: DateInterval) -> some View {
+        let name = kind.label
         return ExtraBudgetCard(
             kind: kind,
             budget: budget,
@@ -66,7 +41,7 @@ struct ExtraBudgetCards: View {
 }
 
 struct ExtraBudgetCard: View {
-    var kind: ExtraBudgetKind
+    var kind: OverallBudgetKind
     var budget: Decimal
     var used: Decimal
     var action: () -> Void
@@ -78,7 +53,7 @@ struct ExtraBudgetCard: View {
             VStack(spacing: 10) {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(kind.title)
+                        Text(kind.label)
                             .font(.subheadline.weight(.semibold))
                         Text(kind.caption)
                             .font(.caption)

@@ -130,7 +130,7 @@ struct OnboardingView: View {
 
     private var weekPlanStep: some View {
         VStack(spacing: 0) {
-            stepHeader(
+            OnboardingStepHeader(
                 icon: "calendar.badge.clock",
                 title: "Onboarding.WeekPlan.Title",
                 subtitle: "Onboarding.WeekPlan.Subtitle"
@@ -142,7 +142,7 @@ struct OnboardingView: View {
 
     private var budgetsAndBehaviorStep: some View {
         VStack(spacing: 0) {
-            stepHeader(
+            OnboardingStepHeader(
                 icon: "basket.fill",
                 title: "Onboarding.Extras.Title",
                 subtitle: "Onboarding.Extras.Subtitle"
@@ -157,7 +157,7 @@ struct OnboardingView: View {
 
     private var notificationsStep: some View {
         VStack(spacing: 0) {
-            stepHeader(
+            OnboardingStepHeader(
                 icon: "bell.badge.fill",
                 title: "Onboarding.Notifications.Title",
                 subtitle: "Onboarding.Notifications.Subtitle"
@@ -165,9 +165,5 @@ struct OnboardingView: View {
             NotificationSettingsView(isEmbedded: true)
                 .scrollContentBackground(.hidden)
         }
-    }
-
-    private func stepHeader(icon: String, title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
-        OnboardingStepHeader(icon: icon, title: title, subtitle: subtitle)
     }
 }

@@ -141,7 +141,6 @@ struct SpendingTests {
         fixture.spend(50, on: day, category: "Coffee", at: fixture.date(2026, 6, 2, hour: 12))
         let lunch = try fixture.engine().entries.filter { $0.categoryName == "Lunch" }
         #expect(BudgetEngine.recentAmounts(in: lunch) == [9, 4, 6])
-        #expect(BudgetEngine.recentAmounts(in: lunch, limit: 0) == [])
     }
 }
 

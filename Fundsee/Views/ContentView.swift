@@ -41,10 +41,7 @@ struct ContentView: View {
         .onChange(of: navigation.recordID, initial: true) { _, id in
             guard let id else { return }
             navigation.recordID = nil
-            guard let persistentID = SpendRecordEntity.persistentID(from: id) else { return }
-            var descriptor = FetchDescriptor<SpendEntry>(predicate: #Predicate { $0.persistentModelID == persistentID })
-            descriptor.fetchLimit = 1
-            openedRecord = (try? modelContext.fetch(descriptor))?.first
+            openedRecord = try? IntentData.entry(withID: id)
         }
         .task {
             DefaultData.seedIfNeeded(context: modelContext)

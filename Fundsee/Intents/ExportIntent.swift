@@ -41,7 +41,7 @@ struct ExportDataIntent: AppIntent {
             } else {
                 entries = try context.fetch(FetchDescriptor<SpendEntry>())
             }
-            url = try CSVExporter.exportEntries(entries, categories: context.fetch(FetchDescriptor<TemplateCategory>()))
+            url = try CSVExporter.exportEntries(entries, categoryNames: IntentData.categoryNames())
         case .plans:
             url = try CSVExporter.exportTemplates(context.fetch(FetchDescriptor<BudgetTemplate>()))
         }

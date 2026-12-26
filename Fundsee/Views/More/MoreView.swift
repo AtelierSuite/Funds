@@ -57,7 +57,7 @@ struct MoreView: View {
                     Button("More.ExportSpending") {
                         exportURL = try? CSVExporter.exportEntries(
                             modelContext.fetch(FetchDescriptor<SpendEntry>()),
-                            categories: modelContext.fetch(FetchDescriptor<TemplateCategory>())
+                            categoryNames: IntentData.categoryNames()
                         )
                     }
                     Button("More.ExportTemplates") {

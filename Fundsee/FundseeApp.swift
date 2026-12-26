@@ -43,13 +43,8 @@ struct FundseeApp: App {
         do {
             return try ModelContainer(for: schema, configurations: [configuration])
         } catch {
-            let localConfiguration = ModelConfiguration(
-                schema: schema,
-                groupContainer: .identifier(AppGroup.identifier),
-                cloudKitDatabase: .none
-            )
             do {
-                return try ModelContainer(for: schema, configurations: [localConfiguration])
+                return try AppGroup.localContainer()
             } catch {
                 fatalError("Could not create ModelContainer: \(error)")
             }

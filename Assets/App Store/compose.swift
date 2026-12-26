@@ -15,8 +15,6 @@ struct Screenshot {
     let rawName: String
     let outName: String
     let copy: [String: Copy]
-    let gradientTop: NSColor
-    let gradientBottom: NSColor
 }
 
 func color(_ hex: UInt32) -> NSColor {
@@ -38,8 +36,7 @@ let screenshots: [Screenshot] = [
         copy: [
             "en": Copy(header: "Know what's left today", caption: "Tap a category to record what you spend"),
             "ja": Copy(header: "今日あといくら使える？", caption: "カテゴリをタップして支出を記録"),
-        ],
-        gradientTop: fundseeTop, gradientBottom: fundseeBottom
+        ]
     ),
     Screenshot(
         rawName: "onboarding-1",
@@ -47,8 +44,7 @@ let screenshots: [Screenshot] = [
         copy: [
             "en": Copy(header: "Plan your days", caption: "Budgets for office days, home days, and days off"),
             "ja": Copy(header: "1日を計画", caption: "出社の日、在宅の日、休みの日ごとに予算を"),
-        ],
-        gradientTop: fundseeTop, gradientBottom: fundseeBottom
+        ]
     ),
     Screenshot(
         rawName: "onboarding-2",
@@ -56,8 +52,7 @@ let screenshots: [Screenshot] = [
         copy: [
             "en": Copy(header: "Plan your week", caption: "Assign a plan to each weekday, just once"),
             "ja": Copy(header: "1週間を計画", caption: "曜日ごとにプランを一度割り当てるだけ"),
-        ],
-        gradientTop: fundseeTop, gradientBottom: fundseeBottom
+        ]
     ),
     Screenshot(
         rawName: "week",
@@ -65,8 +60,7 @@ let screenshots: [Screenshot] = [
         copy: [
             "en": Copy(header: "Track your week", caption: "Every day's budget and spending side by side"),
             "ja": Copy(header: "1週間をふり返る", caption: "毎日の予算と支出を並べて確認"),
-        ],
-        gradientTop: fundseeTop, gradientBottom: fundseeBottom
+        ]
     ),
     Screenshot(
         rawName: "month",
@@ -74,8 +68,7 @@ let screenshots: [Screenshot] = [
         copy: [
             "en": Copy(header: "Plan your month", caption: "Week by week progress against the month"),
             "ja": Copy(header: "1ヶ月を計画", caption: "月の予算に対する進み具合を週ごとに"),
-        ],
-        gradientTop: fundseeTop, gradientBottom: fundseeBottom
+        ]
     ),
     Screenshot(
         rawName: "year",
@@ -83,8 +76,7 @@ let screenshots: [Screenshot] = [
         copy: [
             "en": Copy(header: "See your whole year", caption: "How every month turned out, at a glance"),
             "ja": Copy(header: "1年をひと目で", caption: "毎月の結果を一覧で確認"),
-        ],
-        gradientTop: fundseeTop, gradientBottom: fundseeBottom
+        ]
     ),
     Screenshot(
         rawName: "onboarding-3",
@@ -92,15 +84,12 @@ let screenshots: [Screenshot] = [
         copy: [
             "en": Copy(header: "Plan to save", caption: "Choose what happens to leftover budget"),
             "ja": Copy(header: "貯金を計画", caption: "残った予算の扱いを選べる"),
-        ],
-        gradientTop: fundseeTop, gradientBottom: fundseeBottom
+        ]
     ),
 ]
 
 // MARK: - Fonts
 
-
-@discardableResult
 func drawLine(
     _ text: String,
     size: CGFloat,
@@ -184,7 +173,7 @@ func compose(_ shot: Screenshot, language: String) -> Bool {
     let image = NSImage(size: canvasSize)
     image.lockFocus()
 
-    NSGradient(starting: shot.gradientTop, ending: shot.gradientBottom)?
+    NSGradient(starting: fundseeTop, ending: fundseeBottom)?
         .draw(in: NSRect(origin: .zero, size: canvasSize), angle: -90)
 
     let textWidth = canvasSize.width - 96

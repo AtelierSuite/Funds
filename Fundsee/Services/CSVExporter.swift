@@ -1,11 +1,7 @@
 import Foundation
 
 enum CSVExporter {
-    static func exportEntries(_ entries: [SpendEntry], categories: [TemplateCategory]) throws -> URL {
-        var namesByID: [String: String] = [:]
-        for category in categories where !category.uuid.isEmpty {
-            namesByID[category.uuid] = category.name
-        }
+    static func exportEntries(_ entries: [SpendEntry], categoryNames: [String: String]) throws -> URL {
         var csv = "Date,Time,Category,Amount,Currency,Note\n"
         let currency = Locale.current.currency?.identifier ?? "USD"
         let dateFormat = Date.FormatStyle(date: .numeric, time: .omitted).locale(Locale(identifier: "en_US_POSIX"))
@@ -14,7 +10,7 @@ enum CSVExporter {
             let fields = [
                 entry.dayKey.formatted(dateFormat),
                 entry.timestamp.formatted(timeFormat),
-                escape(namesByID[entry.categoryID] ?? entry.categoryName),
+                escape(categoryNames[entry.categoryID] ?? entry.categoryName),
                 "\(entry.amount)",
                 currency,
                 escape(entry.note),

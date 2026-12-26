@@ -6,7 +6,7 @@ func makeTodayBudgetEntry(at today: Date = .now) -> BudgetEntry {
 }
 
 func loadTodayBudgetEntry(at today: Date = .now) throws -> BudgetEntry {
-    let container = try AppGroup.readOnlyContainer()
+    let container = try AppGroup.localContainer()
     let context = ModelContext(container)
     let week = Calendar.current.dateInterval(of: .weekOfYear, for: today)
         ?? DateInterval(start: Calendar.current.startOfDay(for: today), duration: 7 * 86_400)
