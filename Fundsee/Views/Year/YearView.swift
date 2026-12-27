@@ -9,7 +9,7 @@ struct YearView: View {
     private var engine: BudgetEngine { store.engine(around: referenceDate) }
 
     private var referenceDate: Date {
-        Calendar.current.date(byAdding: .year, value: yearOffset, to: .now) ?? .now
+        Calendar.current.date(byAdding: .year, value: yearOffset, to: .budgetDate) ?? .budgetDate
     }
 
     private var months: [Date] {
@@ -39,7 +39,7 @@ struct YearView: View {
 
     private var yearSummarySection: some View {
         let engine = self.engine
-        let today = Calendar.current.startOfDay(for: .now)
+        let today = Calendar.current.startOfDay(for: .budgetDate)
         let started = months.filter { engine.monthInterval(containing: $0).start <= today }
         let budget = started.filter(engine.isTracked).reduce(Decimal(0)) { total, month in
             let interval = engine.monthInterval(containing: month)

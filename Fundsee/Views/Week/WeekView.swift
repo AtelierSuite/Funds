@@ -12,7 +12,7 @@ struct WeekView: View {
     private var engine: BudgetEngine { store.engine(around: referenceDate) }
 
     private var referenceDate: Date {
-        Calendar.current.date(byAdding: .weekOfYear, value: weekOffset, to: .now) ?? .now
+        Calendar.current.date(byAdding: .weekOfYear, value: weekOffset, to: .budgetDate) ?? .budgetDate
     }
 
     private var shownDay: Date {

@@ -18,12 +18,12 @@ struct MonthView: View {
     private var engine: BudgetEngine { store.engine(around: referenceDate) }
 
     private var referenceDate: Date {
-        Calendar.current.date(byAdding: .month, value: monthOffset, to: .now) ?? .now
+        Calendar.current.date(byAdding: .month, value: monthOffset, to: .budgetDate) ?? .budgetDate
     }
 
     private var entryDate: Date {
         let month = engine.monthInterval(containing: referenceDate)
-        let today = Calendar.current.startOfDay(for: .now)
+        let today = Calendar.current.startOfDay(for: .budgetDate)
         return month.contains(today) && today < month.end ? today : month.start
     }
 
@@ -52,7 +52,7 @@ struct MonthView: View {
            let match = weeks.first(where: { $0.start == start }) {
             return match
         }
-        let today = Calendar.current.startOfDay(for: .now)
+        let today = Calendar.current.startOfDay(for: .budgetDate)
         return weeks.first { Self.week($0, contains: today) } ?? weeks.first
             ?? engine.weekInterval(containing: referenceDate)
     }
@@ -130,7 +130,7 @@ struct MonthView: View {
         let month = engine.monthInterval(containing: referenceDate)
         let weeks = engine.weeks(inMonthContaining: referenceDate)
         let symbols = orderedWeekdaySymbols(calendar)
-        let today = calendar.startOfDay(for: .now)
+        let today = calendar.startOfDay(for: .budgetDate)
         let shownWeekStart = shownWeek.start
 
         return Section {

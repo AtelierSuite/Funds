@@ -43,6 +43,7 @@ struct ContentView: View {
             navigation.recordID = nil
             openedRecord = try? IntentData.entry(withID: id)
         }
+        #if !(DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator))
         .task {
             DefaultData.seedIfNeeded(context: modelContext)
             DefaultData.seedSampleDataIfRequested(context: modelContext)
@@ -61,6 +62,7 @@ struct ContentView: View {
                 WidgetCenter.shared.reloadAllTimelines()
             }
         }
+        #endif
     }
 }
 
