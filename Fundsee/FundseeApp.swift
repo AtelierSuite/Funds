@@ -37,6 +37,9 @@ struct FundseeApp: App {
     }
 
     fileprivate static func makeContainer(cloudSync: Bool) -> ModelContainer {
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        return try! ScreenshotMode.makeContainer()
+        #else
         let schema = AppGroup.schema
         let configuration = ModelConfiguration(
             schema: schema,
@@ -52,6 +55,7 @@ struct FundseeApp: App {
                 fatalError("Could not create ModelContainer: \(error)")
             }
         }
+        #endif
     }
 }
 

@@ -12,7 +12,7 @@ struct TodayView: View {
 
     private var engine: BudgetEngine { store.engine(around: today) }
 
-    private var today: Date { Calendar.current.startOfDay(for: .now) }
+    private var today: Date { Calendar.current.startOfDay(for: .budgetDate) }
 
     var body: some View {
         NavigationStack {
@@ -23,7 +23,7 @@ struct TodayView: View {
                 changePlanSection
             }
             .listStyle(.plain)
-            .navigationTitle(Date.now.formatted(.dateTime.weekday(.wide).month().day()))
+            .navigationTitle(Date.budgetDate.formatted(.dateTime.weekday(.wide).month().day()))
             .toolbarTitleDisplayMode(.inlineLarge)
             .sheet(isPresented: $showingTemplatePicker) {
                 TemplateOverrideSheet(date: today)

@@ -6,7 +6,7 @@ struct QuickLogPickerSheet: View {
 
     let onPick: (SpendTarget) -> Void
 
-    private var today: Date { Calendar.current.startOfDay(for: .now) }
+    private var today: Date { Calendar.current.startOfDay(for: .budgetDate) }
 
     var body: some View {
         let engine = store.engine(around: today)
