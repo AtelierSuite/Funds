@@ -109,9 +109,6 @@ final class AppStoreScreenshots: XCTestCase {
             if name == "05-record" {
                 XCTAssertTrue(tree.contains(localized("Game club art kit", "ゲーム開発部の画材")))
             }
-            if name == "05-record" {
-                XCTAssertTrue(tree.contains(localized("Game club art kit", "ゲーム開発部の画材")))
-            }
             if let audit = environment["SCREENSHOT_HIERARCHY"] {
                 let folder = URL(fileURLWithPath: audit).appendingPathComponent("\(device)/\(language)")
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
