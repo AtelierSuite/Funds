@@ -36,7 +36,13 @@ final class AppStoreScreenshots: XCTestCase {
             "01-today": Stage("Seminar day", "セミナーの活動日", launch + ["today"]),
             "02-week": Stage("Next Week", "翌週", launch + ["week"]),
             "03-month": Stage("Next Month", "翌月", launch + ["month"]),
-            "04-year": Stage("Next Year", "翌年", launch + ["year"])
+            "04-year": Stage("Next Year", "翌年", launch + ["year"]),
+            "05-record": Stage("Edit Entry", "記録を編集", launch + ["today", "-ScreenshotDetail", "record"]),
+            "06-quick": Stage("What did you spend on?", "何に使いましたか？", launch + ["today", "-ScreenshotDetail", "quick"]),
+            "07-templates": Stage("Icon", "アイコン", launch + ["more"], [
+                .tap("Budget Plans", "予算プラン"), .tap("Planning day, $40.00", "企画会議、¥4,000")
+            ]),
+            "08-plan": Stage("Festival prep", "お祭りの準備", launch + ["more"], [.tap("Week Plan", "一週間の予定")])
         ]
     }
 
@@ -74,9 +80,9 @@ final class AppStoreScreenshots: XCTestCase {
         let plan = try XCTUnwrap(environment["SCREENSHOT_IDS"]).split(separator: ",").map(String.init)
         let only = Set((environment["ONLY"] ?? "").split(separator: ",").map(String.init))
         XCTAssertEqual(Set(plan), Set(stages.keys))
-        XCTAssertTrue((3...10).contains(plan.count))
+        XCTAssertTrue(plan.count == 8)
         XCTAssertTrue(only.isSubset(of: Set(plan)))
-        guard only.isSubset(of: Set(plan)), Set(plan) == Set(stages.keys), (3...10).contains(plan.count) else { return }
+        guard only.isSubset(of: Set(plan)), Set(plan) == Set(stages.keys), plan.count == 8 else { return }
         var first = true
         for name in plan where only.isEmpty || only.contains(name) {
             print("Staging \(device)/\(language)/\(name)")
@@ -100,6 +106,12 @@ final class AppStoreScreenshots: XCTestCase {
             XCTAssertTrue(tree.contains(identifier), "Unexpected foreground app for \(name)")
             XCTAssertTrue(tree.localizedCaseInsensitiveContains(anchor), "Expected \(anchor) in \(name)")
             XCTAssertFalse(tree.contains("Permission Alert"))
+            if name == "05-record" {
+                XCTAssertTrue(tree.contains(localized("Game club art kit", "ゲーム開発部の画材")))
+            }
+            if name == "05-record" {
+                XCTAssertTrue(tree.contains(localized("Game club art kit", "ゲーム開発部の画材")))
+            }
             if let audit = environment["SCREENSHOT_HIERARCHY"] {
                 let folder = URL(fileURLWithPath: audit).appendingPathComponent("\(device)/\(language)")
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

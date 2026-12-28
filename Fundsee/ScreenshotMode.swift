@@ -34,7 +34,7 @@ enum ScreenshotMode {
         settings.createdAt = .budgetDate
         for (index, plan) in plans.enumerated() {
             plan.name = names[index]
-            plan.createdAt = .budgetDate
+            plan.createdAt = Date.budgetDate.addingTimeInterval(Double(index))
             for (number, category) in plan.sortedCategories.enumerated() {
                 category.name = categories[number]
                 category.iconName = symbols[number]
@@ -42,6 +42,7 @@ enum ScreenshotMode {
             }
         }
         settings.setTemplateUUID(plans[1].uuid, forWeekday: 4)
+        settings.setTemplateUUID(plans[2].uuid, forWeekday: 7)
         let calendar = Calendar.current
         for offset in 0..<296 {
             let day = calendar.date(byAdding: .day, value: -offset, to: Date.budgetDate)!

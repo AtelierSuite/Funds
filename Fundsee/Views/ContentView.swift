@@ -43,7 +43,22 @@ struct ContentView: View {
             navigation.recordID = nil
             openedRecord = try? IntentData.entry(withID: id)
         }
-        #if !(DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator))
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        .task {
+            switch UserDefaults.standard.string(forKey: "ScreenshotDetail") {
+            case "record":
+                let start = Calendar.current.startOfDay(for: .budgetDate)
+                let query = FetchDescriptor<SpendEntry>(
+                    predicate: #Predicate { $0.dayKey == start },
+                    sortBy: [SortDescriptor(\SpendEntry.timestamp)]
+                )
+                openedRecord = try? modelContext.fetch(query).dropFirst(2).first
+            case "quick":
+                navigation.quickLog = QuickLogRequest(categoryID: nil)
+            default: break
+            }
+        }
+        #else
         .task {
             DefaultData.seedIfNeeded(context: modelContext)
             DefaultData.seedSampleDataIfRequested(context: modelContext)
